@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" role="img" aria-labelledby="hiw-title hiw-desc">
+  <title id="hiw-title">MeSA 録音からSOAP下書き生成・元音声削除試行までの基本フロー</title>
+  <desc id="hiw-desc">1. 端末に録音、2. 選んで圧縮しGoogle Gemini APIへ直接送信（上限20MB・送信可能時間は条件により変動）、3. SOAP下書きを画面へ挿入後に通常モードで元録音WAVの削除を試行する流れ</desc>
+  <rect width="960" height="220" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <rect x="26" y="24" width="278" height="172" rx="10" fill="#ffffff" stroke="#0d6e8a" stroke-width="2"/>
+  <rect x="26" y="24" width="278" height="42" rx="10" fill="#0f2942"/>
+  <rect x="26" y="52" width="278" height="14" fill="#0f2942"/>
+  <text x="46" y="51" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="15.5" font-weight="bold" fill="#ffffff">1. 録音する（Record）</text>
+  <text x="46" y="94" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="13" font-weight="bold" fill="#0f2942">PC 内に録音保存</text>
+  <text x="46" y="122" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" fill="#475569">• マイク入力を PCM WAV 形式で記録</text>
+  <text x="46" y="146" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" fill="#475569">• 録音中に外部通信は発生しません</text>
+  <text x="46" y="170" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" fill="#0d6e8a" font-weight="bold">• 送る音声を一覧から選んで実行</text>
+
+  <line x1="308" y1="110" x2="334" y2="110" stroke="#0d6e8a" stroke-width="3"/>
+  <polygon points="334,103 346,110 334,117" fill="#0d6e8a"/>
+
+  <rect x="348" y="24" width="278" height="172" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="348" y="24" width="278" height="42" rx="10" fill="#1b4370"/>
+  <rect x="348" y="52" width="278" height="14" fill="#1b4370"/>
+  <text x="368" y="51" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="15.5" font-weight="bold" fill="#ffffff">2. 圧縮・送信（Generate）</text>
+  <text x="368" y="94" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="13" font-weight="bold" fill="#0f2942">Ogg Opus 圧縮し直接送信</text>
+  <text x="368" y="122" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" fill="#475569">• 現行上限：圧縮後14MB／総容量20MB</text>
+  <text x="368" y="146" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" fill="#475569">• 目安約1時間弱（条件により変動）</text>
+  <text x="368" y="170" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" fill="#475569">• 送信操作時のみ Gemini API へ送信</text>
+
+  <line x1="630" y1="110" x2="656" y2="110" stroke="#0d6e8a" stroke-width="3"/>
+  <polygon points="656,103 668,110 656,117" fill="#0d6e8a"/>
+
+  <rect x="670" y="24" width="264" height="172" rx="10" fill="#ffffff" stroke="#047857" stroke-width="2"/>
+  <rect x="670" y="24" width="264" height="42" rx="10" fill="#0f4c3a"/>
+  <rect x="670" y="52" width="264" height="14" fill="#0f4c3a"/>
+  <text x="690" y="51" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="15.5" font-weight="bold" fill="#ffffff">3. 確認・削除試行（Review）</text>
+  <text x="690" y="94" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="13" font-weight="bold" fill="#0f2942">SOAP 下書きを画面に挿入</text>
+  <text x="690" y="122" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" fill="#475569">• 画面上に S/O/A/P 下書きを表示</text>
+  <text x="690" y="146" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" fill="#b91c1c" font-weight="bold">• 通常モード：元録音WAV削除を試行</text>
+  <text x="690" y="170" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" fill="#475569">• 保持設定・失敗時は元音を保持</text>
+</svg>

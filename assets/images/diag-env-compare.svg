@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 282" role="img" aria-labelledby="env-title env-desc">
+  <title id="env-title">MeSA テスト環境と将来の本番環境構想の違い</title>
+  <desc id="env-desc">Google AI StudioとVertex AIの両方・検証用音声保持機能が使えるテスト環境と、AI Studioを禁止し国内限定Vertex AIと挿入後・終了時の音声削除試行設計を備えた将来構想の本番環境との比較図</desc>
+  <rect width="960" height="282" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Left: テスト環境 -->
+  <rect x="24" y="24" width="444" height="234" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+  <rect x="24" y="24" width="444" height="46" rx="10" fill="#fef3c7"/>
+  <rect x="24" y="56" width="444" height="14" fill="#fef3c7"/>
+  <text x="44" y="53" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="14.5" font-weight="bold" fill="#78350f">テスト環境（Google AI Studio／Vertex AI）</text>
+
+  <text x="44" y="96" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" font-weight="bold" fill="#0f2942">• AI Studio：数ステップ発行＋無料枠で試用・調整</text>
+  <text x="44" y="120" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" fill="#334155">• Vertex AI：海外・global 含む最新モデルの検証可</text>
+  <text x="44" y="144" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" fill="#334155">• 検証用：「音声を残して送信」「外部音声選択」に対応</text>
+
+  <rect x="44" y="168" width="404" height="72" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="56" y="190" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" font-weight="bold" fill="#991b1b">ご注意：要配慮個人情報・実患者データは送信不可</text>
+  <text x="56" y="210" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11" fill="#7f1d1d">AI Studio は無料枠で学習可・有料枠でも国内リージョン指定不可の</text>
+  <text x="56" y="227" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11" fill="#7f1d1d">ため、完全架空・非臨床データ限定での比較・試用に使います</text>
+
+  <!-- Right: 本番環境 -->
+  <rect x="492" y="24" width="444" height="234" rx="10" fill="#ffffff" stroke="#047857" stroke-width="2.5"/>
+  <rect x="492" y="24" width="444" height="46" rx="10" fill="#dcfce7"/>
+  <rect x="492" y="56" width="444" height="14" fill="#dcfce7"/>
+  <text x="512" y="53" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="14.5" font-weight="bold" fill="#064e3b">将来の本番環境構想（Vertex AI・国内限定）</text>
+
+  <text x="512" y="96" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" font-weight="bold" fill="#0f2942">• AI Studio は使用禁止（Vertex AI のみ許可）</text>
+  <text x="512" y="120" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" fill="#334155">• 非学習契約前提＋東京・大阪限定（CB対象外）</text>
+  <text x="512" y="144" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" fill="#334155">• 音声保持機能なし（挿入後・終了時に削除試行）</text>
+
+  <rect x="512" y="168" width="404" height="72" rx="6" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="524" y="190" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.2" font-weight="bold" fill="#92400e">ご注意：本番環境のみで適合を保証するものではありません</text>
+  <text x="524" y="210" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11" fill="#78350f">3省2ガイドラインの要件、Google 側の契約・設定、および</text>
+  <text x="524" y="227" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11" fill="#78350f">院内の運用ルールをご自身で確認のうえご利用ください</text>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-labelledby="sd-title sd-desc">
+  <title id="sd-title">SaaS型とMeSAスタンドアローン直接接続型の比較</title>
+  <desc id="sd-desc">接続設定が容易で支援を受けやすい一般的なSaaS型と、MeSA開発元の中継サーバーを介さずGoogle API利用料金で設定範囲内の調整ができる反面、設定と情報管理を自分で行う必要があるMeSA直接接続型の比較図</desc>
+  <rect width="960" height="280" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Left: Traditional SaaS -->
+  <rect x="24" y="24" width="440" height="232" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="24" y="24" width="440" height="38" rx="10" fill="#475569"/>
+  <rect x="24" y="48" width="440" height="14" fill="#475569"/>
+  <text x="44" y="48" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">一般的なクラウド SaaS 型</text>
+
+  <rect x="44" y="88" width="102" height="52" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="95" y="119" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" font-weight="bold" fill="#334155">利用者 PC</text>
+  <line x1="146" y1="114" x2="176" y2="114" stroke="#64748b" stroke-width="2"/>
+  <polygon points="176,109 186,114 176,119" fill="#64748b"/>
+
+  <rect x="188" y="82" width="120" height="64" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="248" y="108" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" font-weight="bold" fill="#334155">提供者サーバ</text>
+  <text x="248" y="128" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11" fill="#475569">導入容易・支援あり</text>
+  <line x1="308" y1="114" x2="338" y2="114" stroke="#64748b" stroke-width="2"/>
+  <polygon points="338,109 348,114 338,119" fill="#64748b"/>
+
+  <rect x="350" y="88" width="94" height="52" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="397" y="119" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" font-weight="bold" fill="#334155">生成 AI</text>
+
+  <text x="44" y="182" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" font-weight="bold" fill="#0f2942">✓ 利点：接続設定が容易で提供者サポートがある</text>
+  <text x="44" y="206" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" fill="#475569">• 制約：サービス利用料や仲介コストが上乗せ</text>
+  <text x="44" y="230" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" fill="#475569">• 制約：指示文や辞書を自由に細かく変えにくい</text>
+
+  <!-- Right: MeSA Standalone Direct -->
+  <rect x="496" y="24" width="440" height="232" rx="10" fill="#ffffff" stroke="#0d6e8a" stroke-width="2.5"/>
+  <rect x="496" y="24" width="440" height="38" rx="10" fill="#0f2942"/>
+  <rect x="496" y="48" width="440" height="14" fill="#0f2942"/>
+  <text x="516" y="48" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">MeSA：スタンドアローン直接接続型</text>
+
+  <rect x="524" y="88" width="136" height="52" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="592" y="111" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" font-weight="bold" fill="#065f46">利用者 PC（MeSA）</text>
+  <text x="592" y="129" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11" fill="#047857">ローカル録音・処理</text>
+
+  <line x1="664" y1="114" x2="758" y2="114" stroke="#0d6e8a" stroke-width="3"/>
+  <polygon points="758,107 772,114 758,121" fill="#0d6e8a"/>
+  <text x="714" y="102" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.5" font-weight="bold" fill="#0d6e8a">直接 HTTPS</text>
+
+  <rect x="774" y="88" width="136" height="52" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="842" y="111" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" font-weight="bold" fill="#1e3a8a">Google Gemini</text>
+  <text x="842" y="129" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11" fill="#1d4ed8">Google API 利用料金</text>
+
+  <text x="516" y="182" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" font-weight="bold" fill="#065f46">✓ 利点：中継料なし・設定範囲内で書式等調整可</text>
+  <text x="516" y="206" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" font-weight="bold" fill="#92400e">! 制約：継続保守なし・API設定等を自分で実施</text>
+  <text x="516" y="230" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" fill="#475569">! 責任：音声・情報の取扱いを理解して自己管理</text>
+</svg>

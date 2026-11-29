@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja" data-nav-mode="c">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>基本的な使い方（初期設定・画面と各種設定）｜MeSA</title>
+  <meta name="description" content="MeSA の初期設定手順（Google AI Studio・ADC 導線）、メイン画面の見方、マイク・AI接続・プロンプト・補助辞書の各種設定方法をまとめています。">
+  <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
+  <link rel="stylesheet" href="./assets/css/site.css">
+  <script src="./assets/js/nav.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="./index.html">
+        <img class="brand-logo" src="./assets/images/mesa-icon.png" alt="" width="38" height="38">
+        <span class="brand-text-group">
+          <span class="brand-name">MeSA</span>
+          <span class="brand-sub">Medical SOAP Assistant</span>
+        </span>
+      </a>
+      <nav class="nav-desktop" aria-label="メインナビゲーション">
+        <ul class="nav-list">
+          <li class="nav-item"><a class="nav-link" href="./index.html">製品紹介</a></li>
+          <li class="nav-item"><a class="nav-link" href="./how-it-works.html">仕組み</a></li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-env-cost">
+              環境・費用 <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-env-cost" class="dropdown-panel" role="region" aria-label="環境・費用サブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./environments.html"><span class="dropdown-title">テスト環境と本番環境</span></a></li>
+                <li><a class="dropdown-link" href="./cost-billing.html"><span class="dropdown-title">料金・Billing</span></a></li>
+                <li><a class="dropdown-link" href="./closed-beta.html"><span class="dropdown-title">Closed Beta の制限</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-safety">
+              安全性・責任 <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-safety" class="dropdown-panel" role="region" aria-label="安全性・責任サブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./safety-privacy.html"><span class="dropdown-title">データ保護と利用者の責任</span></a></li>
+                <li><a class="dropdown-link" href="./guidelines.html"><span class="dropdown-title">3省2ガイドラインへの対応方針</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-guide">
+              ガイド <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-guide" class="dropdown-panel" role="region" aria-label="ガイドサブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./basic-guide.html" aria-current="page"><span class="dropdown-title">基本的な使い方</span></a></li>
+                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順</span></a></li>
+                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">テスト環境の接続設定</span></a></li>
+                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証方法（準備中）</span></a></li>
+                <li><a class="dropdown-link" href="./faq.html"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+        <a class="nav-cta" href="./download.html">入手・提供状況について</a>
+      </nav>
+      <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">メニュー ☰</button>
+    </div>
+    <div id="mobile-nav-drawer" class="nav-mobile-drawer" role="region" aria-label="モバイルメニュー">
+      <ul class="mobile-nav-list">
+        <li><a class="mobile-nav-link" href="./index.html">製品紹介</a></li>
+        <li><a class="mobile-nav-link" href="./how-it-works.html">仕組み</a></li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-env">環境・費用 <span>＋</span></button>
+          <ul id="mob-env" class="mobile-sub-list">
+            <li><a href="./environments.html">テスト環境と本番環境</a></li>
+            <li><a href="./cost-billing.html">料金・Billing</a></li>
+            <li><a href="./closed-beta.html">Closed Beta の制限</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-safety">安全性・責任 <span>＋</span></button>
+          <ul id="mob-safety" class="mobile-sub-list">
+            <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
+            <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
+          <ul id="mob-guide" class="mobile-sub-list">
+            <li><a href="./basic-guide.html" aria-current="page">基本的な使い方</a></li>
+            <li><a href="./api-key.html">APIキー取得手順</a></li>
+            <li><a href="./test-connection-settings.html">テスト環境の接続設定</a></li>
+            <li><a href="./adc-guide.html">ADC認証方法（準備中）</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          </ul>
+        </li>
+        <li><a class="mobile-nav-link" href="./download.html">入手・提供状況について</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ ガイド ／ 基本的な使い方</div>
+      <h1>基本的な使い方（初期設定・画面・各種設定）</h1>
+      <p class="page-banner-lead">
+        初期設定ガイドへの導線、メイン画面の操作方法、および「マイク設定」「AI接続設定」「プロンプト設定」「補助辞書設定」の使い方を確認できます。
+      </p>
+    </div>
+  </section>
+
+  <div class="detail-shell has-sidebar">
+    <aside class="detail-sidebar" aria-label="ページ内セクション">
+      <button type="button" id="sidebar-mobile-toggle" class="sidebar-mobile-toggle" aria-expanded="false" aria-controls="sidebar-body">
+        このページの目次 <span>▼</span>
+      </button>
+      <div id="sidebar-body" class="sidebar-body">
+        <p class="sidebar-heading">基本的な使い方</p>
+        <ul class="sidebar-nav-list">
+          <li><a href="#initial-setup">1. 初期設定の流れ</a></li>
+          <li><a href="#main-screen">2. メイン画面の見方</a></li>
+          <li><a href="#mic-settings">3. マイク設定</a></li>
+          <li><a href="#ai-settings">4. AI接続設定</a></li>
+          <li><a href="#prompt-settings">5. プロンプト設定</a></li>
+          <li><a href="#dict-settings">6. 補助辞書設定</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main id="main-content" class="detail-main">
+      <section id="initial-setup" class="detail-card">
+        <h2>1. 初期設定の流れ（公開サイト内ガイド）</h2>
+        <p>
+          Closed Beta では、運営元からの個別の正式開始通知を受領した後に初期設定（ZIP 展開・API キー取得・MeSA への <code>TEST - AI Studio</code> 登録）を実施します（現在、Closed Beta First Wave は開始に向けた準備段階であり、Open Beta および一般公開の時期は未定です）。初期設定の流れは、本サイト内の以下4つの案内ページ順にご確認いただけます。
+        </p>
+        <div class="card-grid-2" style="margin-top:0.85rem;">
+          <article class="surface-card">
+            <span class="badge badge-ok">ステップ 1</span>
+            <h3>Google AI Studio で API キーを取得</h3>
+            <p>実画面スクリーンショットに沿って、Google AI Studio へアクセスし API キーをコピーするまでの手順を確認できます。</p>
+            <p style="margin-top:auto;"><a class="btn btn-primary" href="./api-key.html">APIキー取得手順を開く →</a></p>
+          </article>
+          <article class="surface-card">
+            <span class="badge badge-ok">ステップ 2</span>
+            <h3>MeSA への API キー登録・接続設定</h3>
+            <p>取得した API キーを <code>TEST - AI Studio</code> プロファイルへ貼り付け、接続テスト・有効化・保存を行う操作を確認できます。</p>
+            <p style="margin-top:auto;"><a class="btn btn-secondary" href="./test-connection-settings.html#register-steps">テスト環境の接続設定へ →</a></p>
+          </article>
+          <article class="surface-card">
+            <span class="badge badge-test">ステップ 3</span>
+            <h3>Billing・料金条件の確認</h3>
+            <p>Google AI Studio の無料枠（Unpaid）と有料枠（Paid）の条件、Prepay 注意点、料金試算を確認できます。</p>
+            <p style="margin-top:auto;"><a class="btn btn-secondary" href="./cost-billing.html#cost">料金・Billing を確認する →</a></p>
+          </article>
+          <article class="surface-card">
+            <span class="badge badge-prod">ステップ 4</span>
+            <h3>Closed Beta の利用条件・禁止事項</h3>
+            <p>参加対象範囲、完全架空データ限定（実患者データ・第三者肉声禁止）、TTS 標準推奨等の必須条件を確認できます。</p>
+            <p style="margin-top:auto;"><a class="btn btn-secondary" href="./closed-beta.html">Closed Beta の制限を見る →</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="main-screen" class="detail-card">
+        <h2>2. メイン画面の見方と基本操作</h2>
+        <p>
+          メイン画面は <strong>左（録音・各種設定）・中央（録音された音声データ一覧と送信）・右（SOAP プレビュー・編集とコピー）</strong> の 3 列で構成されています。上部のバナー色で現在の接続環境や設定状況（未設定：グレー／テスト環境：黄色／本番環境：緑色）を確認できます（※録音中および AI 送信中は各種設定を変更できません）。
+        </p>
+        <figure class="visual-card" style="margin:0.85rem 0;">
+          <a class="figure-zoom" href="./assets/images/mesa-hero-clean.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/images/mesa-hero-clean.jpg" alt="MeSA メイン画面イメージ（将来の本番環境表示例）">
+          </a>
+          <figcaption>メイン画面イメージ（将来の本番環境表示例｜現行 Closed Beta で選択するのは <code>TEST - AI Studio</code> です）：左で録音開始・終了や各種設定を開き、中央の一覧から音声を選んで送信し、右に生成された SOAP 下書きを確認します。</figcaption>
+        </figure>
+        <figure class="visual-card" style="margin:0.85rem 0 0;">
+          <a class="figure-zoom" href="./assets/images/mesa-unconfigured.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/images/mesa-unconfigured.jpg" alt="MeSA 未設定状態（グレーバナー）">
+          </a>
+          <figcaption>初期未設定状態：プロファイル未選択時は上部がグレー表示となり録音できません。この場合は画面左下の「🌐 AI接続設定」から接続先プロファイルを設定してください（→ <a href="#ai-settings">4. AI接続設定へ ↓</a>）。</figcaption>
+        </figure>
+      </section>
+
+      <section id="mic-settings" class="detail-card">
+        <h2>3. マイク設定（<code>🎤 マイク設定</code>）</h2>
+        <p>
+          メイン画面左下の「マイク設定」ボタンを押すと設定画面が開き、録音に使用するマイク入力デバイス（Windows 既定のマイク、または個別に接続した USB マイク等）を選択できます。
+        </p>
+        <ul>
+          <li>「<code>● 5秒テスト録音開始</code>」と「<code>▶ テスト音声を聴く</code>」で入力レベルバーの表示と音質を事前確認し、確認後に「<code>設定を保存して閉じる</code>」を押してください（※MeSA 内にマイク入力音量を調整する機能はないため、音量が小さい／大きすぎる場合は Windows の「設定」＞「システム」＞「サウンド」の入力設定から調整してください）。</li>
+          <li>選択した設定は保存するとメイン画面の「マイク」表示に反映されます。</li>
+        </ul>
+        <figure class="visual-card" style="margin:0.85rem 0 0;">
+          <a class="figure-zoom" href="./assets/images/mesa-mic-settings.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/images/mesa-mic-settings.jpg" alt="MeSA マイク設定・動作テスト画面">
+          </a>
+          <figcaption>マイク設定・動作テスト画面：使用するマイクを選び、5秒テスト録音と再生で動作確認できます。</figcaption>
+        </figure>
+      </section>
+
+      <section id="ai-settings" class="detail-card">
+        <h2>4. AI接続設定（<code>🌐 AI接続設定</code>）</h2>
+        <p>
+          メイン画面左下の「AI接続設定」から、Google Gemini API への接続先プロファイル、使用するモデル、および認証情報を管理します。利用環境に応じて次の 2 種類の認証方式があります。
+        </p>
+        <ul>
+          <li><strong>テスト環境（Google AI Studio／API キー方式）</strong>：API キーを登録して試用・プロンプト調整を行う方式です（現在の Closed Beta で使用するのはこちらの <code>TEST - AI Studio</code> のみです）。<br>→ ステップ 1：<a href="./api-key.html">APIキー取得手順 →</a> ／ ステップ 2：<a href="./test-connection-settings.html">テスト環境の接続設定 →</a></li>
+          <li><strong>本番環境等（Vertex AI／ADC 認証方式）</strong>：Google Cloud プロジェクトID・国内リージョン（東京／大阪）および Application Default Credentials（ADC）を用いて接続する方式です（※現在の Closed Beta では対象外です）。<br>→ 設定方法の案内：<a href="./adc-guide.html">ADC認証方法（準備中ページ） →</a></li>
+        </ul>
+        <figure class="visual-card" style="margin:0.85rem 0 0;">
+          <a class="figure-zoom" href="./assets/images/mesa-profile-settings.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/images/mesa-profile-settings.jpg" alt="MeSA AI接続プロファイル設定画面">
+          </a>
+          <figcaption>AI接続プロファイル設定：プロファイル（Closed Beta では <code>TEST - AI Studio</code>）を選び、①接続テスト → ②<code>★ この接続先を使用する</code> → ③<code>保存して閉じる</code> の順に押します（画面別の詳しい操作手順：<a href="./test-connection-settings.html">テスト環境の接続設定 →</a>）。</figcaption>
+        </figure>
+      </section>
+
+      <section id="prompt-settings" class="detail-card">
+        <h2>5. プロンプト設定（<code>📝 プロンプト設定</code>）</h2>
+        <p>
+          メイン画面左下の「プロンプト設定」から、SOAP 下書きの出力形式や箇条書きの粒度、記載上のルール（ユーザープロンプト領域の追加指示文）を編集できます。「診察時間を記録の先頭に自動挿入する」のチェック切り替えや、「<code>↺ SOAP指示文を初期化</code>」による既定テキストへの復元にも対応しています。
+        </p>
+        <p>
+          ※先頭に自動挿入される <strong>【診察時間】欄は AI に推定させているのではなく、MeSA 側で録音 WAV の再生時間とファイル日時から算出して追記しています</strong>（そのため、この診察時間欄で AI によるハルシネーション〔時間の捏造〕は起きません。なお外部音声などファイル名に開始時刻がない場合はファイル更新日時から逆算されます）。また、「医療的な判断を行わず要約のみに専念する」「実名を出さない」といった基本原則は、変更できない <strong>固定システムプロンプト領域</strong> として先頭に自動付与されます（詳しくは <a href="./how-it-works.html#essence">仕組み：二層プロンプト設計 →</a>）。
+        </p>
+        <figure class="visual-card" style="margin:0.85rem 0;">
+          <a class="figure-zoom" href="./assets/images/mesa-prompt-settings.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/images/mesa-prompt-settings.jpg" alt="MeSA プロンプト設定画面">
+          </a>
+          <figcaption>プロンプト設定画面：既定の SOAP 出力例をもとに、診療科や好みに合わせて指示文を書き換えられます。</figcaption>
+        </figure>
+        <div class="callout callout-warn" style="margin:0;">
+          <strong class="callout-title">ご注意：プロンプト内容も外部へ送信されます</strong>
+          ここに記載したテキストは音声送信時に毎回 Google へ送られます。患者氏名・ID などの個人情報や院内機密は記載しないでください。
+        </div>
+      </section>
+
+      <section id="dict-settings" class="detail-card">
+        <h2>6. 補助辞書設定（<code>📖 補助辞書設定</code>）</h2>
+        <p>
+          メイン画面左下の「補助辞書設定」では、診療科特有の専門用語、よく使う略語、院内で頻出する一般語彙などの「語句（正式名称）」「よみかた（ひらがな）」「分類」を登録して「リストに追加／更新」できるほか、<strong>画面上部の「<code>AIへの辞書指示プロンプト（辞書の使い方・注意事項）</code>」自体も目的に合わせて編集できます</strong>。「<code>音声認識補助辞書を有効にする（AIプロンプトに辞書情報を付加する）</code>」にチェックを入れて保存してください（この画面に初期化ボタンはありません）。
+        </p>
+        <figure class="visual-card" style="margin:0.85rem 0;">
+          <a class="figure-zoom" href="./assets/images/mesa-dict-settings.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/images/mesa-dict-settings.jpg" alt="MeSA 音声認識補助辞書設定画面">
+          </a>
+          <figcaption>音声認識補助辞書設定画面：専門用語や薬品名・施設名などを登録し、AI への補正ヒントとして付加できます。</figcaption>
+        </figure>
+        <p style="margin-bottom:0;">
+          有効化された場合、登録語句だけでなく <strong>辞書指示プロンプトも含めて</strong> 音声送信時に Google へ送信されます。画面上部の赤字注意表示のとおり、患者個人を特定できる情報は指示プロンプト・語句のいずれにも登録しないでください。
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Closed Beta First Wave 開始準備中）。</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">製品・安全性</h2>
+          <ul class="footer-links">
+            <li><a href="./index.html">製品紹介</a></li>
+            <li><a href="./how-it-works.html">仕組み</a></li>
+            <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
+            <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">環境・費用・提供</h2>
+          <ul class="footer-links">
+            <li><a href="./environments.html">テスト環境と本番環境</a></li>
+            <li><a href="./cost-billing.html">料金・Billing</a></li>
+            <li><a href="./closed-beta.html">Closed Beta の制限</a></li>
+            <li><a href="./download.html">入手・提供状況について</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">ガイド</h2>
+          <ul class="footer-links">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./api-key.html">APIキー取得手順</a></li>
+            <li><a href="./test-connection-settings.html">テスト環境の接続設定</a></li>
+            <li><a href="./adc-guide.html">ADC認証方法（準備中）</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>SETUP_GUIDE.txt</code>・<code>docs/</code> 配下各文書・<code>LICENSE.txt</code> 等）をご参照ください。｜画面付き手順は <a href="./api-key.html" style="color:#7dd3fc;">APIキー取得手順</a>・<a href="./test-connection-settings.html" style="color:#7dd3fc;">テスト環境の接続設定</a> をご覧ください。</div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja" data-nav-mode="c">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADC認証方法（準備中）｜MeSA</title>
+  <meta name="description" content="Vertex AI 接続時に使用する Application Default Credentials（ADC）の認証手順ページ（現在準備中）。">
+  <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
+  <link rel="stylesheet" href="./assets/css/site.css">
+  <script src="./assets/js/nav.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="./index.html">
+        <img class="brand-logo" src="./assets/images/mesa-icon.png" alt="" width="38" height="38">
+        <span class="brand-text-group">
+          <span class="brand-name">MeSA</span>
+          <span class="brand-sub">Medical SOAP Assistant</span>
+        </span>
+      </a>
+      <nav class="nav-desktop" aria-label="メインナビゲーション">
+        <ul class="nav-list">
+          <li class="nav-item"><a class="nav-link" href="./index.html">製品紹介</a></li>
+          <li class="nav-item"><a class="nav-link" href="./how-it-works.html">仕組み</a></li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-env-cost">
+              環境・費用 <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-env-cost" class="dropdown-panel" role="region" aria-label="環境・費用サブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./environments.html"><span class="dropdown-title">テスト環境と本番環境</span></a></li>
+                <li><a class="dropdown-link" href="./cost-billing.html"><span class="dropdown-title">料金・Billing</span></a></li>
+                <li><a class="dropdown-link" href="./closed-beta.html"><span class="dropdown-title">Closed Beta の制限</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-safety">
+              安全性・責任 <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-safety" class="dropdown-panel" role="region" aria-label="安全性・責任サブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./safety-privacy.html"><span class="dropdown-title">データ保護と利用者の責任</span></a></li>
+                <li><a class="dropdown-link" href="./guidelines.html"><span class="dropdown-title">3省2ガイドラインへの対応方針</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-guide">
+              ガイド <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-guide" class="dropdown-panel" role="region" aria-label="ガイドサブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
+                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順</span></a></li>
+                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">テスト環境の接続設定</span></a></li>
+                <li><a class="dropdown-link" href="./adc-guide.html" aria-current="page"><span class="dropdown-title">ADC認証方法（準備中）</span></a></li>
+                <li><a class="dropdown-link" href="./faq.html"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+        <a class="nav-cta" href="./download.html">入手・提供状況について</a>
+      </nav>
+      <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">メニュー ☰</button>
+    </div>
+    <div id="mobile-nav-drawer" class="nav-mobile-drawer" role="region" aria-label="モバイルメニュー">
+      <ul class="mobile-nav-list">
+        <li><a class="mobile-nav-link" href="./index.html">製品紹介</a></li>
+        <li><a class="mobile-nav-link" href="./how-it-works.html">仕組み</a></li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-env">環境・費用 <span>＋</span></button>
+          <ul id="mob-env" class="mobile-sub-list">
+            <li><a href="./environments.html">テスト環境と本番環境</a></li>
+            <li><a href="./cost-billing.html">料金・Billing</a></li>
+            <li><a href="./closed-beta.html">Closed Beta の制限</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-safety">安全性・責任 <span>＋</span></button>
+          <ul id="mob-safety" class="mobile-sub-list">
+            <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
+            <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
+          <ul id="mob-guide" class="mobile-sub-list">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./api-key.html">APIキー取得手順</a></li>
+            <li><a href="./test-connection-settings.html">テスト環境の接続設定</a></li>
+            <li><a href="./adc-guide.html" aria-current="page">ADC認証方法（準備中）</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          </ul>
+        </li>
+        <li><a class="mobile-nav-link" href="./download.html">入手・提供状況について</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ ガイド ／ ADC認証方法（準備中）</div>
+      <h1>ADC認証方法（現在準備中）</h1>
+      <p class="page-banner-lead">Vertex AI 環境で利用する Application Default Credentials（ADC）の設定手順ページです。</p>
+    </div>
+  </section>
+
+  <div class="detail-shell">
+    <main id="main-content" class="detail-main">
+      <section class="detail-card">
+        <span class="badge badge-test">現在準備中（Open Beta 以降向け）</span>
+        <h2 style="margin-top:0.65rem;">手順ページを準備しています</h2>
+        <p>
+          Google Cloud Vertex AI への接続時に使用する <strong>Application Default Credentials（ADC）</strong> の準備から MeSA 本番設定までのガイドは現在準備中です。本番環境・Vertex AI の再開放に合わせて、以下の <strong>3 ステップ（3 ページ構成）</strong> へ分割して順次公開する予定です。
+        </p>
+        <ol class="checklist-steps" style="margin-bottom:1rem;">
+          <li><strong>Google Cloud への登録・プロジェクト準備（予定：<code>google-cloud.html</code>）</strong>：Google Cloud アカウント／課金設定・プロジェクト作成および Vertex AI API 有効化の手順</li>
+          <li><strong>Google Cloud CLI のインストール（予定：<code>cloud-cli.html</code>）</strong>：Windows 環境への <code>gcloud</code> CLI 導入と基本準備</li>
+          <li><strong>本番環境の接続設定（予定：<code>prod-connection-settings.html</code>）</strong>：MeSA の <code>PRODUCTION - Vertex AI (Tokyo)</code> における ADC 認証実行・リージョン／プロジェクトID登録・接続確認手順</li>
+        </ol>
+        <div class="callout callout-warn">
+          <strong class="callout-title">現在の Closed Beta では対象外です</strong>
+          開始準備中の Closed Beta（<code>v2.0.0-beta.1</code>）では <strong>Google AI Studio（API キー方式／<code>TEST - AI Studio</code>）のみ</strong> が利用対象（所定の手順完了後に利用可能）であり、Vertex AI および ADC 認証は対象外です。今後の本番環境開放・公開準備に合わせて手順を掲載予定です。
+        </div>
+        <div class="hero-actions" style="margin:1rem 0 0;">
+          <a class="btn btn-primary" href="./api-key.html">APIキー取得手順（AI Studio）を見る</a>
+          <a class="btn btn-secondary" href="./test-connection-settings.html">テスト環境の接続設定を見る</a>
+          <a class="btn btn-secondary" href="./basic-guide.html#ai-settings">基本的な使い方へ戻る</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Closed Beta First Wave 開始準備中）。</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">製品・安全性</h2>
+          <ul class="footer-links">
+            <li><a href="./index.html">製品紹介</a></li>
+            <li><a href="./how-it-works.html">仕組み</a></li>
+            <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
+            <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">環境・費用・提供</h2>
+          <ul class="footer-links">
+            <li><a href="./environments.html">テスト環境と本番環境</a></li>
+            <li><a href="./cost-billing.html">料金・Billing</a></li>
+            <li><a href="./closed-beta.html">Closed Beta の制限</a></li>
+            <li><a href="./download.html">入手・提供状況について</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">ガイド</h2>
+          <ul class="footer-links">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./api-key.html">APIキー取得手順</a></li>
+            <li><a href="./test-connection-settings.html">テスト環境の接続設定</a></li>
+            <li><a href="./adc-guide.html">ADC認証方法（準備中）</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>SETUP_GUIDE.txt</code>・<code>docs/</code> 配下各文書・<code>LICENSE.txt</code> 等）をご参照ください。</div>
+    </div>
+  </footer>
+</body>
+</html>

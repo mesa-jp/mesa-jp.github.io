@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja" data-nav-mode="c">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3省2ガイドラインへの対応方針｜MeSA</title>
+  <meta name="description" content="医療情報システムの安全管理に関する3省2ガイドラインの骨子と、MeSA 側の技術仕様の現状および医療機関・利用者側での確認事項をまとめています。">
+  <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
+  <link rel="stylesheet" href="./assets/css/site.css">
+  <script src="./assets/js/nav.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="./index.html">
+        <img class="brand-logo" src="./assets/images/mesa-icon.png" alt="" width="38" height="38">
+        <span class="brand-text-group">
+          <span class="brand-name">MeSA</span>
+          <span class="brand-sub">Medical SOAP Assistant</span>
+        </span>
+      </a>
+      <nav class="nav-desktop" aria-label="メインナビゲーション">
+        <ul class="nav-list">
+          <li class="nav-item"><a class="nav-link" href="./index.html">製品紹介</a></li>
+          <li class="nav-item"><a class="nav-link" href="./how-it-works.html">仕組み</a></li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-env-cost">
+              環境・費用 <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-env-cost" class="dropdown-panel" role="region" aria-label="環境・費用サブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./environments.html"><span class="dropdown-title">テスト環境と本番環境</span></a></li>
+                <li><a class="dropdown-link" href="./cost-billing.html"><span class="dropdown-title">料金・Billing</span></a></li>
+                <li><a class="dropdown-link" href="./closed-beta.html"><span class="dropdown-title">Closed Beta の制限</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-safety">
+              安全性・責任 <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-safety" class="dropdown-panel" role="region" aria-label="安全性・責任サブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./safety-privacy.html"><span class="dropdown-title">データ保護と利用者の責任</span></a></li>
+                <li><a class="dropdown-link" href="./guidelines.html" aria-current="page"><span class="dropdown-title">3省2ガイドラインへの対応方針</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-guide">
+              ガイド <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-guide" class="dropdown-panel" role="region" aria-label="ガイドサブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
+                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順</span></a></li>
+                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">テスト環境の接続設定</span></a></li>
+                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証方法（準備中）</span></a></li>
+                <li><a class="dropdown-link" href="./faq.html"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+        <a class="nav-cta" href="./download.html">入手・提供状況について</a>
+      </nav>
+      <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">メニュー ☰</button>
+    </div>
+    <div id="mobile-nav-drawer" class="nav-mobile-drawer" role="region" aria-label="モバイルメニュー">
+      <ul class="mobile-nav-list">
+        <li><a class="mobile-nav-link" href="./index.html">製品紹介</a></li>
+        <li><a class="mobile-nav-link" href="./how-it-works.html">仕組み</a></li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-env">環境・費用 <span>＋</span></button>
+          <ul id="mob-env" class="mobile-sub-list">
+            <li><a href="./environments.html">テスト環境と本番環境</a></li>
+            <li><a href="./cost-billing.html">料金・Billing</a></li>
+            <li><a href="./closed-beta.html">Closed Beta の制限</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-safety">安全性・責任 <span>＋</span></button>
+          <ul id="mob-safety" class="mobile-sub-list">
+            <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
+            <li><a href="./guidelines.html" aria-current="page">3省2ガイドラインへの対応方針</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
+          <ul id="mob-guide" class="mobile-sub-list">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./api-key.html">APIキー取得手順</a></li>
+            <li><a href="./test-connection-settings.html">テスト環境の接続設定</a></li>
+            <li><a href="./adc-guide.html">ADC認証方法（準備中）</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          </ul>
+        </li>
+        <li><a class="mobile-nav-link" href="./download.html">入手・提供状況について</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ 安全性・責任 ／ 3省2ガイドラインへの対応方針</div>
+      <h1>3省2ガイドラインの骨子と MeSA の対応方針</h1>
+      <p class="page-banner-lead">
+        医療情報システムに関わる3省2ガイドラインの基本的な考え方に対し、MeSA 側の技術仕様の現状（未実装・未検証事項を含む）と、医療機関・利用者側でご確認いただく事項を整理しています。
+      </p>
+    </div>
+  </section>
+
+  <div class="detail-shell has-sidebar">
+    <aside class="detail-sidebar" aria-label="ページ内セクション">
+      <button type="button" id="sidebar-mobile-toggle" class="sidebar-mobile-toggle" aria-expanded="false" aria-controls="sidebar-body">
+        このページの目次 <span>▼</span>
+      </button>
+      <div id="sidebar-body" class="sidebar-body">
+        <p class="sidebar-heading">3省2ガイドライン</p>
+        <ul class="sidebar-nav-list">
+          <li><a href="#premise">1. 位置づけと前提注意</a></li>
+          <li><a href="#framework">2. 枠組み・Q18・2省指針</a></li>
+          <li><a href="#mapping">3. 7項目の対応表と SaMD 注意</a></li>
+          <li><a href="#references">4. 詳細資料・公式ガイドライン</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main id="main-content" class="detail-main">
+      <section id="premise" class="detail-card">
+        <h2>1. 本ページの位置づけと前提注意</h2>
+        <div class="callout callout-warn" style="margin:0 0 0.85rem;">
+          <strong class="callout-title">本ページは適合証明・法的評価ではありません</strong>
+          本ページおよび本ソフトウェアの設計・本番想定仕様は、3省2ガイドラインや関係法令への適合を認証・証明・保証するものではありません。3省2ガイドラインへの適合可否は、クラウド事業者との契約内容、端末管理、二要素認証などの院内運用規程を含め、各医療機関の責任で総合的に確認・判断されるものです。
+        </div>
+        <p>
+          また、<strong>2026年11月28日現在、MeSA（<code>v2.0.0-beta.1</code>）の Closed Beta（First Wave）は開始に向けた準備段階</strong> であり、開発元からの個別説明、明示的な同意取得、個別配布、および正式な開始通知等の所定手順が完了するまで利用を開始できません。
+        </p>
+        <p style="margin-bottom:0;">
+          Closed Beta で対象となる環境はテスト環境のうち <strong>Google AI Studio（API キー方式／<code>TEST - AI Studio</code>）のみ</strong> であり、<strong>Vertex AI（テスト・本番とも）は対象外</strong> です。使用できるのは <strong>完全な架空データのみ</strong> であり、<strong>実患者データ、匿名化・仮名化等を行った患者由来情報、実際の診療会話・記録、第三者の個人情報・機密情報の入力、実診療での利用、および電子カルテへの転記はいずれも禁止</strong> しています（参加条件の詳細は <a href="./closed-beta.html">Closed Beta の制限 →</a> をご覧ください）。本ページに記載する本番環境・国内リージョン・医療機関での利用に関する内容は <strong>将来の検討に向けた設計構想の説明</strong> であり、現時点での利用許可や臨床利用の承認を意味しません。
+        </p>
+      </section>
+
+      <section id="framework" class="detail-card">
+        <h2>2. ガイドラインの枠組み・Q18・提供事業者向けガイドライン</h2>
+        <p>医療現場で外部クラウドやデジタル記録支援ツールを検討する際は、主に以下の 2 つのガイドライン群（総称して「3省2ガイドライン」）が参照されます。</p>
+        <ul>
+          <li><strong>厚生労働省「医療情報システムの安全管理に関するガイドライン」第 7.0 版（令和8年6月公表／策定通知：令和8年6月29日）</strong>：医療機関（導入・管理側）に向けた基準です。<strong>概説編・経営管理編・企画管理編・システム運用編・保守委託機関編（第7.0版新設）の 5 編</strong> と、<strong>Q&amp;A（令和8年9月版）</strong>・チェックリスト等で構成されています。</li>
+          <li><strong>総務省・経済産業省「医療情報を取り扱う情報システム・サービスの提供事業者における安全管理ガイドライン」第 2.0 版（令和7年3月28日改定）</strong>：医療機関等へ情報システムやサービスを提供する事業者に向けた基準です。</li>
+        </ul>
+
+        <h3>2.1 企画管理編 Q18 とデータ保持・リージョン指定の整理</h3>
+        <p>
+          厚生労働省ガイドライン（企画管理編 7 章「安全管理のための人的管理」遵守事項⑤）は、原則として <strong>「保存された情報を格納する情報機器等が、国内法の適用及び執行の及ぶ範囲にあることを確実にすること」</strong> を求めています。これに対し公式 Q&amp;A（<strong>企画管理編 Q18・令和8年9月版</strong>）では、生成 AI サービスのプロンプトとして医療情報を入力する際、<strong>質問文</strong>で「入力情報が AI の学習等のために保存されないことが契約等で担保されている場合」を想定して尋ねたのに対し、<strong>回答文</strong>では上記遵守事項⑤に触れたうえで、<strong>「医療情報が保存されないことが、契約等において担保されている場合は国内法の適用を受けていないサーバを利用可能」</strong> と整理しています（あくまで遵守事項⑤に関する限定的な整理です）。
+        </p>
+        <div class="callout" style="margin:0.75rem 0 0;">
+          <strong class="callout-title">実務上の注意（包括的な国外利用許可ではありません）</strong>
+          <ul style="margin:0; padding-left:1.2rem;">
+            <li><strong>確認義務の一括免除ではありません</strong>：Q18 は上記の保存情報に関する国内法適用要件に限った整理であり、国外クラウド利用全般の無条件許可や、個人情報保護法上の確認義務（外的環境の把握・委託先監督等）を一括して免除するものではありません。</li>
+            <li><strong>「非学習」と「一切の非保存」は別物です</strong>：実際のクラウド AI では、<strong>①モデル学習への利用有無、②不正利用監視（Abuse Monitoring）、③Project Logs（開発者向けログ）、④一時キャッシュ、⑤Zero Data Retention（ZDR）契約・設定、⑥データレジデンシー・リージョン設定</strong> がそれぞれ別の仕組み・契約・設定として扱われます（Google 側の比較は <a href="./safety-privacy.html">データ保護と利用者の責任 →</a> をご覧ください）。</li>
+            <li><strong>MeSA 側の補助制御と限界</strong>：現行 MeSA（<code>google-genai==2.31.0</code>）にはリクエスト単位の保存制御機能等は実装していません。将来の本番環境で東京・大阪以外のリージョン指定を拒否する設計も、不要な国外エンドポイント選択を抑える補助制御にとどまり、リージョン指定だけでログ・キャッシュや契約条件が解決するものではありません。</li>
+          </ul>
+        </div>
+
+        <h3>2.2 提供事業者向けガイドライン（総務省・経産省 第 2.0 版）と MeSA の位置付け</h3>
+        <p style="margin-bottom:0;">
+          MeSA 本体（同梱される第三者製コンポーネントを除く）には <strong>MIT License</strong>（同梱 <code>LICENSE.txt</code>）を採用しており、将来的なオープンソースとしての一般公開を目指しています。現在は一般公開に先立つ招待制 Closed Beta First Wave の開始準備段階であり、所定の手続き完了後に対象者を限定して動作確認を行う予定です（Open Beta および一般公開の時期は未定）。本ソフトウェアは、個別説明・明示同意を前提とした限定運用を予定するローカル実行ソフトウェアであり、開発者側の中継サーバーや継続的な保守・運用契約は提供していません。一方、将来の Open Beta や一般公開構想においては、提供形態、契約関係、保守・サポート・運用・情報受領・クラウド連携の有無によって提供事業者向けガイドラインの適用関係が変わり得ます。そのため MeSA 開発元を「ガイドラインの対象外」と断定せず、また法的な適用判断や公的適合認定も行わない立場として、機能境界や非提供範囲を透明化するための参考観点として同ガイドラインを参照しています（※外部クラウド事業者である Google 側の契約・規約は医療機関側での確認が必要です）。
+        </p>
+      </section>
+
+      <section id="mapping" class="detail-card">
+        <h2>3. 7項目の対応表と SaMD 該当性の注意</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="min-width:140px;">ガイドライン上の主な観点</th>
+                <th>MeSA 側の技術的対応・到達状況</th>
+                <th style="min-width:182px;">対応状況</th>
+                <th>医療機関・利用者側の確認事項</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. 外部 AI 通信・非学習・国内リージョン配慮</strong></td>
+                <td>中継サーバーなしで直接 TLS/HTTPS 通信。将来構想の本番設定では Vertex AI（ADC <code>authorized_user</code> のみ）および東京／大阪以外のリージョン指定拒否を実装済み（大阪は UI 上「現在 Gemini 未提供」表記）。本番系の認証失効・通信切断等は追加検証要。</td>
+                <td>
+                  <span class="badge" style="white-space:nowrap;background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe;margin-bottom:0.25rem;">将来構想</span><br>
+                  <span class="badge badge-test" style="white-space:nowrap;margin-bottom:0.25rem;">追加検証要</span><br>
+                  <span class="badge" style="white-space:nowrap;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;">医療機関・利用者側対応</span>
+                </td>
+                <td><strong>Closed Beta では Vertex AI 不可。</strong> 将来の本番検討時は Google Cloud 側の学習不使用、Abuse Monitoring・Logs・キャッシュ・ZDR 契約、外的環境の把握等を確認（詳細：<a href="./safety-privacy.html">安全性・プライバシー →</a>）。</td>
+              </tr>
+              <tr>
+                <td><strong>2. 要配慮個人情報の保持最小化（音声削除）</strong></td>
+                <td>通常モードでは、SOAP 下書きの GUI への挿入成功後に元録音 WAV の論理削除（<code>os.remove</code>）を試行します。保持モードでは元録音を保持し、外部音声は削除対象外です。一時作業ファイルも処理後および次回起動時に削除を試行します。強制終了・電源断時の復旧や物理的完全消去は保証しません。</td>
+                <td>
+                  <span class="badge badge-ok" style="white-space:nowrap;margin-bottom:0.25rem;">実装済み</span><br>
+                  <span class="badge badge-test" style="white-space:nowrap;margin-bottom:0.25rem;">追加検証要</span><br>
+                  <span class="badge" style="white-space:nowrap;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;">医療機関・利用者側対応</span>
+                </td>
+                <td>異常終了・ロック時の残存可能性と物理抹消非保証を踏まえた端末管理を行い、法定の診療記録保存は院内電子カルテ側で担保すること（詳細：<a href="./safety-privacy.html">安全性・プライバシー →</a>）。</td>
+              </tr>
+              <tr>
+                <td><strong>3. 認証・アクセス制御と離席時保護</strong></td>
+                <td>API キーは Windows 資格情報マネージャー、接続設定は Windows DPAPI で保護しますが、これらは二要素認証ではありません。<strong>アプリ独自のログイン画面・アプリ内二要素認証、および OS 認証と連携する権限付与機能は未実装</strong>です（現行 Closed Beta で本要件への適合は主張しません）。</td>
+                <td>
+                  <span class="badge badge-ok" style="white-space:nowrap;margin-bottom:0.15rem;">実装済み</span><br><small style="display:inline-block;margin-bottom:0.25rem;">（資格情報/DPAPI）</small><br>
+                  <span class="badge badge-prod" style="white-space:nowrap;margin-bottom:0.15rem;">未対応・未評価</span><br><small style="display:inline-block;margin-bottom:0.25rem;">（独自認証/2FA）</small><br>
+                  <span class="badge" style="white-space:nowrap;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;">医療機関・利用者側対応</span>
+                </td>
+                <td>共有アカウント禁止・OS ログオン管理・離席時ロックを徹底（Windows ログオン強化だけで二要素認証要件を満たすものではありません）。将来医療情報を扱う導入時は、厚労省第7.0版 システム運用編 14.1.1・表14-1（令和9年4月1日時点で稼働していることが想定される医療情報システムを対象に、今後、新規導入または機器入替等を伴うシステム更改を行う際の要件：端末は原則アプリログイン時二要素認証、資格情報連携・権限付与可能な場合のみ OS 等許容・OS1要素＋アプリ1要素分割不可、サーバ側要件・経過措置・相当措置）の該当有無を確認すること。</td>
+              </tr>
+              <tr>
+                <td><strong>4. 証跡（技術ログ）と異常時停止（Fail-Closed）</strong></td>
+                <td><code>app.log</code> に接続先・成否等を記録し、音声・SOAP・API キーを含めない設計とマスク処理を実装（未知例外文字列の絶対非混入は非保証）。鍵管理・読込・出自検証・環境不整合の異常時は送信を停止します（※ログ書込失敗自体で通信は止まりません）。</td>
+                <td>
+                  <span class="badge badge-ok" style="white-space:nowrap;margin-bottom:0.25rem;">実装済み</span><br>
+                  <span class="badge" style="white-space:nowrap;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;">医療機関・利用者側対応</span>
+                </td>
+                <td>本ログは電子カルテの監査証跡の代替にならないため、異常時の確認・連絡手順や院内の監査運用を別途整備すること。</td>
+              </tr>
+              <tr>
+                <td><strong>5. サイバー対策・脆弱性管理・端末保全・配布物</strong></td>
+                <td>中継サーバーを持たず単体端末で動作。依存 OSS ライセンス表示（<code>THIRD_PARTY_NOTICES.md</code> 等）を同梱。一方、<strong>コード署名・製品全体の統合 SBOM・自動更新機能はなく</strong>、一般公開向け検証用ハッシュ公開も未整備です（SmartScreen/クリーン環境確認も未完了）。</td>
+                <td>
+                  <span class="badge badge-ok" style="white-space:nowrap;margin-bottom:0.15rem;">実装済み</span><br><small style="display:inline-block;margin-bottom:0.25rem;">（OSS表示）</small><br>
+                  <span class="badge badge-prod" style="white-space:nowrap;margin-bottom:0.15rem;">未対応・未評価</span><br><small style="display:inline-block;margin-bottom:0.25rem;">（署名/SBOM/公開ﾊｯｼｭ）</small><br>
+                  <span class="badge" style="white-space:nowrap;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;">医療機関・利用者側対応</span>
+                </td>
+                <td>OS・アプリの更新、Defender/SmartScreen を無効化しないマルウェア対策、BitLocker 等のディスク暗号化、チェックリスト点検を実施すること。</td>
+              </tr>
+              <tr>
+                <td><strong>6. 組織体制・責任分界・規程と BCP</strong></td>
+                <td>準備中の限定配布段階として、機能範囲・非提供範囲・利用制限を規約・説明文書で明示しています（中継サーバーや保守・運用契約は未提供）。</td>
+                <td>
+                  <span class="badge" style="white-space:nowrap;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;margin-bottom:0.25rem;">規約等で明示</span><br>
+                  <span class="badge" style="white-space:nowrap;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;">医療機関・利用者側対応</span>
+                </td>
+                <td>将来、医療情報を扱う運用を検討する場合は、組織承認、院内規程、職員の汎用 AI 利用統制、必要な患者説明（院内掲示等）、障害時 BCP（手入力等の代替手順）等を医療機関側で整備すること。</td>
+              </tr>
+              <tr>
+                <td><strong>7. 記録の真正性・保存性と医師確認（医療機器該当性含む）</strong></td>
+                <td>固定システム指示文（要約専念・独自診断提案禁止等）と環境表示・赤字常設警告を実装。ただし AI 出力の誤認・医学的表現混入を完全に防ぐ保証はなく、専用免責ダイアログは未実装です。薬機法上の承認等は未取得、公的機関への該当性相談も未実施・未評価です。</td>
+                <td>
+                  <span class="badge badge-test" style="white-space:nowrap;margin-bottom:0.15rem;">追加検証要</span><br><small style="display:inline-block;margin-bottom:0.25rem;">（警告/出力制御）</small><br>
+                  <span class="badge badge-prod" style="white-space:nowrap;margin-bottom:0.15rem;">未対応・未評価</span><br><small style="display:inline-block;margin-bottom:0.25rem;">（SaMD相談）</small><br>
+                  <span class="badge" style="white-space:nowrap;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;">医療機関・利用者側対応</span>
+                </td>
+                <td><strong>Closed Beta 段階では実患者利用・電カル転記禁止。</strong> 将来の本番想定では医師が全件を確認・修正し、院内電子カルテへ確定保存して真正性・保存性を担保すること。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3.1 プログラム医療機器（SaMD）該当性に関するご注意</h3>
+        <div class="callout callout-warn" style="margin:0;">
+          <strong class="callout-title">公的確認未実施・生成 AI 出力の非保証について</strong>
+          <p style="margin:0 0 0.45rem;">
+            MeSA は医師の事務記録作成において、音声内容の要約と SOAP 形式の文章下書きの作成を補助する目的で設計しており、固定指示文や画面上の注意表示を備えていますが、生成 AI の性質上、誤り・欠落・不適切な医学的表現の混入を技術的に 100% 防ぐことはできません。
+          </p>
+          <p style="margin:0;">
+            また、MeSA は医薬品医療機器等法（薬機法）に基づくプログラム医療機器（SaMD）としての承認・認証・届出を取得しておらず、PMDA 等の公的機関への医療機器該当性相談も未実施（未評価）であり、法的に医療機器非該当と確定したものではありません。現行の Closed Beta では実患者データの入力、実診療での利用、および電子カルテへの転記を全面的に禁止しています。
+          </p>
+        </div>
+      </section>
+
+      <section id="references" class="detail-card">
+        <h2>4. 詳細資料・公的ガイドラインへのリンク</h2>
+        <p>各観点の技術詳細や参加制限は、サイト内の個別ページもあわせてご確認ください（一般公開準備にあわせて詳細技術資料も整備予定です）。</p>
+        <ul>
+          <li><a href="./closed-beta.html">現在の Closed Beta について →</a>（First Wave の参加条件・全面禁止事項・未確定事項）</li>
+          <li><a href="./environments.html">テスト環境と本番環境 →</a>・<a href="./cost-billing.html">料金・Billing →</a>（<code>TEST - AI Studio</code> と将来本番構想の違い・料金構造）</li>
+          <li><a href="./safety-privacy.html">データ保護と利用者の責任 →</a>（端末内3領域・Google 側保持条件・ADC 方針）</li>
+        </ul>
+        <h3>参照した公式ガイドライン（2026年11月27日確認）</h3>
+        <ul style="margin-bottom:0;">
+          <li>厚生労働省「医療情報システムの安全管理に関するガイドライン」第7.0版 掲載ページ：<a href="https://www.mhlw.go.jp/stf/shingi/0000516275_00006.html" target="_blank" rel="noopener noreferrer">厚生労働省公式ページ</a></li>
+          <li>厚生労働省「医療情報システムの安全管理に関するガイドライン Q&amp;A」（令和8年9月版）：<a href="https://www.mhlw.go.jp/content/10808000/001752355.pdf" target="_blank" rel="noopener noreferrer">公式 Q&amp;A PDF</a></li>
+          <li>総務省・経済産業省「医療情報を取り扱う情報システム・サービスの提供事業者における安全管理ガイドライン」第2.0版：<a href="https://www.meti.go.jp/policy/mono_info_service/healthcare/teikyoujigyousyagl.html" target="_blank" rel="noopener noreferrer">経済産業省公式ページ</a> ／ <a href="https://www.soumu.go.jp/menu_news/s-news/01ryutsu06_02000427.html" target="_blank" rel="noopener noreferrer">総務省報道発表</a></li>
+          <li>厚生労働省「プログラムの医療機器該当性に関するガイドライン」掲載ページ：<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000179749_00004.html" target="_blank" rel="noopener noreferrer">厚生労働省公式ページ</a></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Closed Beta First Wave 開始準備中）。</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">製品・安全性</h2>
+          <ul class="footer-links">
+            <li><a href="./index.html">製品紹介</a></li>
+            <li><a href="./how-it-works.html">仕組み</a></li>
+            <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
+            <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">環境・費用・提供</h2>
+          <ul class="footer-links">
+            <li><a href="./environments.html">テスト環境と本番環境</a></li>
+            <li><a href="./cost-billing.html">料金・Billing</a></li>
+            <li><a href="./closed-beta.html">Closed Beta の制限</a></li>
+            <li><a href="./download.html">入手・提供状況について</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">ガイド</h2>
+          <ul class="footer-links">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./api-key.html">APIキー取得手順</a></li>
+            <li><a href="./test-connection-settings.html">テスト環境の接続設定</a></li>
+            <li><a href="./adc-guide.html">ADC認証方法（準備中）</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>SETUP_GUIDE.txt</code>・<code>docs/</code> 配下各文書・<code>LICENSE.txt</code> 等）をご参照ください。</div>
+    </div>
+  </footer>
+</body>
+</html>

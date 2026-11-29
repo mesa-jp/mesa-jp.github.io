@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja" data-nav-mode="c">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>安全性・責任（Safety &amp; Responsibility）｜MeSA</title>
+  <meta name="description" content="スタンドアローン直接接続に伴う利点と利用者の管理責任、データの流れ、ローカル保存3領域、Google送信境界、APIキー保護、削除仕様。">
+  <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
+  <link rel="stylesheet" href="./assets/css/site.css">
+  <script src="./assets/js/nav.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="./index.html">
+        <img class="brand-logo" src="./assets/images/mesa-icon.png" alt="" width="38" height="38">
+        <span class="brand-text-group">
+          <span class="brand-name">MeSA</span>
+          <span class="brand-sub">Medical SOAP Assistant</span>
+        </span>
+      </a>
+      <nav class="nav-desktop" aria-label="メインナビゲーション">
+        <ul class="nav-list">
+          <li class="nav-item"><a class="nav-link" href="./index.html">製品紹介</a></li>
+          <li class="nav-item"><a class="nav-link" href="./how-it-works.html">仕組み</a></li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-env-cost">
+              環境・費用 <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-env-cost" class="dropdown-panel" role="region" aria-label="環境・費用サブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./environments.html"><span class="dropdown-title">テスト環境と本番環境</span></a></li>
+                <li><a class="dropdown-link" href="./cost-billing.html"><span class="dropdown-title">料金・Billing</span></a></li>
+                <li><a class="dropdown-link" href="./closed-beta.html"><span class="dropdown-title">Closed Beta の制限</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-safety">
+              安全性・責任 <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-safety" class="dropdown-panel" role="region" aria-label="安全性・責任サブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./safety-privacy.html" aria-current="page"><span class="dropdown-title">データ保護と利用者の責任</span></a></li>
+                <li><a class="dropdown-link" href="./guidelines.html"><span class="dropdown-title">3省2ガイドラインへの対応方針</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-guide">
+              ガイド <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-guide" class="dropdown-panel" role="region" aria-label="ガイドサブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
+                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順</span></a></li>
+                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">テスト環境の接続設定</span></a></li>
+                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証方法（準備中）</span></a></li>
+                <li><a class="dropdown-link" href="./faq.html"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+        <a class="nav-cta" href="./download.html">入手・提供状況について</a>
+      </nav>
+      <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">メニュー ☰</button>
+    </div>
+    <div id="mobile-nav-drawer" class="nav-mobile-drawer" role="region" aria-label="モバイルメニュー">
+      <ul class="mobile-nav-list">
+        <li><a class="mobile-nav-link" href="./index.html">製品紹介</a></li>
+        <li><a class="mobile-nav-link" href="./how-it-works.html">仕組み</a></li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-env">環境・費用 <span>＋</span></button>
+          <ul id="mob-env" class="mobile-sub-list">
+            <li><a href="./environments.html">テスト環境と本番環境</a></li>
+            <li><a href="./cost-billing.html">料金・Billing</a></li>
+            <li><a href="./closed-beta.html">Closed Beta の制限</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-safety">安全性・責任 <span>＋</span></button>
+          <ul id="mob-safety" class="mobile-sub-list">
+            <li><a href="./safety-privacy.html" aria-current="page">データ保護と利用者の責任</a></li>
+            <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
+          <ul id="mob-guide" class="mobile-sub-list">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./api-key.html">APIキー取得手順</a></li>
+            <li><a href="./test-connection-settings.html">テスト環境の接続設定</a></li>
+            <li><a href="./adc-guide.html">ADC認証方法（準備中）</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          </ul>
+        </li>
+        <li><a class="mobile-nav-link" href="./download.html">入手・提供状況について</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ 安全性・責任 ／ データ保護と利用者の責任</div>
+      <h1>安全性・データ管理と利用者の責任</h1>
+      <p class="page-banner-lead">
+        スタンドアローン直接接続の利点・管理責任、端末内の保存3領域、Google への送信境界、API キー保護、削除仕様を開示します。
+      </p>
+    </div>
+  </section>
+
+  <div class="detail-shell has-sidebar">
+    <aside class="detail-sidebar" aria-label="ページ内セクション">
+      <button type="button" id="sidebar-mobile-toggle" class="sidebar-mobile-toggle" aria-expanded="false" aria-controls="sidebar-body">
+        このページの目次 <span>▼</span>
+      </button>
+      <div id="sidebar-body" class="sidebar-body">
+        <p class="sidebar-heading">安全性・責任</p>
+        <ul class="sidebar-nav-list">
+          <li><a href="#standalone-duty">直接接続と利用者の責任</a></li>
+          <li><a href="#data-flow">データの流れ</a></li>
+          <li><a href="#local-storage">ローカル保存</a></li>
+          <li><a href="#google-transmission">Googleへの送信と保持</a></li>
+          <li><a href="#api-key-management">APIキー・ADC認証管理</a></li>
+          <li><a href="#data-deletion">データ削除</a></li>
+        </ul>
+        <p class="sidebar-heading" style="margin-top:1rem;">関連ページ</p>
+        <ul class="sidebar-nav-list">
+          <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
+          <li><a href="./closed-beta.html">Closed Beta について</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main id="main-content" class="detail-main">
+      <section id="standalone-duty" class="detail-card">
+        <h2>スタンドアローン直接接続の利点と利用者の管理責任</h2>
+        <p>
+          MeSA は、一般的な <strong>SaaS（Software as a Service：提供事業者のクラウドサーバー上で稼働するソフトウェアをインターネット経由で利用するサービス形態）</strong> とは異なり、MeSA 開発元やその他の仲介サーバーへ音声を集約保管せず、利用者の Windows PC から直接 Google API へ接続します。仲介料やサーバー管理コストがなく中継サーバー侵害による一括流出リスクを受けない反面、Windows 限定となり、PC 自身のアクセス制御・暗号化や<strong>「どの設定・契約区分で外部 AI へ送るか」「音声や個人情報をどう扱うか」を把握し管理する責任</strong>が利用者自身に伴います。
+        </p>
+        <figure class="visual-card" style="margin:0.85rem 0 0;">
+          <a class="figure-zoom" href="./assets/images/diag-standalone-direct.svg" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/images/diag-standalone-direct.svg" alt="SaaS型とMeSA直接接続型の比較図">
+          </a>
+        </figure>
+      </section>
+
+      <section id="data-flow" class="detail-card">
+        <h2>データの流れ（ローカル処理と外部通信の境界）</h2>
+        <p>録音中は外部通信しませんが、送信操作時は圧縮音声と指示文が TLS 暗号化経由で Google の API エンドポイントへ直接送信されます。</p>
+        <figure class="visual-card" style="margin:0.85rem 0 0;">
+          <a class="figure-zoom" href="./assets/images/diag-data-flow.svg" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/images/diag-data-flow.svg" alt="ローカル保存3領域、Googleへの送信・非送信境界、AI StudioおよびVertex AIの比較">
+          </a>
+        </figure>
+      </section>
+
+      <section id="local-storage" class="detail-card">
+        <h2>ローカル保存の詳細（端末内の3領域）</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>保管領域</th>
+                <th>具体的なパス・保存データ</th>
+                <th>保護方式・限界</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. アプリ管理フォルダ</strong></td>
+                <td><code>%LOCALAPPDATA%\<wbr>MedicalSOAPAssistant\</code><br>録音 WAV（<code>records/*.wav</code>）、一時 OGG（<code>Temp/</code>）、指示文・辞書（<code>config/</code>）、技術ログ（<code>logs/app.log</code>）</td>
+                <td>録音 WAV は<strong>平文（非暗号化）</strong>で保存。WAV 末尾に出自証明・改ざん検知用の <strong>MeSA独自署名データ</strong> を付与（盗聴防止の音声暗号化ではありません）。</td>
+              </tr>
+              <tr>
+                <td><strong>2. 暗号化接続設定</strong></td>
+                <td><code>config/profiles.dat</code><br>接続プロファイル一覧、環境種別、モデル識別子、Credential Manager 参照名</td>
+                <td>Windows 標準 DPAPI（<code>CryptProtectData</code>）により、現在のログオンユーザー権限でのみ復号可能です。</td>
+              </tr>
+              <tr>
+                <td><strong>3. Windows 資格情報マネージャー</strong></td>
+                <td>Windows 資格情報マネージャー（Windows が管理する暗号化された資格情報保管領域）<br>Google API キー本体、音声出自検証用 HMAC 鍵</td>
+                <td>平文ファイルには保存しません。同一ユーザー権限のマルウェア対策・盗難対策として OS ロックや BitLocker の併用を前提とします。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="google-transmission" class="detail-card">
+        <h2>Google への送信項目と保持条件</h2>
+        <ul>
+          <li><strong>送信される情報</strong>：圧縮音声（Ogg Opus）、固定システム指示＋ユーザー指示文、有効な辞書テキスト、生成設定、API 認証情報（HTTPS ヘッダ）等。</li>
+          <li><strong>アプリから明示送信されない情報</strong>：非圧縮 WAV、ファイル名・絶対パス、録音・相談日時、<code>profiles.dat</code>、HMAC 鍵、<code>app.log</code>。</li>
+        </ul>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>比較項目</th>
+                <th>Google AI Studio<br>（Unpaid / 無料枠）</th>
+                <th>Google AI Studio<br>（Paid / 有料枠）</th>
+                <th>Google Cloud Vertex AI<br>（GCP Billing）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>モデル学習・改善利用</strong></td>
+                <td><strong>利用され得る</strong>（製品改善・人手レビュー対象）</td>
+                <td><strong>学習・改善には不使用</strong>（DPA 適用）</td>
+                <td><strong>学習には不使用</strong>（Google Cloud Service Specific Terms）</td>
+              </tr>
+              <tr>
+                <td><strong>データ保持・監視・キャッシュ</strong></td>
+                <td>人手レビュー対象になり得ます</td>
+                <td>不正利用監視（<strong>Abuse Monitoring：最大 55 日保持</strong>＋限定的手動確認）および Project Logs 等が適用</td>
+                <td>無条件ゼロ保持ではありません。既定キャッシュ（最大24時間）や不正利用監視の免除・ZDR（ゼロ保持）構成は契約・プロジェクト設定の確認が必要</td>
+              </tr>
+              <tr>
+                <td><strong>国内リージョン指定</strong></td>
+                <td><strong>不可</strong>（日本国内処理非保証）</td>
+                <td><strong>不可</strong>（日本国内処理非保証）</td>
+                <td><strong>可</strong>（MeSA 本番環境では東京 <code>asia-northeast1</code>・大阪 <code>asia-northeast2</code> のみ許可）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.88rem; color:#475569; margin-bottom:0;">
+          ※現行 MeSA（<code>google-genai==2.31.0</code>）はリクエスト単位の <code>store</code> 指定を送信しません。Google 公式確認日：2026-11-21（AI Studio）／最新の Vertex AI・GCP 契約条件は Google Cloud 公式文書もあわせてご確認ください。
+        </p>
+      </section>
+
+      <section id="api-key-management" class="detail-card">
+        <h2>API キー管理（BYOK）と ADC 認証の管理</h2>
+        <h3>API キー管理（Google AI Studio 用）</h3>
+        <ul>
+          <li>API キーはご自身の責任で管理します。MeSA 画面の入力欄は伏字固定（表示ボタンなし）で、保存後は Windows 資格情報マネージャーへ格納されます。</li>
+          <li>漏えい疑い時は開発者への連絡前に操作を止め、直ちに Google AI Studio でキーを削除（無効化）してください。</li>
+        </ul>
+
+        <h3>ADC 認証管理（Google Cloud Vertex AI 用｜Closed Beta 対象外）</h3>
+        <ul>
+          <li><strong>サービスアカウント JSON 秘密鍵には非対応</strong>：MeSA は <code>type: "service_account"</code> の秘密鍵 JSON ファイルには対応していません（コード上で読み込みを拒否します）。Google Cloud の公式セキュリティベストプラクティスでも、ユーザー管理のサービスアカウント JSON 鍵は既定で失効期限がなく複製や誤配布による漏えいリスクが高いため、利用を避けることが強く推奨されています。</li>
+          <li><strong>許可される ADC 形式と端末上の保護</strong>：MeSA が許可するのは <code>gcloud auth application-default login</code> 等により発行されるユーザー認証形式（<code>authorized_user</code> 形式：<code>%APPDATA%\gcloud\application_default_credentials.json</code> 等）のみです。ただしこのファイルもローカル PC 上に認証トークン情報を保持するため、<strong>Windows ログオンアカウントの分離（共有アカウント禁止）、離席時の画面ロック、BitLocker 等によるディスク暗号化</strong> を必ず併用してください。</li>
+          <li><strong>不要時・漏えい疑い時の失効</strong>：端末を廃棄・譲渡する場合や認証情報の漏えいが疑われる場合は、直ちに <code>gcloud auth application-default revoke</code> を実行するか Google アカウント側でアクセス権を取り消してください（※現在の Closed Beta では Vertex AI および ADC 認証自体が利用対象外です）。</li>
+        </ul>
+      </section>
+
+      <section id="data-deletion" class="detail-card">
+        <h2>データ削除と限界（削除の試行・物理抹消非保証）</h2>
+        <ul>
+          <li><strong>通常送信後の削除試行</strong>：通常モードでは、SOAP 下書きの画面（GUI）への挿入成功後に元録音 WAV の論理削除（<code>os.remove</code>）を試行します（保持設定・外部音声は対象外、一時 OGG 等も処理終了時・次回起動時に削除試行）。</li>
+          <li><strong>限界</strong>：OS やファイルロック等により残存する場合があり、記憶媒体からの物理的完全抹消を保証するものではありません。</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Closed Beta First Wave 開始準備中）。</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">製品・安全性</h2>
+          <ul class="footer-links">
+            <li><a href="./index.html">製品紹介</a></li>
+            <li><a href="./how-it-works.html">仕組み</a></li>
+            <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
+            <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">環境・費用・提供</h2>
+          <ul class="footer-links">
+            <li><a href="./environments.html">テスト環境と本番環境</a></li>
+            <li><a href="./cost-billing.html">料金・Billing</a></li>
+            <li><a href="./closed-beta.html">Closed Beta の制限</a></li>
+            <li><a href="./download.html">入手・提供状況について</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">ガイド</h2>
+          <ul class="footer-links">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./api-key.html">APIキー取得手順</a></li>
+            <li><a href="./test-connection-settings.html">テスト環境の接続設定</a></li>
+            <li><a href="./adc-guide.html">ADC認証方法（準備中）</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>SETUP_GUIDE.txt</code>・<code>docs/</code> 配下各文書・<code>LICENSE.txt</code> 等）をご参照ください。｜Google 公式ポリシー確認日：2026-11-21。</div>
+    </div>
+  </footer>
+</body>
+</html>

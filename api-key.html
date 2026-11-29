@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ja" data-nav-mode="c">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google AI Studio APIキー取得手順（実画面ガイド）｜MeSA</title>
+  <meta name="description" content="Google AI Studio にアクセスしてから Gemini API キーを取得（コピー）するまでを実画面スクリーンショットで説明する専用手順ページです。">
+  <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
+  <link rel="stylesheet" href="./assets/css/site.css">
+  <script src="./assets/js/nav.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="./index.html">
+        <img class="brand-logo" src="./assets/images/mesa-icon.png" alt="" width="38" height="38">
+        <span class="brand-text-group">
+          <span class="brand-name">MeSA</span>
+          <span class="brand-sub">Medical SOAP Assistant</span>
+        </span>
+      </a>
+      <nav class="nav-desktop" aria-label="メインナビゲーション">
+        <ul class="nav-list">
+          <li class="nav-item"><a class="nav-link" href="./index.html">製品紹介</a></li>
+          <li class="nav-item"><a class="nav-link" href="./how-it-works.html">仕組み</a></li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-env-cost">
+              環境・費用 <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-env-cost" class="dropdown-panel" role="region" aria-label="環境・費用サブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./environments.html"><span class="dropdown-title">テスト環境と本番環境</span></a></li>
+                <li><a class="dropdown-link" href="./cost-billing.html"><span class="dropdown-title">料金・Billing</span></a></li>
+                <li><a class="dropdown-link" href="./closed-beta.html"><span class="dropdown-title">Closed Beta の制限</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-safety">
+              安全性・責任 <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-safety" class="dropdown-panel" role="region" aria-label="安全性・責任サブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./safety-privacy.html"><span class="dropdown-title">データ保護と利用者の責任</span></a></li>
+                <li><a class="dropdown-link" href="./guidelines.html"><span class="dropdown-title">3省2ガイドラインへの対応方針</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-guide">
+              ガイド <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-guide" class="dropdown-panel" role="region" aria-label="ガイドサブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
+                <li><a class="dropdown-link" href="./api-key.html" aria-current="page"><span class="dropdown-title">APIキー取得手順</span></a></li>
+                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">テスト環境の接続設定</span></a></li>
+                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証方法（準備中）</span></a></li>
+                <li><a class="dropdown-link" href="./faq.html"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+        <a class="nav-cta" href="./download.html">入手・提供状況について</a>
+      </nav>
+      <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">メニュー ☰</button>
+    </div>
+    <div id="mobile-nav-drawer" class="nav-mobile-drawer" role="region" aria-label="モバイルメニュー">
+      <ul class="mobile-nav-list">
+        <li><a class="mobile-nav-link" href="./index.html">製品紹介</a></li>
+        <li><a class="mobile-nav-link" href="./how-it-works.html">仕組み</a></li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-env">環境・費用 <span>＋</span></button>
+          <ul id="mob-env" class="mobile-sub-list">
+            <li><a href="./environments.html">テスト環境と本番環境</a></li>
+            <li><a href="./cost-billing.html">料金・Billing</a></li>
+            <li><a href="./closed-beta.html">Closed Beta の制限</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-safety">安全性・責任 <span>＋</span></button>
+          <ul id="mob-safety" class="mobile-sub-list">
+            <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
+            <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
+          <ul id="mob-guide" class="mobile-sub-list">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./api-key.html" aria-current="page">APIキー取得手順</a></li>
+            <li><a href="./test-connection-settings.html">テスト環境の接続設定</a></li>
+            <li><a href="./adc-guide.html">ADC認証方法（準備中）</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          </ul>
+        </li>
+        <li><a class="mobile-nav-link" href="./download.html">入手・提供状況について</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ ガイド ／ APIキー取得手順</div>
+      <h1>Google AI Studio にアクセスして APIキーを取得する手順</h1>
+      <p class="page-banner-lead">
+        Google AI Studio（<code>https://aistudio.google.com/</code>）を開いて初期確認を済ませ、APIキーをクリップボードへコピーするまでのみを実際の画面に沿って説明します（2026年11月 画面確認ベース／実画面スクリーンショット付き）。
+      </p>
+    </div>
+  </section>
+
+  <div class="detail-shell has-sidebar">
+    <aside class="detail-sidebar" aria-label="ページ内セクション">
+      <button type="button" id="sidebar-mobile-toggle" class="sidebar-mobile-toggle" aria-expanded="false" aria-controls="sidebar-body">
+        このページの目次 <span>▼</span>
+      </button>
+      <div id="sidebar-body" class="sidebar-body">
+        <p class="sidebar-heading">取得手順の目次</p>
+        <ul class="sidebar-nav-list">
+          <li><a href="#before-start">はじめに（このページの範囲）</a></li>
+          <li><a href="#step-1">1. アクセスと利用条件の確認</a></li>
+          <li><a href="#step-2">2. 利用目的の選択</a></li>
+          <li><a href="#step-3">3. 左下の鍵アイコンを開く</a></li>
+          <li><a href="#step-4">4. APIキー一覧画面の確認</a></li>
+          <li><a href="#step-5">5. 詳細を開いて「鍵をコピー」</a></li>
+          <li><a href="#after-copy">次のステップと取扱い</a></li>
+        </ul>
+        <p class="sidebar-heading" style="margin-top: 1.1rem;">関連ページ</p>
+        <ul class="sidebar-nav-list">
+          <li><a href="./basic-guide.html#initial-setup">基本設定の流れを見る</a></li>
+          <li><a href="./test-connection-settings.html#register-steps">MeSA への登録手順へ進む</a></li>
+          <li><a href="./cost-billing.html#cost">Billing（料金枠）の確認を見る</a></li>
+          <li><a href="./closed-beta.html">Closed Beta の利用条件を見る</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main id="main-content" class="detail-main">
+
+      <!-- はじめに -->
+      <section id="before-start" class="detail-card">
+        <h2>このページの範囲と事前に準備するもの</h2>
+        <p>
+          このページでは、<strong>Google AI Studio にアクセスしてから APIキーを取得（コピー）するまで</strong>の手順のみを説明します。取得したキーを MeSA へ登録する操作は <a href="./test-connection-settings.html">テスト環境の接続設定</a>、基本設定の流れは <a href="./basic-guide.html#initial-setup">初期設定の案内</a>、Billing・料金条件は <a href="./cost-billing.html#cost">料金・Billing</a>、Closed Beta の参加条件・禁止事項は <a href="./closed-beta.html">Closed Beta の制限</a> をご参照ください。
+        </p>
+        <ul>
+          <li><strong>Web ブラウザ</strong>：Google Chrome または Microsoft Edge を推奨します。</li>
+          <li><strong>満 18 歳以上の Google アカウント</strong>：あらかじめサインインできる個人用アカウントをご用意ください（※医療機関・大学等の Google Workspace アカウントは組織ポリシーにより利用が制限される場合があります）。</li>
+          <li><strong>アクセス先 URL</strong>：<a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer">https://aistudio.google.com/</a></li>
+        </ul>
+        <div class="callout" style="margin-bottom:0;">
+          <strong class="callout-title">画面の見方（拡大表示・黒塗り・赤枠について）</strong>
+          <ul style="margin:0; padding-left:1.3rem;">
+            <li><strong>文字が小さく見にくい場合</strong>：<strong>画像をクリックすると画面内で拡大表示されます</strong>（各画像下の「別タブで拡大表示 ↗」からは新タブで開けます）。</li>
+            <li><strong>黒塗り枠・赤枠</strong>：個人アカウント情報・APIキー本体・プロジェクト識別子等は保護のため「非表示」枠で隠しています。また、クリック箇所の目印として赤い枠と番号を付けています。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 1. アクセスと利用条件の確認 -->
+      <section id="step-1" class="detail-card">
+        <h2>1. Google AI Studio にアクセスし、利用条件に同意する</h2>
+        <p>
+          Web ブラウザで <a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer">https://aistudio.google.com/</a> にアクセスします（まだ Google アカウントにログインしていない場合は、先に通常の Google ログイン画面が表示されますので、ご自身のアカウントでサインインしてください）。
+        </p>
+
+        <h3>画面 1：初回アクセス時のオンボーディング画面</h3>
+        <p>
+          初めて Google AI Studio を開くと、「<strong>Google AI Studio へようこそ</strong>」という画面が表示されます。記載されているデータ取扱い（無料枠等では入力内容が改善に利用され得るため機密情報・個人情報は送信しないこと）を確認してください。
+        </p>
+        <figure class="visual-card" style="margin:0.85rem 0;">
+          <a class="figure-zoom" href="./assets/images/ai-studio-step-01.jpg" target="_blank" rel="noopener noreferrer" title="クリックすると新しいタブで原寸大の画像を開きます">
+            <img src="./assets/images/ai-studio-step-01.jpg" alt="Google AI Studio へようこそ の初期画面（チェックボックス未選択状態）">
+          </a>
+          <figcaption>画像 1：初回アクセス直後の画面。チェックを入れる前は下部の「続行 →」ボタンが薄い灰色のまま押せない状態になっています。<span class="zoom-note">（<a href="./assets/images/ai-studio-step-01.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
+        </figure>
+
+        <h3>画面 2：必須項目にチェックを入れて「続行 →」をクリック</h3>
+        <ol class="checklist-steps">
+          <li><strong>1つ目のチェックボックス（<code>* 私は 18 歳以上であり〜</code>）にチェック</strong>を入れます（<strong>必須</strong>）。</li>
+          <li><strong>2つ目のチェックボックス（メールでのアップデート・ニュース等の受け取り）は任意</strong>です。お知らせメールが不要な場合はチェックを入れずに進めてください（画面では必須の 1 つ目のみチェックした状態を示しています）。</li>
+          <li>「Gemini API 追加利用規約」「スターター ティア追加利用規約」「Google プライバシー ポリシー」への同意内容を確認し、黒く変わった <span class="ui-btn">続行 →</span> ボタンをクリックします。</li>
+        </ol>
+        <figure class="visual-card" style="margin:0.85rem 0 0;">
+          <a class="figure-zoom" href="./assets/images/ai-studio-step-02.jpg" target="_blank" rel="noopener noreferrer" title="クリックすると新しいタブで原寸大の画像を開きます">
+            <img src="./assets/images/ai-studio-step-02.jpg" alt="必須チェックボックスにチェックを入れて黒くなった 続行 ボタンをクリックする画面">
+          </a>
+          <figcaption>画像 2：1つ目の必須チェックを入れると、下部の「続行 →」ボタンが黒くなりクリックできるようになります。<span class="zoom-note">（<a href="./assets/images/ai-studio-step-02.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
+        </figure>
+      </section>
+
+      <!-- 2. 利用目的の選択 -->
+      <section id="step-2" class="detail-card">
+        <h2>2. 利用目的（「Gemini API を使用した開発」）を選択する</h2>
+        <p>
+          続いて「<strong>Google AI Studio をご利用の目的を教えてください。</strong>」という画面が表示されます（※すでに以前 Google AI Studio を利用したことがあるアカウントでは、手順 1・2 は省略され、直接手順 3 の画面が開きます）。
+        </p>
+
+        <h3>画面 3：選択肢が表示された状態</h3>
+        <p>
+          画面上に 4 つの選択肢が表示されます。初期状態では別の項目（例：「Gemini と話そう」）がハイライトされている場合がありますが、そのままにせず次の項目を選び直します。
+        </p>
+        <figure class="visual-card" style="margin:0.85rem 0;">
+          <a class="figure-zoom" href="./assets/images/ai-studio-step-03.jpg" target="_blank" rel="noopener noreferrer" title="クリックすると新しいタブで原寸大の画像を開きます">
+            <img src="./assets/images/ai-studio-step-03.jpg" alt="Google AI Studio の利用目的を選択する画面（4択表示）">
+          </a>
+          <figcaption>画像 3：利用目的の選択画面（初期状態）。<span class="zoom-note">（<a href="./assets/images/ai-studio-step-03.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
+        </figure>
+
+        <h3>画面 4：「Gemini API を使用した開発」をクリックして「続行 →」</h3>
+        <ol class="checklist-steps">
+          <li>一覧の中から上から 2 番目の <span class="ui-btn">Gemini API を使用した開発</span> をクリックして選択状態にします（右側のイラストが <code>&lt; &gt;</code> に切り替わります）。</li>
+          <li>右下の <span class="ui-btn">続行 →</span> をクリックします。</li>
+        </ol>
+        <figure class="visual-card" style="margin:0.85rem 0 0;">
+          <a class="figure-zoom" href="./assets/images/ai-studio-step-04.jpg" target="_blank" rel="noopener noreferrer" title="クリックすると新しいタブで原寸大の画像を開きます">
+            <img src="./assets/images/ai-studio-step-04.jpg" alt="Gemini API を使用した開発 を選択し、右下の 続行 ボタンをクリックする画面">
+          </a>
+          <figcaption>画像 4：「Gemini API を使用した開発」を選び、「続行 →」をクリックしてメイン画面へ進みます。<span class="zoom-note">（<a href="./assets/images/ai-studio-step-04.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
+        </figure>
+      </section>
+
+      <!-- 3. 左下の鍵アイコンを開く -->
+      <section id="step-3" class="detail-card">
+        <h2>3. メイン画面左下の鍵アイコン（「Get API key」）を開く</h2>
+        <p>
+          オンボーディングが完了すると、Google AI Studio のメイン画面（Playground / Temporary chat）が開きます。画面中央や右側に入力欄や設定パネルがありますが、APIキーの発行・確認には使いません。
+        </p>
+
+        <h3>画面 5：メイン画面（左下に注目）</h3>
+        <p>
+          画面の<strong>一番左下</strong>（アカウント表示のすぐ上）に、ベル・歯車・虫眼鏡・<strong>鍵</strong>の小さなアイコンが 4 つ並んでいます。右端の<strong>鍵アイコン</strong>を確認してください。
+        </p>
+        <figure class="visual-card" style="margin:0.85rem 0;">
+          <a class="figure-zoom" href="./assets/images/ai-studio-step-05.jpg" target="_blank" rel="noopener noreferrer" title="クリックすると新しいタブで原寸大の画像を開きます">
+            <img src="./assets/images/ai-studio-step-05.jpg" alt="Google AI Studio のメイン画面。左下に小さな4つのアイコンが並んでいる">
+          </a>
+          <figcaption>画像 5：メイン画面（Playground）。左サイドバーの一番下にあるアイコン列の右端に「鍵」アイコンがあります。<span class="zoom-note">（<a href="./assets/images/ai-studio-step-05.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
+        </figure>
+
+        <h3>画面 6：鍵アイコンにカーソルを合わせてクリック</h3>
+        <ol class="checklist-steps">
+          <li>左下の<strong>鍵アイコン</strong>にマウスカーソルを合わせると、<span class="ui-btn">Get API key</span> という吹き出しが表示されます。</li>
+          <li>その<strong>鍵アイコンをクリック</strong>します（この操作で API キー一覧画面へ移動します）。</li>
+        </ol>
+        <figure class="visual-card" style="margin:0.85rem 0 0;">
+          <a class="figure-zoom" href="./assets/images/ai-studio-step-06.jpg" target="_blank" rel="noopener noreferrer" title="クリックすると新しいタブで原寸大の画像を開きます">
+            <img src="./assets/images/ai-studio-step-06.jpg" alt="左下の鍵アイコンにカーソルを合わせて Get API key の表示が出た画面">
+          </a>
+          <figcaption>画像 6：鍵アイコンに「Get API key」が表示された状態。ここをクリックします（※左メニューの「Dashboard」からでも同じ画面へ進めます）。<span class="zoom-note">（<a href="./assets/images/ai-studio-step-06.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
+        </figure>
+      </section>
+
+      <!-- 4. APIキー一覧画面の確認 -->
+      <section id="step-4" class="detail-card">
+        <h2>4. API キー一覧画面でキーを確認（または新規作成）する</h2>
+        <p>
+          「<strong>API キー</strong>」画面が開きます。ここでご自身のアカウントに作成された API キーを確認します。
+        </p>
+
+        <h3>画面 7：API キー管理画面</h3>
+        <ul>
+          <li><strong>初回利用で既定のキーが自動作成されている場合（画像 7 の状態）</strong>：一覧に <code>Default Gemini API Key</code>（プロジェクト：<code>Default Gemini Project</code>、請求階層：<code>無料枠</code>）が表示されています。一覧左側の<strong>キー名のリンク</strong>（赤枠部分）をクリックして詳細画面を開いてください。</li>
+          <li><strong>一覧にキーが 1 つも表示されない場合（すでに Google Cloud を利用中のアカウント等）</strong>：右上の <span class="ui-btn">API キーを作成</span> ボタンをクリックし、評価用に使う Google Cloud プロジェクトを選択して新しいキーを作成してください（プロジェクトが選択肢に出ない場合は、画面中央下の <span class="ui-btn">プロジェクトをインポート</span> から対象プロジェクトを取り込みます）。</li>
+        </ul>
+        <figure class="visual-card" style="margin:0.85rem 0;">
+          <a class="figure-zoom" href="./assets/images/ai-studio-step-07.jpg" target="_blank" rel="noopener noreferrer" title="クリックすると新しいタブで原寸大の画像を開きます">
+            <img src="./assets/images/ai-studio-step-07.jpg" alt="API キー一覧画面。既定の Default Gemini API Key と右上の API キーを作成 ボタンを示す">
+          </a>
+          <figcaption>画像 7：API キー一覧画面。初回は「Default Gemini API Key」が自動生成されていることがあります。詳細を開くには左のキー名をクリックします。<span class="zoom-note">（<a href="./assets/images/ai-studio-step-07.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
+        </figure>
+
+        <div class="callout callout-warn" style="margin-bottom:0;">
+          <strong class="callout-title">プロジェクト選択時のご注意（既存の Google Cloud 利用者向け）</strong>
+          研究・病院・別業務ですでに稼働中の本番 Google Cloud プロジェクトをお持ちの場合、誤ってそのプロジェクトを選択・インポートしないでください。請求や利用上限が混ざるのを防ぐため、個人で管理できる検証用プロジェクトでの作成をおすすめします。
+        </div>
+      </section>
+
+      <!-- 5. 詳細を開いて「鍵をコピー」 -->
+      <section id="step-5" class="detail-card">
+        <h2>5. 「API キーの詳細」から「鍵をコピー」をクリックする</h2>
+        <p>
+          キー名をクリックする（または新規作成を完了する）と、画面中央に「<strong>API キーの詳細</strong>」ダイアログが表示されます。
+        </p>
+
+        <h3>画面 8：「鍵をコピー」でクリップボードへコピー（取得完了）</h3>
+        <ol class="checklist-steps">
+          <li>ダイアログ内に、発行された <strong>API キー</strong>（2026 年現在の標準形式では <code>AQ.</code> 等で始まる長い英数字・記号列）とプロジェクト情報が表示されていることを確認します。</li>
+          <li>ダイアログ右下の <span class="ui-btn">鍵をコピー</span> ボタンをクリックします。これで API キーがパソコンのクリップボードにコピーされます。</li>
+          <li>コピーができたら、右上の <code>×</code> でダイアログを閉じて構いません。Google AI Studio 側での操作は以上で完了です。</li>
+        </ol>
+        <figure class="visual-card" style="margin:0.85rem 0 0;">
+          <a class="figure-zoom" href="./assets/images/ai-studio-step-08.jpg" target="_blank" rel="noopener noreferrer" title="クリックすると新しいタブで原寸大の画像を開きます">
+            <img src="./assets/images/ai-studio-step-08.jpg" alt="API キーの詳細ダイアログ。右下の 鍵をコピー ボタンを赤枠で強調表示">
+          </a>
+          <figcaption>画像 8：「API キーの詳細」画面。右下の「鍵をコピー」をクリックすれば API キーの取得は完了です。<span class="zoom-note">（<a href="./assets/images/ai-studio-step-08.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
+        </figure>
+      </section>
+
+      <!-- 完了後の取扱い -->
+      <section id="after-copy" class="detail-card">
+        <h2>次のステップと API キー取得後のご注意</h2>
+        <div class="callout callout-ok" style="margin-top:0;">
+          <strong class="callout-title">Google AI Studio での API キー取得はここまでで完了です</strong>
+          <p style="margin:0.25rem 0 0.85rem;">
+            コピーした状態のまま次の手順へ進み、MeSA の「<span class="ui-btn">🌐 AI接続設定</span>」（<code>TEST - AI Studio</code>）へ API キーを登録してください。
+          </p>
+          <a class="btn btn-primary" href="./test-connection-settings.html#register-steps">次のステップ：テスト環境の接続設定へ進む →</a>
+        </div>
+
+        <div class="callout callout-danger">
+          <strong class="callout-title">API キーの取扱いに関する禁止事項（厳守）</strong>
+          <ul style="margin:0; padding-left:1.3rem;">
+            <li><strong>メモ帳・Word・Excel・付箋などに平文で保存しない</strong>：API キーをテキストファイル等に書き残さず、MeSA の設定画面へ直接貼り付けてください（MeSA 内部では Windows 資格情報マネージャーに暗号化保存されます）。</li>
+            <li><strong>メール・チャット・スクリーンショットで送らない</strong>：操作相談や不具合報告の画面画像を共有する際も、画像 8 の「API キーの詳細」や一覧のキー文字が写ったまま送信しないでください。</li>
+            <li><strong>ご本人専用として使用する</strong>：取得したキーはテスターご本人の評価用途のみで使用し、他者と共有しないでください。</li>
+          </ul>
+        </div>
+
+        <p style="margin-bottom:0.45rem; font-size:0.93rem; color:var(--text-muted);">
+          <strong>その他の確認事項：</strong>
+          <a href="./cost-billing.html#cost">Billing・料金条件を見る →</a> ／
+          <a href="./closed-beta.html">Closed Beta の制限を確認する →</a> ／
+          <a href="./basic-guide.html#initial-setup">基本的な使い方（基本設定の流れ）へ →</a>
+        </p>
+
+        <div class="callout" style="margin:1rem 0 0.9rem; background:#f8fafc; border-left-color:#94a3b8; color:#334155;">
+          <strong class="callout-title" style="color:var(--navy);">Google および Google AI Studio に関する表示について</strong>
+          <p style="margin:0 0 0.45rem;">
+            本ページに掲載している Google AI Studio 等の画面画像は、操作手順を説明する目的で掲載しています。Google、Google AI Studio および関連する名称・商標・製品画面等に関する権利は、それぞれの権利者に帰属します。
+          </p>
+          <p style="margin:0;">
+            本サイトは Google LLC とは無関係の個人によって運営されており、Google の公式サイト・公式ガイドではなく、Google による公式な提供、推奨、承認、提携を受けたものではありません。
+          </p>
+        </div>
+
+        <p style="margin-bottom:0;"><a class="back-to-top" href="#top">↑ このページの先頭へ戻る</a></p>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Closed Beta First Wave 開始準備中）。</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">製品・安全性</h2>
+          <ul class="footer-links">
+            <li><a href="./index.html">製品紹介</a></li>
+            <li><a href="./how-it-works.html">仕組み</a></li>
+            <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
+            <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">環境・費用・提供</h2>
+          <ul class="footer-links">
+            <li><a href="./environments.html">テスト環境と本番環境</a></li>
+            <li><a href="./cost-billing.html">料金・Billing</a></li>
+            <li><a href="./closed-beta.html">Closed Beta の制限</a></li>
+            <li><a href="./download.html">入手・提供状況について</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">ガイド</h2>
+          <ul class="footer-links">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./api-key.html">APIキー取得手順</a></li>
+            <li><a href="./test-connection-settings.html">テスト環境の接続設定</a></li>
+            <li><a href="./adc-guide.html">ADC認証方法（準備中）</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>SETUP_GUIDE.txt</code>・<code>docs/</code> 配下各文書・<code>LICENSE.txt</code> 等）をご参照ください。｜本ページは Google AI Studio にアクセスしてから API キーをコピーするまでのみを対象としています。</div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 392" role="img" aria-labelledby="df-title df-desc">
+  <title id="df-title">MeSA ローカル保存領域と外部通信データの境界</title>
+  <desc id="df-desc">利用者PC内の3つのローカル管理領域、Google生成AI APIへ送信される情報・送信されない情報、AI Studio無料/有料とVertex AIの3つの受入区分の流れを示す模式図</desc>
+  <rect width="1040" height="392" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Left box: Local PC (concise roles matching detail table below) -->
+  <rect x="22" y="24" width="336" height="344" rx="10" fill="#ffffff" stroke="#0f2942" stroke-width="2"/>
+  <rect x="22" y="24" width="336" height="40" rx="10" fill="#0f2942"/>
+  <rect x="22" y="50" width="336" height="14" fill="#0f2942"/>
+  <text x="40" y="50" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">利用者の Windows PC（ローカル）</text>
+
+  <rect x="36" y="78" width="308" height="82" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="48" y="99" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" font-weight="bold" fill="#0f2942">1. アプリ管理フォルダ（平文保存あり）</text>
+  <text x="48" y="120" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.5" fill="#475569">• 録音 WAV（MeSA独自署名データ付）</text>
+  <text x="48" y="139" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.5" fill="#475569">• 送信用一時 OGG・指示文・辞書・ログ</text>
+
+  <rect x="36" y="172" width="308" height="66" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="48" y="194" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">2. 暗号化接続設定（Windows DPAPI）</text>
+  <text x="48" y="216" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.5" fill="#1e3a8a">• 接続先・モデル等をユーザー鍵で保護</text>
+
+  <rect x="36" y="250" width="308" height="82" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="48" y="272" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" font-weight="bold" fill="#065f46">3. Windows 資格情報マネージャー</text>
+  <text x="48" y="293" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.5" fill="#065f46">• API キー（平文ファイルに書き出さない）</text>
+  <text x="48" y="312" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.5" fill="#065f46">• 音声出自検証用の HMAC 秘密鍵</text>
+
+  <text x="38" y="353" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11" fill="#475569">※詳細パス・ADCファイル管理は下表を参照</text>
+
+  <!-- Center boxes -->
+  <rect x="382" y="34" width="276" height="164" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="396" y="58" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="13" font-weight="bold" fill="#92400e">明示送信時のみ TLS/HTTPS 送信 ▶</text>
+  <text x="396" y="82" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" fill="#334155">• 圧縮音声（Ogg Opus バイナリ）</text>
+  <text x="396" y="103" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" fill="#334155">• 固定システム指示＋ユーザー指示文</text>
+  <text x="396" y="124" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" fill="#334155">• 有効な専門用語辞書テキスト</text>
+  <text x="396" y="145" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" fill="#334155">• 生成設定・認証情報（ヘッダ）</text>
+  <text x="396" y="176" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.5" font-weight="bold" fill="#b45309">※開発者の中継サーバは経由しません</text>
+
+  <rect x="382" y="214" width="276" height="136" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="4,3"/>
+  <text x="396" y="237" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" font-weight="bold" fill="#0f2942">アプリから明示送信されない情報</text>
+  <text x="396" y="259" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.5" fill="#475569">• 非圧縮 WAV・ファイル名・絶対パス</text>
+  <text x="396" y="279" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.5" fill="#475569">• 録音日時・相談日時（応答後に画面付加）</text>
+  <text x="396" y="299" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.5" fill="#475569">• 接続設定ファイル・HMAC鍵・app.log</text>
+  <text x="396" y="330" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.5" fill="#0d6e8a" font-weight="bold">◀ 返却：SOAP下書き（画面表示のみ）</text>
+
+  <!-- Arrow lines between Left, Center, Right -->
+  <line x1="358" y1="112" x2="382" y2="112" stroke="#d97706" stroke-width="2.5"/>
+  <line x1="658" y1="112" x2="672" y2="112" stroke="#d97706" stroke-width="2.5"/>
+  <polygon points="672,105 682,112 672,119" fill="#d97706"/>
+
+  <line x1="682" y1="326" x2="658" y2="326" stroke="#0d6e8a" stroke-width="2.5"/>
+  <line x1="382" y1="326" x2="368" y2="326" stroke="#0d6e8a" stroke-width="2.5"/>
+  <polygon points="370,319 358,326 370,333" fill="#0d6e8a"/>
+
+  <!-- Right box: Google Generative AI APIs (3 tiers/services) -->
+  <rect x="682" y="24" width="336" height="344" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="682" y="24" width="336" height="40" rx="10" fill="#1d4ed8"/>
+  <rect x="682" y="50" width="336" height="14" fill="#1d4ed8"/>
+  <text x="700" y="50" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">Google 生成 AI API（外部クラウド）</text>
+
+  <text x="698" y="84" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" font-weight="bold" fill="#0f2942">接続基盤・契約区分により取扱いが変化</text>
+
+  <rect x="696" y="96" width="308" height="72" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="708" y="116" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.5" font-weight="bold" fill="#991b1b">AI Studio：Unpaid（無料枠｜テスト）</text>
+  <text x="708" y="135" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11" fill="#7f1d1d">• 製品改善・モデル学習に利用され得る</text>
+  <text x="708" y="153" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11" fill="#7f1d1d">• 人手レビュー対象／国内非保証・PHI禁止</text>
+
+  <rect x="696" y="176" width="308" height="84" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="708" y="196" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.5" font-weight="bold" fill="#1e3a8a">AI Studio：Paid（有料枠｜テスト）</text>
+  <text x="708" y="215" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11" fill="#1e3a8a">• モデル学習には不使用（DPA 適用）</text>
+  <text x="708" y="233" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11" fill="#1e3a8a">• 不正利用監視 最大55日＋Project Logs</text>
+  <text x="708" y="250" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11" fill="#1e3a8a">• 国内リージョン指定不可・要配慮情報不可</text>
+
+  <rect x="696" y="268" width="308" height="86" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="708" y="288" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.5" font-weight="bold" fill="#065f46">Vertex AI（GCP｜テスト／本番）</text>
+  <text x="708" y="307" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11" fill="#047857">• モデル学習不使用・国内リージョン指定可</text>
+  <text x="708" y="325" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11" fill="#047857">• ZDRやキャッシュ・監視免除は要契約確認</text>
+  <text x="708" y="343" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11" fill="#047857">• 本番は国内限定のみ許可（CB対象外）</text>
+</svg>

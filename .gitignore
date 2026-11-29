@@ -1,0 +1,20 @@
+# Archives / binaries (must never be published in the website repository)
+*.zip
+*.7z
+*.tar.gz
+*.exe
+*.sha256
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+*.wav
+*.ogg
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja" data-nav-mode="c">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>現在の Closed Beta について｜MeSA</title>
+  <meta name="description" content="MeSA v2.0.0-beta.1 Closed Beta First Wave における機能制限、完全架空データ限定、TTS 条件、医療機器該当性・Google規約上の未確定事項。">
+  <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
+  <link rel="stylesheet" href="./assets/css/site.css">
+  <script src="./assets/js/nav.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="./index.html">
+        <img class="brand-logo" src="./assets/images/mesa-icon.png" alt="" width="38" height="38">
+        <span class="brand-text-group">
+          <span class="brand-name">MeSA</span>
+          <span class="brand-sub">Medical SOAP Assistant</span>
+        </span>
+      </a>
+      <nav class="nav-desktop" aria-label="メインナビゲーション">
+        <ul class="nav-list">
+          <li class="nav-item"><a class="nav-link" href="./index.html">製品紹介</a></li>
+          <li class="nav-item"><a class="nav-link" href="./how-it-works.html">仕組み</a></li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-env-cost">
+              環境・費用 <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-env-cost" class="dropdown-panel" role="region" aria-label="環境・費用サブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./environments.html"><span class="dropdown-title">テスト環境と本番環境</span></a></li>
+                <li><a class="dropdown-link" href="./cost-billing.html"><span class="dropdown-title">料金・Billing</span></a></li>
+                <li><a class="dropdown-link" href="./closed-beta.html" aria-current="page"><span class="dropdown-title">Closed Beta の制限</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-safety">
+              安全性・責任 <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-safety" class="dropdown-panel" role="region" aria-label="安全性・責任サブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./safety-privacy.html"><span class="dropdown-title">データ保護と利用者の責任</span></a></li>
+                <li><a class="dropdown-link" href="./guidelines.html"><span class="dropdown-title">3省2ガイドラインへの対応方針</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-guide">
+              ガイド <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-guide" class="dropdown-panel" role="region" aria-label="ガイドサブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
+                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順</span></a></li>
+                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">テスト環境の接続設定</span></a></li>
+                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証方法（準備中）</span></a></li>
+                <li><a class="dropdown-link" href="./faq.html"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+        <a class="nav-cta" href="./download.html">入手・提供状況について</a>
+      </nav>
+      <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">メニュー ☰</button>
+    </div>
+    <div id="mobile-nav-drawer" class="nav-mobile-drawer" role="region" aria-label="モバイルメニュー">
+      <ul class="mobile-nav-list">
+        <li><a class="mobile-nav-link" href="./index.html">製品紹介</a></li>
+        <li><a class="mobile-nav-link" href="./how-it-works.html">仕組み</a></li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-env">環境・費用 <span>＋</span></button>
+          <ul id="mob-env" class="mobile-sub-list">
+            <li><a href="./environments.html">テスト環境と本番環境</a></li>
+            <li><a href="./cost-billing.html">料金・Billing</a></li>
+            <li><a href="./closed-beta.html" aria-current="page">Closed Beta の制限</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-safety">安全性・責任 <span>＋</span></button>
+          <ul id="mob-safety" class="mobile-sub-list">
+            <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
+            <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
+          <ul id="mob-guide" class="mobile-sub-list">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./api-key.html">APIキー取得手順</a></li>
+            <li><a href="./test-connection-settings.html">テスト環境の接続設定</a></li>
+            <li><a href="./adc-guide.html">ADC認証方法（準備中）</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          </ul>
+        </li>
+        <li><a class="mobile-nav-link" href="./download.html">入手・提供状況について</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ 環境・費用 ／ Closed Beta の制限</div>
+      <h1>現在の Closed Beta（v2.0.0-beta.1）における制限事項</h1>
+      <p class="page-banner-lead">
+        Closed Beta（First Wave）は現在、開始に向けた準備段階です。個別説明・明示的な同意取得・個別配布・正式な開始通知の完了後、一部機能および利用範囲を制限したうえで技術評価を行う位置付けであり、将来の公開時に変更・見直しを行う前提として以下のルールが適用されます。
+      </p>
+    </div>
+  </section>
+
+  <div class="detail-shell has-sidebar">
+    <aside class="detail-sidebar" aria-label="ページ内セクション">
+      <button type="button" id="sidebar-mobile-toggle" class="sidebar-mobile-toggle" aria-expanded="false" aria-controls="sidebar-body">
+        このページの目次 <span>▼</span>
+      </button>
+      <div id="sidebar-body" class="sidebar-body">
+        <p class="sidebar-heading">Closed Beta の制限</p>
+        <ul class="sidebar-nav-list">
+          <li><a href="#scope">1. 参加対象と環境限定</a></li>
+          <li><a href="#prohibited">2. 全期間厳守の禁止事項</a></li>
+          <li><a href="#audio-rules">3. テスト用音声の条件（TTS）</a></li>
+          <li><a href="#ai-limits">4. AI出力と非監視UI</a></li>
+          <li><a href="#unconfirmed">5. 医療機器該当性・未確定事項</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main id="main-content" class="detail-main">
+      <section id="scope" class="detail-card">
+        <h2>1. Closed Beta（First Wave）の限定範囲</h2>
+        <ul>
+          <li><strong>対象者・年齢条件</strong>：運営元から個別に招待された <strong>満18歳以上の成人医師本人</strong> に限ります（18歳未満による利用および 18歳未満への再配布は全面禁止）。</li>
+          <li><strong>利用可能な接続環境</strong>：MeSA の <strong><code>TEST - AI Studio</code>（Google AI Studio / BYOK）のみ</strong> です。本番想定の <code>PRODUCTION - Vertex AI (Tokyo)</code> は現在利用対象外（禁止）です。</li>
+          <li><strong>将来の公開について</strong>：Open Beta への移行可否やその際の条件は、First Wave の評価結果等を踏まえ別途判断します。</li>
+        </ul>
+      </section>
+
+      <section id="prohibited" class="detail-card">
+        <h2>2. 全期間適用される禁止事項</h2>
+        <div class="callout callout-danger">
+          <strong class="callout-title">有料枠（Paid）利用時・医師確認後を含め例外はありません</strong>
+          <ul>
+            <li><strong>実患者データの入力・送信禁止</strong>：実在患者の音声、氏名、ID、病歴、検査値、処方内容、および加工・匿名化・変調した患者由来データの使用は禁止します。</li>
+            <li><strong>第三者肉声の全面禁止</strong>：同僚医師・職員・家族を含む第三者の生身の肉声は、本人の同意の有無を問わず禁止します。</li>
+            <li><strong>プロンプト・補助辞書への機密記載禁止</strong>：音声と同様に Google へテキスト送信されるため、個人情報や院内機密を記載しないでください。</li>
+            <li><strong>実診療・電子カルテ転記の全面禁止</strong>：臨床判断や診断・処方に使用せず、電子カルテ・診療録へ転記しないでください。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="audio-rules" class="detail-card">
+        <h2>3. テスト用音声の条件（TTS 標準・本人音声 5 条件）</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>音声の種類</th>
+                <th>扱い</th>
+                <th>適用条件</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>機械合成音声（TTS）</strong></td>
+                <td><strong>標準方式・強く推奨</strong><br>（※Unpaid／不明時は必須）</td>
+                <td>端末内完結型（ローカル TTS）を優先推奨（読み上げる台本自体も完全架空限定）。</td>
+              </tr>
+              <tr>
+                <td><strong>テスター本人の肉声</strong></td>
+                <td>Paid 設定時のみ条件付き許容</td>
+                <td>①本人録音、②完全架空、③実患者・第三者・実診療情報ゼロ、④識別・機密情報ゼロ、⑤他人の声不使用の <strong>5 条件すべて充足</strong> が必要。Unpaid または不明時は使用不可（必ず TTS を使用）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="ai-limits" class="detail-card">
+        <h2>4. AI 出力の限界と画面上の非監視前提</h2>
+        <ul>
+          <li>生成される SOAP ドラフトは統計的補完結果であり、聞き間違い、情報欠落、ハルシネーションが含まれ得るため正確性を保証しません。</li>
+          <li>MeSA 自身で録音した通常のテスト用音声送信時には事前モーダル確認は表示されず、開発者が送信内容を事前監視する仕組みもありません。送信直前にご自身で非 PHI・完全架空を確認してください。</li>
+        </ul>
+      </section>
+
+      <section id="unconfirmed" class="detail-card">
+        <h2>5. 医療機器該当性・ガイドライン・Google 規約の未確定事項</h2>
+        <ul>
+          <li><strong>医療機器該当性（SaMD）</strong>：薬機法上の承認・認証・届出は取得しておらず、公的機関への相談未実施のため該当性自体も未確定です（非臨床利用に限定する理由は安全設計方針と利用規約によるものです）。</li>
+          <li><strong>3省2ガイドライン・Google 規約（Case C 評価）</strong>：3省2ガイドラインへの包括適合や、Google の <code>Use Restrictions</code>・年齢要件・<code>professional or business purposes</code>・<code>Google APIs Terms §9(c)</code>・Vertex AI の Section 20(e) 解釈はいずれも未確定事項として管理しています。最新規約は利用者自身でもご確認ください。</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Closed Beta First Wave 開始準備中）。</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">製品・安全性</h2>
+          <ul class="footer-links">
+            <li><a href="./index.html">製品紹介</a></li>
+            <li><a href="./how-it-works.html">仕組み</a></li>
+            <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
+            <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">環境・費用・提供</h2>
+          <ul class="footer-links">
+            <li><a href="./environments.html">テスト環境と本番環境</a></li>
+            <li><a href="./cost-billing.html">料金・Billing</a></li>
+            <li><a href="./closed-beta.html">Closed Beta の制限</a></li>
+            <li><a href="./download.html">入手・提供状況について</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">ガイド</h2>
+          <ul class="footer-links">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./api-key.html">APIキー取得手順</a></li>
+            <li><a href="./test-connection-settings.html">テスト環境の接続設定</a></li>
+            <li><a href="./adc-guide.html">ADC認証方法（準備中）</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>docs/USER_TERMS_AND_DISCLAIMER.md</code>・<code>docs/CLOSED_BETA_GUIDE.md</code>・<code>docs/CASE_C_PUBLIC_SUMMARY.md</code> 等）をご参照ください。</div>
+    </div>
+  </footer>
+</body>
+</html>
