@@ -6,7 +6,7 @@
 - **現在の公開段階**: **Open Beta（`v2.1.0-beta.1`）**
 
 > [!NOTE]
-> このリポジトリは **製品紹介・ガイド用の静的 Web サイト専用** です。MeSA 本体のソースコードやビルド済み配布 ZIP ファイル自体は本リポジトリに含まれません（入手案内は `download.html` をご参照ください）。
+> このリポジトリは **製品紹介・ガイド用の静的 Web サイト専用** です。MeSA 本体のソースコードおよび配布 ZIP は [mesa-jp/mesa](https://github.com/mesa-jp/mesa)（入手案内は `download.html`）で管理しています。
 
 ---
 
