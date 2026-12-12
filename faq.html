@@ -4,15 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>よくある質問（FAQ）｜MeSA</title>
-  <meta name="description" content="MeSA の外部送信仕様、接続テストの保存手順、元音声の削除動作、SmartScreen 警告、画面拡大率、問い合わせルール。">
+  <meta name="description" content="MeSA Open Beta（v2.1.0-beta.1）の初回規約同意、外部送信仕様、接続テストの保存手順、モデル切替や 503 エラー、元音声削除後の確認方法、SmartScreen 警告、画面拡大率、問い合わせルールをまとめています。">
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:site_name" content="MeSA（Medical SOAP Assistant）">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="よくある質問（FAQ）｜MeSA">
+  <meta property="og:description" content="MeSA Open Beta（v2.1.0-beta.1）の初回規約同意、外部送信仕様、接続テストの保存手順、モデル切替や 503 エラー、元音声削除後の確認方法、SmartScreen 警告、画面拡大率、問い合わせルールをまとめています。">
+  <meta property="og:url" content="https://mesa-jp.github.io/faq.html">
+  <meta property="og:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MeSA（Medical SOAP Assistant）Windows 用診療記録下書き支援アプリ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="よくある質問（FAQ）｜MeSA">
+  <meta name="twitter:description" content="MeSA Open Beta（v2.1.0-beta.1）の初回規約同意、外部送信仕様、接続テストの保存手順、モデル切替や 503 エラー、元音声削除後の確認方法、SmartScreen 警告、画面拡大率、問い合わせルールをまとめています。">
+  <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
-  <link rel="stylesheet" href="./assets/css/site.css">
+  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.0-beta.1">
   <script src="./assets/js/nav.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">本文へ移動</a>
-
 
   <header class="site-header">
     <div class="container nav-bar">
@@ -23,6 +37,7 @@
           <span class="brand-sub">Medical SOAP Assistant</span>
         </span>
       </a>
+
       <nav class="nav-desktop" aria-label="メインナビゲーション">
         <ul class="nav-list">
           <li class="nav-item"><a class="nav-link" href="./index.html">製品紹介</a></li>
@@ -35,7 +50,7 @@
               <ul class="dropdown-list">
                 <li><a class="dropdown-link" href="./environments.html"><span class="dropdown-title">テスト環境と本番環境</span></a></li>
                 <li><a class="dropdown-link" href="./cost-billing.html"><span class="dropdown-title">料金・Billing</span></a></li>
-                <li><a class="dropdown-link" href="./closed-beta.html"><span class="dropdown-title">Closed Beta の制限</span></a></li>
+                <li><a class="dropdown-link" href="./open-beta.html"><span class="dropdown-title">Open Beta について</span></a></li>
               </ul>
             </div>
           </li>
@@ -55,20 +70,25 @@
               ガイド <span class="nav-caret" aria-hidden="true">▼</span>
             </button>
             <div id="menu-guide" class="dropdown-panel" role="region" aria-label="ガイドサブメニュー">
-              <ul class="dropdown-list">
+                            <ul class="dropdown-list">
                 <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
-                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順</span></a></li>
-                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">テスト環境の接続設定</span></a></li>
-                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証方法（準備中）</span></a></li>
+                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順（AI Studio）</span></a></li>
+                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証ガイド（Vertex AI）</span></a></li>
+                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">AI接続設定ガイド</span></a></li>
+                <li><a class="dropdown-link" href="./update.html"><span class="dropdown-title">更新履歴</span></a></li>
                 <li><a class="dropdown-link" href="./faq.html" aria-current="page"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
               </ul>
             </div>
           </li>
         </ul>
-        <a class="nav-cta" href="./download.html">入手・提供状況について</a>
+        <a class="nav-cta" href="./download.html">ダウンロード・参加案内</a>
       </nav>
-      <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">メニュー ☰</button>
+
+      <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">
+        メニュー ☰
+      </button>
     </div>
+
     <div id="mobile-nav-drawer" class="nav-mobile-drawer" role="region" aria-label="モバイルメニュー">
       <ul class="mobile-nav-list">
         <li><a class="mobile-nav-link" href="./index.html">製品紹介</a></li>
@@ -78,7 +98,7 @@
           <ul id="mob-env" class="mobile-sub-list">
             <li><a href="./environments.html">テスト環境と本番環境</a></li>
             <li><a href="./cost-billing.html">料金・Billing</a></li>
-            <li><a href="./closed-beta.html">Closed Beta の制限</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
           </ul>
         </li>
         <li>
@@ -90,15 +110,16 @@
         </li>
         <li>
           <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
-          <ul id="mob-guide" class="mobile-sub-list">
+                    <ul id="mob-guide" class="mobile-sub-list">
             <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./api-key.html">APIキー取得手順</a></li>
-            <li><a href="./test-connection-settings.html">テスト環境の接続設定</a></li>
-            <li><a href="./adc-guide.html">ADC認証方法（準備中）</a></li>
+            <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
+            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
+            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
             <li><a href="./faq.html" aria-current="page">よくある質問（FAQ）</a></li>
           </ul>
         </li>
-        <li><a class="mobile-nav-link" href="./download.html">入手・提供状況について</a></li>
+        <li><a class="mobile-nav-link" href="./download.html">ダウンロード・参加案内</a></li>
       </ul>
     </div>
   </header>
@@ -107,7 +128,7 @@
     <div class="container">
       <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ ガイド ／ よくある質問（FAQ）</div>
       <h1>よくある質問（FAQ）</h1>
-      <p class="page-banner-lead">初期設定や接続確認、音声データの扱い、画面表示などでよく寄せられる疑問と対処方法をまとめています。</p>
+      <p class="page-banner-lead">初回規約同意、接続設定、モデル・エラー対応、音声削除後の確認運用、画面表示などでよく寄せられる疑問と対処方法をまとめています。</p>
     </div>
   </section>
 
@@ -115,27 +136,48 @@
     <main id="main-content" class="detail-main">
       <section class="detail-card">
         <h2>Q1. スタンドアローンなら外部へデータは送信されませんか？</h2>
-        <p><strong>いいえ、送信操作時は Google へ直接送信されます。</strong> 録音中や待機中は PC 内で完結しますが、「接続テスト」や「送信」を押したときは音声と指示文等が Google Gemini API へ送信されます。</p>
+        <p><strong>いいえ、送信操作時は Google へ直接送信されます。</strong> 録音中や待機中は PC 内で完結し外部通信しませんが、「接続テスト」や「送信」を押したときは圧縮音声や指示文等がご自身の Google API / Vertex AI へ直接送信されます（詳細は <a href="./safety-privacy.html#data-flow">データ保護と利用者の責任 →</a>）。</p>
       </section>
+
       <section class="detail-card">
-        <h2>Q2. 「接続テスト成功」が出たのに「接続先未設定」のままになります。</h2>
-        <p>テスト後に必ず <strong><code>★ この接続先を使用する</code> → <code>保存して閉じる</code></strong> の両方を押してください。</p>
+        <h2>Q2. 初回起動時の利用規約同意では何が保存されますか？同意しないと使えなくなりますか？</h2>
+        <p>同意された場合のみ、ローカル設定ファイル（<code>app_settings.json</code>）および技術ログ（<code>app.log</code>）へ<strong>「同意の有無・文書版数・同意日時」のみ</strong>を記録します（氏名・メールアドレス・患者情報は保存しません）。同意せずに終了した場合もブロックやペナルティはなく、次回起動時に再度同意画面が表示され、同意すれば利用開始できます。同意後はメイン画面左下の「利用規約」リンクからいつでも再確認できます。</p>
       </section>
+
       <section class="detail-card">
-        <h2>Q3. 送信後に元の音声を聞き直すことはできますか？</h2>
-        <p>通常モードでは、SOAP 下書きの画面（GUI）への挿入成功後に、端末内の元録音 WAV の論理削除を試行します。保持設定時や外部音声ファイルは削除対象外です（詳しくは <a href="./safety-privacy.html#data-deletion">安全性・責任：データ削除仕様 →</a>）。聞き直し検証を行う場合はテスト環境専用の <strong><code>⚡ 音声を残して送信 (SOAP検証用)</code></strong> または <code>📁 外部音声ファイルを選択して送信 (TEST限定)</code> をご使用ください。</p>
+        <h2>Q3. 「接続テスト成功」が出たのに「接続先未設定」のままになります。</h2>
+        <p>テスト後に必ず <strong><code>★ この接続先を使用する</code> → <code>保存して閉じる</code></strong> の両方を押してください（手順：<a href="./test-connection-settings.html#register-steps">AI接続設定ガイド →</a>）。</p>
       </section>
+
       <section class="detail-card">
-        <h2>Q4. 起動時に SmartScreen やセキュリティ警告が出ます。</h2>
-        <p>未署名バイナリのため警告やスキャン待機が出る場合があります。<strong>Defender や SmartScreen を無効化しないでください。</strong> 配布時の SHA-256 照合（同一性確認）の上、所属組織の方針に従ってください。</p>
+        <h2>Q4. 送信後に元の音声を聞き直して照合することはできますか？</h2>
+        <p>通常送信では、Gemini から正常な SOAP 応答を受信して画面（GUI）へ表示した直後に、プライバシー保護のため端末内の元録音 WAV ファイルの論理削除（<code>os.remove</code>）を試行します（削除後はアプリから聞き直せません）。そのため確認は<strong>「診察時のご自身の認識・記憶・手元メモ等と照合する」</strong>前提となります。架空音声でのプロンプト比較など聞き直しが必要な検証時のみ、テスト環境専用の <strong><code>⚡ 音声を残して送信 (SOAP検証用)</code></strong> または <code>📁 外部音声ファイルを選択して送信 (TEST限定)</code> をご使用ください。</p>
       </section>
+
       <section class="detail-card">
-        <h2>Q5. 画面下のボタンが見切れて押せません。</h2>
-        <p>動作確認済み表示倍率は <code>150%</code>（最大化時）までです。150% 以下・推奨解像度（1920×1080）で最大化してご利用ください。</p>
+        <h2>Q5. 「エラー：503（混雑）」や実処理モデルの自動変更通知、ADC 認証切れエラーが出ました。</h2>
+        <p>
+          <strong>HTTP 503（混雑）</strong>は Google サーバー側の一時的な高負荷によるものです。時間を置いて再試行するか、設定画面のモデル欄から別のモデルへ切り替えてください。<br>
+          <strong>実処理モデルの自動変更通知</strong>は、指定モデルから Google 側で別モデルへルーティングされたことをお知らせするものです（設定は自動上書きされないため、必要に応じて設定を見直してください）。<br>
+          <strong>ADC 認証切れエラー</strong>は Google Workspace 等のセッション期限切れで発生することがあります。<a href="./adc-guide.html">ADC認証ガイド →</a> に沿って再ログインのうえ接続テストを行ってください。
+        </p>
       </section>
+
       <section class="detail-card">
-        <h2>Q6. 問い合わせや不具合報告で送ってはいけないものは？</h2>
-        <p>API キー・キーが写った画面画像・録音音声・SOAP 全文・実患者データや個人情報は送付せず、非 PHI の事実要約のみでご連絡ください。</p>
+        <h2>Q6. 起動時に SmartScreen やセキュリティ警告が出ます。</h2>
+        <p>コード署名のない個人配布バイナリのため警告やスキャン待機が出る場合があります。<strong>Windows Defender や SmartScreen 自体を無効化しないでください。</strong> <a href="./download.html">ダウンロードページ →</a> 掲載の SHA-256 ハッシュによる同一性照合のうえ、所属組織の方針に従ってご判断ください。</p>
+      </section>
+
+      <section class="detail-card">
+        <h2>Q7. 画面下のボタンが見切れて押せません。</h2>
+        <p>動作確認済み表示倍率は <code>150%</code>（最大化時）までです。Windows のディスプレイ拡大率 150% 以下・推奨解像度（1920×1080）でウィンドウを最大化してご利用ください。</p>
+      </section>
+
+      <section class="detail-card">
+        <h2>Q8. 問い合わせや不具合報告先と、送ってはいけないものは？</h2>
+        <p>
+          連絡先（非 PHI 限定）は <code>mzcmyk@gmail.com</code> です。ご連絡やログ共有の際は、<strong>実患者の氏名・ID・録音音声（WAV/OGG）・SOAP 本文・患者情報が映り込んだ画面画像・API キー・GCP 認証ファイル（JSON）を絶対に含めないでください</strong>（送信前にご自身で機微情報が含まれていないか必ずご確認ください）。
+        </p>
       </section>
     </main>
   </div>
@@ -145,7 +187,7 @@
       <div class="footer-grid">
         <div>
           <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
-          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Closed Beta First Wave 開始準備中）。</p>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.0-beta.1</code>）。</p>
         </div>
         <div>
           <h2 class="footer-heading">製品・安全性</h2>
@@ -161,22 +203,23 @@
           <ul class="footer-links">
             <li><a href="./environments.html">テスト環境と本番環境</a></li>
             <li><a href="./cost-billing.html">料金・Billing</a></li>
-            <li><a href="./closed-beta.html">Closed Beta の制限</a></li>
-            <li><a href="./download.html">入手・提供状況について</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
+            <li><a href="./download.html">ダウンロード・参加案内</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="footer-heading">ガイド</h2>
-          <ul class="footer-links">
+          <h2 class="footer-heading">ガイド・記録</h2>
+                    <ul class="footer-links">
             <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./api-key.html">APIキー取得手順</a></li>
-            <li><a href="./test-connection-settings.html">テスト環境の接続設定</a></li>
-            <li><a href="./adc-guide.html">ADC認証方法（準備中）</a></li>
+            <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
+            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
+            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
             <li><a href="./faq.html">よくある質問（FAQ）</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>SETUP_GUIDE.txt</code>・<code>docs/</code> 配下各文書・<code>LICENSE.txt</code> 等）をご参照ください。</div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第15版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第18版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>

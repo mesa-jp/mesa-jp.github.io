@@ -4,10 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>テスト環境と本番環境｜MeSA</title>
-  <meta name="description" content="導入試用・プロンプト調整向けのテスト環境と、将来の本番環境構想（3省2ガイドラインへの対応を意識した設計）の役割分担、および画面バナーでの見分け方を解説します。">
+  <meta name="description" content="Open Beta（v2.1.0-beta.1）におけるテスト環境（非臨床・架空データ限定）と本番環境（Vertex AI 東京・大阪限定）の役割分担、機能比較、画面バナーでの見分け方を解説します。">
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:site_name" content="MeSA（Medical SOAP Assistant）">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="テスト環境と本番環境｜MeSA">
+  <meta property="og:description" content="Open Beta（v2.1.0-beta.1）におけるテスト環境（非臨床・架空データ限定）と本番環境（Vertex AI 東京・大阪限定）の役割分担、機能比較、画面バナーでの見分け方を解説します。">
+  <meta property="og:url" content="https://mesa-jp.github.io/environments.html">
+  <meta property="og:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MeSA（Medical SOAP Assistant）Windows 用診療記録下書き支援アプリ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="テスト環境と本番環境｜MeSA">
+  <meta name="twitter:description" content="Open Beta（v2.1.0-beta.1）におけるテスト環境（非臨床・架空データ限定）と本番環境（Vertex AI 東京・大阪限定）の役割分担、機能比較、画面バナーでの見分け方を解説します。">
+  <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
-  <link rel="stylesheet" href="./assets/css/site.css">
+  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.0-beta.1">
   <script src="./assets/js/nav.js" defer></script>
 </head>
 <body id="top">
@@ -22,6 +37,7 @@
           <span class="brand-sub">Medical SOAP Assistant</span>
         </span>
       </a>
+
       <nav class="nav-desktop" aria-label="メインナビゲーション">
         <ul class="nav-list">
           <li class="nav-item"><a class="nav-link" href="./index.html">製品紹介</a></li>
@@ -34,7 +50,7 @@
               <ul class="dropdown-list">
                 <li><a class="dropdown-link" href="./environments.html" aria-current="page"><span class="dropdown-title">テスト環境と本番環境</span></a></li>
                 <li><a class="dropdown-link" href="./cost-billing.html"><span class="dropdown-title">料金・Billing</span></a></li>
-                <li><a class="dropdown-link" href="./closed-beta.html"><span class="dropdown-title">Closed Beta の制限</span></a></li>
+                <li><a class="dropdown-link" href="./open-beta.html"><span class="dropdown-title">Open Beta について</span></a></li>
               </ul>
             </div>
           </li>
@@ -54,20 +70,25 @@
               ガイド <span class="nav-caret" aria-hidden="true">▼</span>
             </button>
             <div id="menu-guide" class="dropdown-panel" role="region" aria-label="ガイドサブメニュー">
-              <ul class="dropdown-list">
+                            <ul class="dropdown-list">
                 <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
-                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順</span></a></li>
-                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">テスト環境の接続設定</span></a></li>
-                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証方法（準備中）</span></a></li>
+                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順（AI Studio）</span></a></li>
+                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証ガイド（Vertex AI）</span></a></li>
+                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">AI接続設定ガイド</span></a></li>
+                <li><a class="dropdown-link" href="./update.html"><span class="dropdown-title">更新履歴</span></a></li>
                 <li><a class="dropdown-link" href="./faq.html"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
               </ul>
             </div>
           </li>
         </ul>
-        <a class="nav-cta" href="./download.html">入手・提供状況について</a>
+        <a class="nav-cta" href="./download.html">ダウンロード・参加案内</a>
       </nav>
-      <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">メニュー ☰</button>
+
+      <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">
+        メニュー ☰
+      </button>
     </div>
+
     <div id="mobile-nav-drawer" class="nav-mobile-drawer" role="region" aria-label="モバイルメニュー">
       <ul class="mobile-nav-list">
         <li><a class="mobile-nav-link" href="./index.html">製品紹介</a></li>
@@ -77,7 +98,7 @@
           <ul id="mob-env" class="mobile-sub-list">
             <li><a href="./environments.html" aria-current="page">テスト環境と本番環境</a></li>
             <li><a href="./cost-billing.html">料金・Billing</a></li>
-            <li><a href="./closed-beta.html">Closed Beta の制限</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
           </ul>
         </li>
         <li>
@@ -89,15 +110,16 @@
         </li>
         <li>
           <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
-          <ul id="mob-guide" class="mobile-sub-list">
+                    <ul id="mob-guide" class="mobile-sub-list">
             <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./api-key.html">APIキー取得手順</a></li>
-            <li><a href="./test-connection-settings.html">テスト環境の接続設定</a></li>
-            <li><a href="./adc-guide.html">ADC認証方法（準備中）</a></li>
+            <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
+            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
+            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
             <li><a href="./faq.html">よくある質問（FAQ）</a></li>
           </ul>
         </li>
-        <li><a class="mobile-nav-link" href="./download.html">入手・提供状況について</a></li>
+        <li><a class="mobile-nav-link" href="./download.html">ダウンロード・参加案内</a></li>
       </ul>
     </div>
   </header>
@@ -107,7 +129,7 @@
       <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ 環境・費用 ／ テスト環境と本番環境</div>
       <h1>テスト環境と本番環境の違い</h1>
       <p class="page-banner-lead">
-        導入試用・プロンプト調整向けのテスト環境と、将来の本番環境構想（3省2ガイドラインへの対応を意識した設計）の役割分担、および画面バナーでの見分け方を解説します。
+        試用・プロンプト調整向けの「テスト環境」と、国内 Vertex AI に限定した「本番環境」の役割分担、機能差、および画面バナーでの見分け方を解説します。
       </p>
     </div>
   </section>
@@ -120,14 +142,15 @@
       <div id="sidebar-body" class="sidebar-body">
         <p class="sidebar-heading">テスト環境と本番環境</p>
         <ul class="sidebar-nav-list">
-          <li><a href="#environments">1. テスト環境と本番環境の違い</a></li>
-          <li><a href="#env-spec-table">2. 接続先・仕様の比較</a></li>
+          <li><a href="#environments">1. テスト環境と本番環境の役割</a></li>
+          <li><a href="#env-spec-table">2. MeSA 環境別の機能・制約比較</a></li>
           <li><a href="#screen-banners">3. 画面バナーでの見分け方</a></li>
         </ul>
         <p class="sidebar-heading" style="margin-top: 1.1rem;">関連ページ</p>
         <ul class="sidebar-nav-list">
+          <li><a href="./open-beta.html">Open Beta について</a></li>
+          <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
           <li><a href="./cost-billing.html">料金・Billing</a></li>
-          <li><a href="./closed-beta.html">Closed Beta の制限</a></li>
           <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
         </ul>
       </div>
@@ -135,118 +158,111 @@
 
     <main id="main-content" class="detail-main">
       <div class="callout callout-warn" style="margin:0;">
-        <strong class="callout-title">現在の Closed Beta（v2.0.0-beta.1）における利用対象について</strong>
-        このページでは MeSA 全体の仕様としてテスト環境と本番環境の両方を説明していますが、開始準備中の Closed Beta ではテスト環境のうち <strong>Google AI Studio（API キー方式／<code>TEST - AI Studio</code>）のみ</strong> を利用対象とし（所定の手順完了後に利用可能）、Vertex AI（テスト・本番とも）は対象外です。制限事項の詳細は <a href="./closed-beta.html">Closed Beta の制限</a> をご確認ください。
+        <strong class="callout-title">Open Beta（v2.1.0-beta.1）における環境選択の原則</strong>
+        MeSA では「テスト環境」と「本番環境」の両方を選択できますが、<strong>テスト環境には実患者情報・要配慮個人情報を絶対に入力しないでください</strong>。本番環境を利用する場合も、<a href="./open-beta.html#conditions">安全利用 6 条件</a>、所属機関の規程、および Google Cloud 側の契約・設定条件を満たしたうえで、医師による事務的補助（最終照合必須）の範囲内でご利用ください。
       </div>
 
       <section id="environments" class="detail-card">
-        <h2>1. テスト環境と本番環境の違い</h2>
+        <h2>1. テスト環境と本番環境の役割分担</h2>
         <figure class="visual-card" style="margin:0.85rem 0 1.1rem;">
           <a class="figure-zoom" href="./assets/images/diag-env-compare.svg" target="_blank" rel="noopener noreferrer">
-            <img src="./assets/images/diag-env-compare.svg" alt="テスト環境と将来の本番環境構想の比較図">
+            <img src="./assets/images/diag-env-compare.svg" alt="テスト環境（Google AI Studio / Vertex AI）と本番環境（Vertex AI 東京・大阪限定）の比較図">
           </a>
         </figure>
 
         <div class="card-grid-2">
           <article class="surface-card env-card-test">
-            <span class="badge badge-test">非臨床・架空データ限定</span>
+            <span class="badge badge-test">非臨床・100% 架空データ限定</span>
             <h3>テスト環境（試用・プロンプト検証用）</h3>
             <ul style="margin:0.25rem 0 0; padding-left:1.2rem; font-size:0.93rem; color:var(--text-muted);">
-              <li><strong>利用可能な接続先</strong>：Google AI Studio／Vertex AI（海外・<code>global</code> リージョン含む）</li>
-              <li><strong>導入・検証機能</strong>：数ステップで無料枠から試用でき、<strong>「⚡ 音声を残して送信 (SOAP検証用)」</strong>や<strong>「📁 外部音声ファイルを選択して送信 (TEST限定)」</strong>で同一音声のプロンプト比較が可能です。</li>
-              <li><strong>安全上の制限</strong>：Google AI Studio は無料枠でモデル学習に使われ得るほか、有料枠でも国内リージョン指定ができず不正利用監視の保持等があるため、<strong>安全のため MeSA 本番環境では使用不可</strong>とし、完全架空・非臨床のテスト用途限定としています。</li>
+              <li><strong>利用できる接続先</strong>：Google AI Studio（API キー）または Vertex AI（<code>global</code> 等の海外リージョン含む）</li>
+              <li><strong>導入・検証機能</strong>：AI Studio 無料枠等から手軽に試用でき、<strong>「⚡ 音声を残して送信 (SOAP検証用)」</strong>や<strong>「📁 外部音声ファイルを選択して送信 (TEST限定)」</strong>を使って、同じ架空音声でプロンプト出力を比較できます。</li>
+              <li><strong>禁止事項</strong>：実患者の会話、匿名化・仮名化した診療由来データ、無承諾の第三者肉声など、非臨床以外のデータは入力できません。</li>
             </ul>
           </article>
 
           <article class="surface-card env-card-prod">
-            <span class="badge badge-prod">Closed Beta 対象外（将来構想）</span>
-            <h3>本番環境（将来の医療機関利用向け構想）</h3>
+            <span class="badge badge-prod">国内 Vertex AI 限定（東京・大阪）</span>
+            <h3>本番環境（診察記録下書き作成の補助）</h3>
             <ul style="margin:0.25rem 0 0; padding-left:1.2rem; font-size:0.93rem; color:var(--text-muted);">
-              <li><strong>利用可能な接続先</strong>：<strong>Google Cloud Vertex AI のみ許可</strong>（安全のため Google AI Studio は選択禁止）</li>
-              <li><strong>契約・リージョン配慮</strong>：モデル学習不使用の契約条件を前提とし、さらに安全側の補助制御として<strong>国内リージョン（東京 <code>asia-northeast1</code>・大阪 <code>asia-northeast2</code>）のみを許可</strong>（海外・<code>global</code> は拒否）しています。</li>
-              <li><strong>音声管理仕様</strong>：検証用の音声保持機能を持たず、通常送信の画面挿入後・アプリ終了時に元音声削除を試行する、3省2ガイドラインへの対応を意識した構想です。</li>
+              <li><strong>利用できる接続先</strong>：<strong>Google Cloud Vertex AI（ADC 認証）のみ許可</strong>（Google AI Studio は本番環境では選択不可）</li>
+              <li><strong>リージョン制約</strong>：アプリ側の安全制御により<strong>国内リージョン（東京 <code>asia-northeast1</code>・大阪 <code>asia-northeast2</code>）のみを許可</strong>し、<code>global</code> や海外リージョン指定は拒否します（※大阪リージョンは時期・モデルにより利用できない場合があります）。</li>
+              <li><strong>音声管理仕様</strong>：検証用の音声保持送信・外部音声選択は使えません。通常送信で画面表示が成功した直後に元音声削除を試行し、アプリ終了時にも残存音声の有無を確認します。</li>
             </ul>
           </article>
         </div>
 
         <div class="callout callout-warn" style="margin:1.1rem 0 0;">
-          <strong class="callout-title">ご注意：本番環境を使うだけで 3省2ガイドライン適合が保証されるわけではありません</strong>
-          3省2ガイドラインの公式 Q&amp;A（企画管理編 Q18）では、入力情報が学習等のため保存されないことが契約等で担保される場合の国内法域外サーバ利用に関する限定的な整理も示されていますが、MeSA では安全側に立って本番環境の接続先・リージョンを制限しています。一方で、リージョン制限だけでログ・キャッシュや契約要件が満たされるわけではありません。各医療機関の責任において、ガイドライン要件、Google Cloud 側の契約・設定（ZDR 等）、および院内運用ルールをご自身で確認・判断してください（詳しくは <a href="./guidelines.html#framework">3省2ガイドラインへの対応方針 →</a>）。
+          <strong class="callout-title">ご注意：本番環境を選ぶだけで 3省2ガイドライン適合や Google 規約適合が保証されるわけではありません</strong>
+          本番環境におけるリージョン限定は不要な国外エンドポイント選択を抑えるための補助制御であり、これだけで監視ログ（Abuse Monitoring）・一時キャッシュ・契約上の ZDR 要件や医療制限条項（SST 20(e)）が自動的に解決するわけではありません。Google 側データ取扱いの詳細は <a href="./safety-privacy.html#google-transmission">データ保護と利用者の責任 →</a>、ガイドラインの整理は <a href="./guidelines.html#framework">3省2ガイドラインへの対応方針 →</a> をご確認ください。
         </div>
       </section>
 
       <section id="env-spec-table" class="detail-card">
-        <h2>2. 接続先・環境別の仕様比較</h2>
-        <p>各接続先における許可環境、モデル学習への利用有無、保持・リージョン条件、検証機能の違いは以下のとおりです。</p>
+        <h2>2. MeSA 環境別の機能・制約比較</h2>
+        <p>MeSA アプリ内の 2 つの動作モードによる設定制限・機能差・疎通確認済みモデルは以下のとおりです。</p>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>比較項目</th>
-                <th>Google AI Studio<br>（無料枠 / Unpaid）</th>
-                <th>Google AI Studio<br>（有料枠 / Paid）</th>
-                <th>Google Cloud Vertex AI<br>（GCP）</th>
+                <th>テスト環境<br>（実験・プロンプト検証）</th>
+                <th>本番環境<br>（Vertex AI 国内限定）</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>利用可能な MeSA 環境</strong></td>
-                <td><strong>テスト環境のみ</strong>（安全のため本番環境では使用不可）</td>
-                <td><strong>テスト環境のみ</strong>（安全のため本番環境では使用不可）</td>
-                <td><strong>テスト環境</strong>（全リージョン可）・<strong>本番環境構想</strong>（東京/大阪限定）</td>
+                <td><strong>許可されるプロバイダ・認証</strong></td>
+                <td>Google AI Studio（API キー）<br>または Vertex AI（ADC <code>authorized_user</code>）</td>
+                <td><strong>Vertex AI（ADC <code>authorized_user</code>）のみ</strong><br>（AI Studio・サービスアカウント鍵は不可）</td>
               </tr>
               <tr>
-                <td><strong>モデル学習への利用</strong></td>
-                <td><strong>利用され得る</strong>（製品改善・モデル学習・人手レビュー対象）</td>
-                <td><strong>学習・製品改善には不使用</strong>（DPA 適用）</td>
-                <td><strong>学習には不使用</strong>（Google Cloud サービス条件に基づく取扱い）</td>
+                <td><strong>選択できるリージョン</strong></td>
+                <td>AI Studio：指定不可<br>Vertex AI：東京・大阪・<code>global</code> 等を選択可</td>
+                <td><strong>東京（<code>asia-northeast1</code>）・大阪（<code>asia-northeast2</code>）のみ</strong><br>（※<code>global</code> や国外リージョンは拒否）</td>
               </tr>
               <tr>
-                <td><strong>保持・監視・国内リージョン</strong></td>
-                <td>人手レビュー対象になり得る／国内リージョン指定不可</td>
-                <td>不正利用監視（<strong>Abuse Monitoring 最大 55 日保持</strong>）等あり／国内リージョン指定不可</td>
-                <td>本番構想では東京・大阪のみ許可（ZDR や既定キャッシュ等の契約・設定確認は別途必要）</td>
+                <td><strong>入力できる音声・用途</strong></td>
+                <td><strong>100% 架空の模擬・合成音声のみ</strong><br>（実患者情報・要配慮個人情報は厳禁）</td>
+                <td>医師の業務としての診察関連音声・口述メモ<br>（安全利用 6 条件・所属機関規程遵守が前提）</td>
               </tr>
               <tr>
-                <td><strong>検証用音声機能（残して送信・外部音声）</strong></td>
-                <td>使用可（テスト環境）</td>
-                <td>使用可（テスト環境）</td>
-                <td>テスト環境は使用可／<strong>本番構想では廃止</strong>（削除試行のみ）</td>
+                <td><strong>検証用音声保持・外部音声送信</strong></td>
+                <td><strong>利用可</strong>（音声を残して送信・外部 MP3/M4A/WAV 送信）</td>
+                <td><strong>無効・非表示</strong>（通常送信のみ）</td>
               </tr>
               <tr>
-                <td><strong>主な用途・位置づけ</strong></td>
-                <td>手軽な試用・プロンプト調整（非臨床・完全架空データ限定）</td>
-                <td>レート制限緩和を伴う連続検証（非臨床・完全架空データ限定）</td>
-                <td>テストでは最新モデルの検証／本番構想では3省2ガイドラインへの対応を意識した構成</td>
+                <td><strong>アプリ終了時の残存音声確認</strong></td>
+                <td>確認なし（テスト検証データ保持を許容）</td>
+                <td>未送信 WAV が残っていれば終了前に削除確認を実施</td>
               </tr>
               <tr>
-                <td><strong>現行 Closed Beta の扱い</strong></td>
-                <td>利用対象（<strong>TTS 必須</strong>）</td>
-                <td>利用対象（TTS 推奨／本人肉声は 5 条件充足時のみ）</td>
-                <td><strong>対象外</strong>（テスト・本番とも使用禁止）</td>
+                <td><strong>既定モデル・疎通確認済み候補<br>（2026年12月12日時点）</strong></td>
+                <td>新規既定：<code>gemini-3.8-flash</code><br>AI Studio：<code>3.6-flash</code> / <code>3.8-flash</code> / <code>4-hydrogen</code><br>Vertex AI 東京：<code>3.5-flash</code> / <code>3.8-flash</code></td>
+                <td>新規既定：<code>gemini-3.8-flash</code><br>Vertex AI 東京：<code>3.5-flash</code> / <code>3.8-flash</code><br>（※大阪は提供状況により一部モデル不可の場合あり）</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p style="margin-bottom:0;">
-          ※課金方式（無料枠・Prepay・従量課金）やレート制限・AI Studio の画面確認は <a href="./cost-billing.html">料金・Billing →</a>、端末内の保存領域や送信境界の詳細は <a href="./safety-privacy.html">データ保護と利用者の責任 →</a> をご覧ください。
+          ※AI Studio（無料枠・有料枠）および Vertex AI における Google 側の学習利用・保持期間・Abuse Monitoring・キャッシュ・国内リージョンの違いは <a href="./safety-privacy.html#google-transmission">データ保護と利用者の責任（Googleへの送信と保持） →</a>、モデルごとの推定コストは <a href="./cost-billing.html">料金・Billing →</a> をご覧ください。
         </p>
       </section>
 
       <section id="screen-banners" class="detail-card">
         <h2>3. 実画面での見分け方（黄バナー vs 緑バナー）</h2>
-        <p>画面上部のバナー色とプロファイル名で、テスト環境（黄色）か本番環境（緑色）かを判別できます（現在の Closed Beta で選択するのは黄色のテスト環境のみです）。</p>
+        <p>画面上部のバナー色とプロファイル表示で、現在選択中の環境が「テスト環境（黄色）」か「本番環境（緑色）」かを一目で判別できます。</p>
         <figure class="visual-card" style="margin:0.85rem 0;">
           <a class="figure-zoom" href="./assets/images/mesa-main-test.jpg" target="_blank" rel="noopener noreferrer">
-            <img src="./assets/images/mesa-main-test.jpg" alt="黄色の テスト環境 TEST - AI Studio バナー">
+            <img src="./assets/images/mesa-main-test.jpg" alt="黄色の テスト環境 バナー表示">
           </a>
-          <figcaption>テスト環境（Closed Beta 利用対象）：黄色の <code>【テスト環境】 プロファイル: TEST - AI Studio ... 状態: ● テスト済</code></figcaption>
+          <figcaption>テスト環境：黄色の <code>【テスト環境】 プロファイル: TEST - AI Studio | モデル: gemini-3.8-flash | 状態: ● テスト済</code></figcaption>
         </figure>
         <figure class="visual-card" style="margin:0.85rem 0 0;">
           <a class="figure-zoom" href="./assets/images/mesa-ng-production.jpg" target="_blank" rel="noopener noreferrer">
-            <img src="./assets/images/mesa-ng-production.jpg" alt="緑色の 本番環境 バナー（Closed Beta では選択不可）">
+            <img src="./assets/images/mesa-ng-production.jpg" alt="緑色の 本番環境 Vertex AI 国内リージョン限定 バナー表示">
           </a>
-          <figcaption>本番環境（Closed Beta 使用禁止）：緑色の <code>【本番環境】 PRODUCTION - Vertex AI (Tokyo)</code></figcaption>
+          <figcaption>本番環境（Vertex AI 東京／大阪限定）：緑色の <code>【本番環境】 プロファイル: PRODUCTION - Vertex AI (Tokyo) | リージョン: asia-northeast1 | 状態: ● テスト済</code></figcaption>
         </figure>
       </section>
     </main>
@@ -257,7 +273,7 @@
       <div class="footer-grid">
         <div>
           <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
-          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Closed Beta First Wave 開始準備中）。</p>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.0-beta.1</code>）。</p>
         </div>
         <div>
           <h2 class="footer-heading">製品・安全性</h2>
@@ -273,22 +289,23 @@
           <ul class="footer-links">
             <li><a href="./environments.html">テスト環境と本番環境</a></li>
             <li><a href="./cost-billing.html">料金・Billing</a></li>
-            <li><a href="./closed-beta.html">Closed Beta の制限</a></li>
-            <li><a href="./download.html">入手・提供状況について</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
+            <li><a href="./download.html">ダウンロード・参加案内</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="footer-heading">ガイド</h2>
-          <ul class="footer-links">
+          <h2 class="footer-heading">ガイド・記録</h2>
+                    <ul class="footer-links">
             <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./api-key.html">APIキー取得手順</a></li>
-            <li><a href="./test-connection-settings.html">テスト環境の接続設定</a></li>
-            <li><a href="./adc-guide.html">ADC認証方法（準備中）</a></li>
+            <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
+            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
+            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
             <li><a href="./faq.html">よくある質問（FAQ）</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>SETUP_GUIDE.txt</code>・<code>docs/</code> 配下各文書・<code>LICENSE.txt</code> 等）をご参照ください。｜Google 公式資料確認日：2026-11-21／実画面確認日：2026-11-25。</div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第15版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第18版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>

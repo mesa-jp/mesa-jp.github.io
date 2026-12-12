@@ -3,11 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ADC認証方法（準備中）｜MeSA</title>
-  <meta name="description" content="Vertex AI 接続時に使用する Application Default Credentials（ADC）の認証手順ページ（現在準備中）。">
+  <title>ADC認証ガイド（Vertex AI）｜MeSA</title>
+  <meta name="description" content="MeSA で Google Cloud Vertex AI（本番環境・テスト環境）を利用するための、Google Cloud プロジェクト準備、予算アラート、Agent Platform API（aiplatform.googleapis.com）有効化、gcloud CLI 導入、ADC 認証〜再認証・解除手順を実画面スクリーンショット付きで解説します。">
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:site_name" content="MeSA（Medical SOAP Assistant）">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="ADC認証ガイド（Vertex AI）｜MeSA">
+  <meta property="og:description" content="MeSA で Google Cloud Vertex AI（本番環境・テスト環境）を利用するための、Google Cloud プロジェクト準備、予算アラート、Agent Platform API（aiplatform.googleapis.com）有効化、gcloud CLI 導入、ADC 認証〜再認証・解除手順を実画面スクリーンショット付きで解説します。">
+  <meta property="og:url" content="https://mesa-jp.github.io/adc-guide.html">
+  <meta property="og:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MeSA（Medical SOAP Assistant）Windows 用診療記録下書き支援アプリ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ADC認証ガイド（Vertex AI）｜MeSA">
+  <meta name="twitter:description" content="MeSA で Google Cloud Vertex AI（本番環境・テスト環境）を利用するための、Google Cloud プロジェクト準備、予算アラート、Agent Platform API（aiplatform.googleapis.com）有効化、gcloud CLI 導入、ADC 認証〜再認証・解除手順を実画面スクリーンショット付きで解説します。">
+  <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
-  <link rel="stylesheet" href="./assets/css/site.css">
+  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.0-beta.1">
   <script src="./assets/js/nav.js" defer></script>
 </head>
 <body id="top">
@@ -22,6 +37,7 @@
           <span class="brand-sub">Medical SOAP Assistant</span>
         </span>
       </a>
+
       <nav class="nav-desktop" aria-label="メインナビゲーション">
         <ul class="nav-list">
           <li class="nav-item"><a class="nav-link" href="./index.html">製品紹介</a></li>
@@ -34,7 +50,7 @@
               <ul class="dropdown-list">
                 <li><a class="dropdown-link" href="./environments.html"><span class="dropdown-title">テスト環境と本番環境</span></a></li>
                 <li><a class="dropdown-link" href="./cost-billing.html"><span class="dropdown-title">料金・Billing</span></a></li>
-                <li><a class="dropdown-link" href="./closed-beta.html"><span class="dropdown-title">Closed Beta の制限</span></a></li>
+                <li><a class="dropdown-link" href="./open-beta.html"><span class="dropdown-title">Open Beta について</span></a></li>
               </ul>
             </div>
           </li>
@@ -54,20 +70,25 @@
               ガイド <span class="nav-caret" aria-hidden="true">▼</span>
             </button>
             <div id="menu-guide" class="dropdown-panel" role="region" aria-label="ガイドサブメニュー">
-              <ul class="dropdown-list">
+                            <ul class="dropdown-list">
                 <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
-                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順</span></a></li>
-                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">テスト環境の接続設定</span></a></li>
-                <li><a class="dropdown-link" href="./adc-guide.html" aria-current="page"><span class="dropdown-title">ADC認証方法（準備中）</span></a></li>
+                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順（AI Studio）</span></a></li>
+                <li><a class="dropdown-link" href="./adc-guide.html" aria-current="page"><span class="dropdown-title">ADC認証ガイド（Vertex AI）</span></a></li>
+                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">AI接続設定ガイド</span></a></li>
+                <li><a class="dropdown-link" href="./update.html"><span class="dropdown-title">更新履歴</span></a></li>
                 <li><a class="dropdown-link" href="./faq.html"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
               </ul>
             </div>
           </li>
         </ul>
-        <a class="nav-cta" href="./download.html">入手・提供状況について</a>
+        <a class="nav-cta" href="./download.html">ダウンロード・参加案内</a>
       </nav>
-      <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">メニュー ☰</button>
+
+      <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">
+        メニュー ☰
+      </button>
     </div>
+
     <div id="mobile-nav-drawer" class="nav-mobile-drawer" role="region" aria-label="モバイルメニュー">
       <ul class="mobile-nav-list">
         <li><a class="mobile-nav-link" href="./index.html">製品紹介</a></li>
@@ -77,7 +98,7 @@
           <ul id="mob-env" class="mobile-sub-list">
             <li><a href="./environments.html">テスト環境と本番環境</a></li>
             <li><a href="./cost-billing.html">料金・Billing</a></li>
-            <li><a href="./closed-beta.html">Closed Beta の制限</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
           </ul>
         </li>
         <li>
@@ -89,48 +110,340 @@
         </li>
         <li>
           <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
-          <ul id="mob-guide" class="mobile-sub-list">
+                    <ul id="mob-guide" class="mobile-sub-list">
             <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./api-key.html">APIキー取得手順</a></li>
-            <li><a href="./test-connection-settings.html">テスト環境の接続設定</a></li>
-            <li><a href="./adc-guide.html" aria-current="page">ADC認証方法（準備中）</a></li>
+            <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
+            <li><a href="./adc-guide.html" aria-current="page">ADC認証ガイド（Vertex AI）</a></li>
+            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
             <li><a href="./faq.html">よくある質問（FAQ）</a></li>
           </ul>
         </li>
-        <li><a class="mobile-nav-link" href="./download.html">入手・提供状況について</a></li>
+        <li><a class="mobile-nav-link" href="./download.html">ダウンロード・参加案内</a></li>
       </ul>
     </div>
   </header>
 
   <section class="page-banner">
     <div class="container">
-      <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ ガイド ／ ADC認証方法（準備中）</div>
-      <h1>ADC認証方法（現在準備中）</h1>
-      <p class="page-banner-lead">Vertex AI 環境で利用する Application Default Credentials（ADC）の設定手順ページです。</p>
+      <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ ガイド ／ ADC認証ガイド（Vertex AI）</div>
+      <h1>ADC 認証ガイド（Google Cloud Vertex AI）</h1>
+      <p class="page-banner-lead">
+        MeSA で本番環境またはテスト環境の <strong>Vertex AI</strong> を利用するための Google Cloud プロジェクト準備、予算アラート設定、API 有効化、<code>gcloud</code> CLI 導入、および ADC（Application Default Credentials）認証・解除手順を実画面スクリーンショット付きで解説します。
+      </p>
     </div>
   </section>
 
-  <div class="detail-shell">
+  <div class="detail-shell has-sidebar">
+    <aside class="detail-sidebar" aria-label="ページ内セクション">
+      <button type="button" id="sidebar-mobile-toggle" class="sidebar-mobile-toggle" aria-expanded="false" aria-controls="sidebar-body">
+        このページの目次 <span>▼</span>
+      </button>
+      <div id="sidebar-body" class="sidebar-body">
+        <p class="sidebar-heading">ADC 認証ガイド</p>
+        <ul class="sidebar-nav-list">
+          <li><a href="#what-is-adc">1. Vertex AI と ADC 認証の基本</a></li>
+          <li><a href="#gcp-prep">2. Google Cloud の準備</a></li>
+          <li><a href="#budget-alerts">3. 予算とアラートの設定</a></li>
+          <li><a href="#gcloud-install">4. Google Cloud CLI 導入</a></li>
+          <li><a href="#mesa-adc">5. MeSA での ADC 認証・設定</a></li>
+          <li><a href="#expiry-revoke">6. 認証切れ時の再認証と解除</a></li>
+          <li><a href="#security-notes">7. リージョンと端末セキュリティ注意</a></li>
+        </ul>
+        <p class="sidebar-heading" style="margin-top: 1.1rem;">関連ページ</p>
+        <ul class="sidebar-nav-list">
+          <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
+          <li><a href="./environments.html">テスト環境と本番環境</a></li>
+          <li><a href="./cost-billing.html">料金・Billing</a></li>
+        </ul>
+      </div>
+    </aside>
+
     <main id="main-content" class="detail-main">
-      <section class="detail-card">
-        <span class="badge badge-test">現在準備中（Open Beta 以降向け）</span>
-        <h2 style="margin-top:0.65rem;">手順ページを準備しています</h2>
-        <p>
-          Google Cloud Vertex AI への接続時に使用する <strong>Application Default Credentials（ADC）</strong> の準備から MeSA 本番設定までのガイドは現在準備中です。本番環境・Vertex AI の再開放に合わせて、以下の <strong>3 ステップ（3 ページ構成）</strong> へ分割して順次公開する予定です。
-        </p>
-        <ol class="checklist-steps" style="margin-bottom:1rem;">
-          <li><strong>Google Cloud への登録・プロジェクト準備（予定：<code>google-cloud.html</code>）</strong>：Google Cloud アカウント／課金設定・プロジェクト作成および Vertex AI API 有効化の手順</li>
-          <li><strong>Google Cloud CLI のインストール（予定：<code>cloud-cli.html</code>）</strong>：Windows 環境への <code>gcloud</code> CLI 導入と基本準備</li>
-          <li><strong>本番環境の接続設定（予定：<code>prod-connection-settings.html</code>）</strong>：MeSA の <code>PRODUCTION - Vertex AI (Tokyo)</code> における ADC 認証実行・リージョン／プロジェクトID登録・接続確認手順</li>
+      <div class="callout callout-warn" style="margin:0;">
+        <strong class="callout-title">まず無料枠で試したい場合は Google AI Studio（API キー）をご利用ください</strong>
+        Vertex AI は Google Cloud Billing（請求先アカウント）の紐付けが必須であり、<code>gcloud</code> CLI の導入も必要です。完全架空データで画面操作やプロンプトをまず試したい段階では、より手軽な <a href="./api-key.html">APIキー取得手順（Google AI Studio）</a> から始めることをおすすめします。
+      </div>
+
+      <div class="callout" style="margin:1rem 0 0;">
+        <strong class="callout-title">画面画像の見方（拡大表示・非表示枠・赤枠）</strong>
+        文字が小さく見えにくい場合は、各画像をクリックして画面内で拡大表示できます（「別タブで拡大表示 ↗」で原寸表示も可）。個人アカウント名・メールアドレス・プロジェクト ID 等は「非表示」枠で隠しており、クリック箇所には赤枠と説明を付けています（2026年12月画面確認ベース）。
+      </div>
+
+      <section id="what-is-adc" class="detail-card">
+        <h2>1. Vertex AI と ADC 認証の基本</h2>
+        <ul>
+          <li><strong>ADC（Application Default Credentials）とは</strong>：API キー文字列をアプリへ手貼りする代わりに、Google Cloud CLI（<code>gcloud</code>）を通じて利用者の Google アカウントでログインし、Windows 端末内に発行された標準の認証ファイル（<code>authorized_user</code> 形式）を使って Google Cloud へ接続する仕組みです。</li>
+          <li><strong>MeSA の認証方針（サービスアカウント JSON キー非対応）</strong>：情報漏えい時のリスクを抑えるため、MeSA は <strong>対話ログイン由来の <code>authorized_user</code> 形式のみ</strong> を受け付けます。サービスアカウントの秘密鍵 JSON ファイル（<code>type: "service_account"</code>）は安全のため拒否する設計です。</li>
+          <li><strong>アカウント認証とプロジェクト単位の違い</strong>：ADC は「Google アカウント自身」を認証する仕組みのため、同じアカウント権限内で別の新規プロジェクトを作成して API を有効化した場合は、MeSA の「プロジェクトID」欄を書き換えるだけで接続先を切り替えられます（別アカウントに切り替える場合のみ再度 ADC 認証が必要です）。</li>
+          <li><strong>テスト環境と本番環境の違い</strong>：テスト環境では <code>global</code> 等も選べますが、<strong>本番環境では国内リージョン（東京 <code>asia-northeast1</code> または大阪 <code>asia-northeast2</code>）のみ</strong> にアプリ側で限定されます（テスト環境では実患者情報入力禁止）。</li>
+        </ul>
+      </section>
+
+      <section id="gcp-prep" class="detail-card">
+        <h2>2. Google Cloud の事前準備（プロジェクト作成・Billing・API 有効化）</h2>
+
+        <h3>2-1. Google Cloud への初回登録（まだ未登録の場合）</h3>
+        <ol class="checklist-steps">
+          <li>Web ブラウザで <a href="https://cloud.google.com/?hl=ja" target="_blank" rel="noopener noreferrer">Google Cloud</a> を開き、すでに登録済みなら右上の <span class="ui-btn">コンソール</span>、初めて登録する場合は <span class="ui-btn">無料で始める</span>（または右上の <span class="ui-btn">無料で利用開始</span>）をクリックします。</li>
+          <li>ステップ 1/2（アカウント情報）で利用規約を確認し、必要事項を選んで <span class="ui-btn">同意して続行</span> をクリックします。</li>
+          <li>ステップ 2/2（お支払い情報の確認）で <span class="ui-btn">名前と住所を追加</span> から連絡先・お支払い情報を登録し、<span class="ui-btn">無料で利用開始</span> をクリックしてコンソールへ進みます（※無料トライアル期間終了後やクレジット消尽後の従量課金条件は Google Cloud 側の最新表示をご確認ください）。</li>
         </ol>
-        <div class="callout callout-warn">
-          <strong class="callout-title">現在の Closed Beta では対象外です</strong>
-          開始準備中の Closed Beta（<code>v2.0.0-beta.1</code>）では <strong>Google AI Studio（API キー方式／<code>TEST - AI Studio</code>）のみ</strong> が利用対象（所定の手順完了後に利用可能）であり、Vertex AI および ADC 認証は対象外です。今後の本番環境開放・公開準備に合わせて手順を掲載予定です。
+        <figure class="visual-card" style="margin:0.85rem 0;">
+          <a class="figure-zoom" href="./assets/images/adc-gcp-01-top.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/images/adc-gcp-01-top.jpg" alt="Google Cloud トップ画面（無料で始める・コンソール）">
+          </a>
+          <figcaption>Google Cloud トップ画面：初めて利用する場合は「無料で始める」、すでに登録済みの場合は右上の「コンソール」を開きます。<span class="zoom-note">（<a href="./assets/images/adc-gcp-01-top.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
+        </figure>
+        <div class="visual-pair">
+          <figure class="visual-card">
+            <a class="figure-zoom" href="./assets/images/adc-gcp-02-signup-step1.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/images/adc-gcp-02-signup-step1.jpg" alt="Google Cloud 登録 ステップ1/2 アカウント情報と規約同意">
+            </a>
+            <figcaption><strong>ステップ 1/2</strong>：アカウント・国・規約を確認して「同意して続行」を押します。<span class="zoom-note">（<a href="./assets/images/adc-gcp-02-signup-step1.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+          </figure>
+          <figure class="visual-card">
+            <a class="figure-zoom" href="./assets/images/adc-gcp-03-signup-step2.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/images/adc-gcp-03-signup-step2.jpg" alt="Google Cloud 登録 ステップ2/2 お支払い情報の確認">
+            </a>
+            <figcaption><strong>ステップ 2/2</strong>：「名前と住所を追加」から請求先情報を登録し、「無料で利用開始」で進みます。<span class="zoom-note">（<a href="./assets/images/adc-gcp-03-signup-step2.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+          </figure>
         </div>
+
+        <h3>2-2. 新しいプロジェクトの作成と「プロジェクト ID」の確認</h3>
+        <ol class="checklist-steps">
+          <li><a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">Google Cloud Console</a> へ入り、上部バー左側のプロジェクト選択ボタンをクリックして「リソースを選択」モーダルを開き、右上の <span class="ui-btn">新しいプロジェクト</span> をクリックします。</li>
+          <li><strong>プロジェクト名</strong>（例：<code>MeSA-Vertex</code> 等）と <strong>請求先アカウント</strong>（<code>*</code> 必須項目）を選択し、<span class="ui-btn">作成</span> をクリックします（別の業務・研究プロジェクトと請求や権限が混ざるのを防ぐため、MeSA 専用のプロジェクトを作ることをおすすめします）。</li>
+          <li>作成後にコンソールの「ようこそ」画面（またはプロジェクト選択画面）へ表示される <strong>プロジェクト ID</strong>（プロジェクト名や番号ではなく、英小文字・ハイフン等の文字列）を控えておきます。</li>
+        </ol>
+        <div class="callout" style="margin:0.75rem 0;">
+          <strong class="callout-title">「組織」欄について（個人の Google アカウントでは通常「組織なし」で作成されます）</strong>
+          個人の Gmail アカウント等で Google Cloud を利用する場合、通常は「組織（Organization）」を作る必要はなく、<strong>組織なしの状態で直接プロジェクトを作成して問題ありません</strong>。一方で、医療機関や大学等の Google Workspace アカウント等では「組織」「親リソース」選択欄が表示される場合がありますので、その際は所属組織の規程・管理者の指示に従って選択してください。
+        </div>
+        <figure class="visual-card" style="margin:0.85rem 0;">
+          <a class="figure-zoom" href="./assets/images/adc-gcp-04-console-welcome.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/images/adc-gcp-04-console-welcome.jpg" alt="Google Cloud コンソール ようこそ画面（選択中プロジェクト切替とプロジェクトID確認位置）">
+          </a>
+          <figcaption>コンソール「ようこそ」画面：①上部のプロジェクト選択欄から新規プロジェクトを作成・切替でき、②中央の「プロジェクト ID」（コピーアイコン横）を MeSA の設定画面へ入力します。<span class="zoom-note">（<a href="./assets/images/adc-gcp-04-console-welcome.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
+        </figure>
+        <div class="visual-pair">
+          <figure class="visual-card">
+            <a class="figure-zoom" href="./assets/images/adc-gcp-05-new-project-modal.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/images/adc-gcp-05-new-project-modal.jpg" alt="リソースを選択モーダル 右上の 新しいプロジェクト ボタン">
+            </a>
+            <figcaption>「リソースを選択」が開いたら右上の「新しいプロジェクト」をクリックします。<span class="zoom-note">（<a href="./assets/images/adc-gcp-05-new-project-modal.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+          </figure>
+          <figure class="visual-card">
+            <a class="figure-zoom" href="./assets/images/adc-gcp-06-create-project.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/images/adc-gcp-06-create-project.jpg" alt="新しいプロジェクト作成画面（名前・請求先アカウント・作成）">
+            </a>
+            <figcaption>名前と請求先アカウント（必須）を指定し「作成」を押します（個人環境では通常「組織なし」のまま作成できます）。<span class="zoom-note">（<a href="./assets/images/adc-gcp-06-create-project.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+          </figure>
+        </div>
+
+        <h3>2-3. Vertex AI 用 API（Agent Platform API / <code>aiplatform.googleapis.com</code>）の有効化</h3>
+        <div class="callout callout-warn" style="margin:0 0 0.85rem;">
+          <strong class="callout-title">【重要】API ライブラリでの検索名にご注意ください（2026年12月時点）</strong>
+          Google Cloud コンソールの API ライブラリでは、従来「Vertex AI API」と表示されていたサービス（サービス名：<strong><code>aiplatform.googleapis.com</code></strong>）が現在 <strong><code>Agent Platform API</code></strong> として表示されています。検索欄に「<code>vertex ai</code>」と入力しても別製品しか表示されない場合は、<strong>「<code>agent platform api</code>」または「<code>aiplatform</code>」</strong> で検索してください。
+        </div>
+        <ol class="checklist-steps">
+          <li>コンソール上部のプロジェクト選択欄が、今回使いたい対象プロジェクトになっていることを確認します。</li>
+          <li>メニューから「API とサービス」→ <span class="ui-btn">+ API とサービスを有効にする</span>（または左メニュー「ライブラリ」）を開きます。</li>
+          <li>検索欄へ <strong><code>agent platform api</code></strong>（または <code>aiplatform</code>）と入力して検索し、結果に表示される <strong><code>Agent Platform API</code></strong> カードをクリックします。</li>
+          <li>製品詳細画面でサービス名が <code>aiplatform.googleapis.com</code> であることを確認し、<span class="ui-btn">有効にする</span> をクリックします（有効化が完了すると <code>✓ API が有効です</code> 表示に切り替わります）。</li>
+        </ol>
+        <div class="visual-pair">
+          <figure class="visual-card">
+            <a class="figure-zoom" href="./assets/images/adc-gcp-09-apis-menu.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/images/adc-gcp-09-apis-menu.jpg" alt="API とサービス画面（+ API とサービスを有効にする ボタン）">
+            </a>
+            <figcaption>①「API とサービス」画面上部の「+ API とサービスを有効にする」をクリックします。<span class="zoom-note">（<a href="./assets/images/adc-gcp-09-apis-menu.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+          </figure>
+          <figure class="visual-card">
+            <a class="figure-zoom" href="./assets/images/adc-gcp-10-search-agent-platform.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/images/adc-gcp-10-search-agent-platform.jpg" alt="API ライブラリで agent platform api を検索した結果画面">
+            </a>
+            <figcaption>②「<code>agent platform api</code>」または「<code>aiplatform</code>」で検索し、左の「Agent Platform API」を選びます。<span class="zoom-note">（<a href="./assets/images/adc-gcp-10-search-agent-platform.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+          </figure>
+        </div>
+        <div class="visual-pair">
+          <figure class="visual-card">
+            <a class="figure-zoom" href="./assets/images/adc-gcp-11-enable-api.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/images/adc-gcp-11-enable-api.jpg" alt="Agent Platform API 詳細画面（有効にする ボタンとサービス名 aiplatform.googleapis.com）">
+            </a>
+            <figcaption>③ 右下のサービス名が <code>aiplatform.googleapis.com</code> であることを確認し、「有効にする」を押します。<span class="zoom-note">（<a href="./assets/images/adc-gcp-11-enable-api.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+          </figure>
+          <figure class="visual-card">
+            <a class="figure-zoom" href="./assets/images/adc-gcp-12-api-enabled.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/images/adc-gcp-12-api-enabled.jpg" alt="Agent Platform API 有効化完了画面（API が有効です 表示）">
+            </a>
+            <figcaption>④ <code>✓ API が有効です</code> と表示されれば、プロジェクト側の API 有効化は完了です。<span class="zoom-note">（<a href="./assets/images/adc-gcp-12-api-enabled.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+          </figure>
+        </div>
+        <p style="margin-bottom:0; font-size:0.9rem; color:var(--text-muted);">
+          ※ご自身で新規作成したプロジェクトでは所有権限が付与されますが、組織管理下の既存プロジェクトを使う場合は、管理者に Vertex AI 実行に必要なロール（<code>aiplatform.endpoints.predict</code> 等を含む権限）が付与されているかご確認ください。
+        </p>
+      </section>
+
+      <section id="budget-alerts" class="detail-card">
+        <h2>3. 想定外課金を防ぐ「予算とアラート」の設定（強く推奨）</h2>
+        <p>
+          従量課金のアカウントを利用する際は、テスト送信の連打や想定外の課金を早期に把握できるよう、事前に月額のメール通知アラートを設定しておくことを強く推奨します（単価や利用回数あたりの費用試算は <a href="./cost-billing.html">料金・Billing →</a>）。
+        </p>
+        <ol class="checklist-steps">
+          <li>Google Cloud コンソール左メニュー「お支払い」を開き、コスト管理欄の <span class="ui-btn">予算と上限</span> → <span class="ui-btn">新規作成</span> をクリックします。</li>
+          <li>「1. 定義」で通知用途として <strong>「アラートのみ（すべてのサービスで利用可能）」</strong> を選び（利用額上限を適用すると上限到達時に本番送信自体が一時停止される点にご注意ください）、わかりやすい予算名を入力して「2. 範囲（対象プロジェクト）」「3. 金額（月額上限目安）」「4. 操作（メール通知先）」を設定して保存します。</li>
+        </ol>
+        <div class="visual-pair">
+          <figure class="visual-card">
+            <a class="figure-zoom" href="./assets/images/adc-gcp-07-billing-budgets.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/images/adc-gcp-07-billing-budgets.jpg" alt="Google Cloud お支払い メニューの 予算と上限 と 新規作成 ボタン">
+            </a>
+            <figcaption>① 左メニュー「コスト管理」→「予算と上限」を開き、「新規作成」をクリックします。<span class="zoom-note">（<a href="./assets/images/adc-gcp-07-billing-budgets.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+          </figure>
+          <figure class="visual-card">
+            <a class="figure-zoom" href="./assets/images/adc-gcp-08-budget-form.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/images/adc-gcp-08-budget-form.jpg" alt="予算の作成画面（アラートのみ・名前入力・範囲・金額・操作）">
+            </a>
+            <figcaption>②「アラートのみ」を選び、予算名・対象プロジェクト・金額・通知先を設定します。<span class="zoom-note">（<a href="./assets/images/adc-gcp-08-budget-form.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="gcloud-install" class="detail-card">
+        <h2>4. Google Cloud CLI（<code>gcloud</code>）の Windows インストール</h2>
+        <ol class="checklist-steps">
+          <li>Google 公式の <a href="https://cloud.google.com/sdk/docs/install?hl=ja" target="_blank" rel="noopener noreferrer">Google Cloud CLI をインストールする</a> ページを開き、<strong>「Windows」タブ</strong> から <strong><code>Google Cloud CLI インストーラ</code></strong> をダウンロードして実行します。</li>
+          <li>ウィザードに沿って「Next」「I Agree」「Single User / Install path（標準のまま推奨）」で進み、コンポーネント選択画面では <strong><code>Bundled Python</code> にチェックが入った標準状態のまま</strong> <span class="ui-btn">Install</span> をクリックします。</li>
+          <li>インストール完了画面（Completing Google Cloud CLI Setup）では、下の 2 つの項目（<strong><code>Start Google Cloud SDK Shell</code></strong> と <strong><code>Run 'gcloud init' to configure the Google Cloud CLI</code></strong>）の <strong>チェックを外してから <span class="ui-btn">Finish</span></strong> をクリックしてください（MeSA は認証時に <code>ADC認証を開始</code> ボタンから直接ログイン画面を開くため、<code>gcloud init</code> の事前実行は不要です）。<br>※もしチェックを入れたまま終了して黒いコマンド画面が開いた場合は、何も入力せずそのまま <code>×</code> で閉じて構いません。</li>
+        </ol>
+        <div class="visual-pair">
+          <figure class="visual-card">
+            <a class="figure-zoom" href="./assets/images/adc-cli-01-download.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/images/adc-cli-01-download.jpg" alt="Google Cloud CLI インストールページの Windows タブとインストーラーダウンロードリンク">
+            </a>
+            <figcaption>①「Windows」タブを選び、「Google Cloud CLI インストーラ」をダウンロードします。<span class="zoom-note">（<a href="./assets/images/adc-cli-01-download.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+          </figure>
+          <figure class="visual-card">
+            <a class="figure-zoom" href="./assets/images/adc-cli-02-components.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/images/adc-cli-02-components.jpg" alt="Google Cloud CLI インストーラーのコンポーネント選択（Bundled Python 有効のまま Install）">
+            </a>
+            <figcaption>② コンポーネントは標準のまま（<code>Bundled Python</code> 有効）で「Install」を押します。<span class="zoom-note">（<a href="./assets/images/adc-cli-02-components.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+          </figure>
+        </div>
+        <figure class="visual-card" style="margin:0.85rem 0 0; max-width:540px;">
+          <a class="figure-zoom" href="./assets/images/adc-cli-03-finish.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/images/adc-cli-03-finish.jpg" alt="Completing Google Cloud CLI Setup 完了画面（下2つのチェックを外して Finish）">
+          </a>
+          <figcaption>③ 下 2 つのチェック（<code>Start Google Cloud SDK Shell</code> / <code>Run 'gcloud init'...</code>）を外してから「Finish」を押して完了します（※そのまま終了してコマンド画面が開いた場合は閉じて構いません）。<span class="zoom-note">（<a href="./assets/images/adc-cli-03-finish.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
+        </figure>
+      </section>
+
+      <section id="mesa-adc" class="detail-card">
+        <h2>5. MeSA での ADC 認証・本番プロファイル接続設定</h2>
+        <ol class="checklist-steps">
+          <li>MeSA を起動し、メイン画面左下の <strong>「🌐 AI接続設定」</strong> を開きます。左一覧から <code>[本番] PRODUCTION - Vertex AI (Tokyo)</code>（または <code>＋ 新規追加</code> から用途別の環境種別・<code>Vertex AI</code>）を選びます。</li>
+          <li><strong>リージョン</strong> を選び（本番環境は <code>asia-northeast1（東京）</code> または <code>asia-northeast2（大阪）</code> 限定 ※大阪は時期により一部モデル未提供の場合あり）、<strong>モデル</strong>（既定 <code>gemini-3.8-flash</code>）を確認して、手順 2-2 で控えた <strong>プロジェクトID</strong> を入力します。</li>
+          <li><span class="ui-btn">🔑 ADC認証を開始</span> ボタンをクリックし、表示された「ADC認証の開始確認」ダイアログの内容を確認して <span class="ui-btn">はい</span> をクリックします。</li>
+          <li>自動でブラウザが開くため、Google Cloud のプロジェクトを作成した <strong>ご自身の Google アカウントを選択</strong> し、「Google Auth Library にログイン」画面で <span class="ui-btn">次へ</span> を押します。</li>
+          <li>「アクセスを求めています」画面が表示されたら、右側の <strong>「<code>すべて選択</code>」チェックボックスに必ずチェックを入れ</strong>（権限項目が選択された状態を確認し）、下部の <span class="ui-btn">次へ</span> をクリックします。</li>
+          <li>ブラウザに <strong>「<code>gcloud CLI の認証が完了しました。</code>」</strong> と表示されたらブラウザを閉じ、MeSA 画面の「ADC認証コマンド完了」ダイアログで <span class="ui-btn">OK</span> を押します。</li>
+          <li>続いて設定画面右下の <span class="ui-btn">接続テスト</span> を押し、緑色の成功表示（<code>接続テスト成功 (ADC認証 / 応答...秒)</code>）を確認したら、必ず <strong><span class="ui-btn">★ この接続先を使用する</span> → <span class="ui-btn">保存して閉じる</span></strong> の順にクリックして完了です（設定確定手順の詳細は <a href="./test-connection-settings.html#register-steps">AI接続設定ガイド →</a>）。</li>
+        </ol>
+
+        <div class="visual-pair">
+          <figure class="visual-card">
+            <a class="figure-zoom" href="./assets/images/adc-mesa-01-prod-profile.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/images/adc-mesa-01-prod-profile.jpg" alt="MeSA 本番プロファイル設定画面（環境種別・東京リージョン・ADC認証開始・プロジェクトID入力）">
+            </a>
+            <figcaption>① 環境種別（本番）・リージョン（東京）・プロジェクトIDを確認し、「ADC認証を開始」を押します。<span class="zoom-note">（<a href="./assets/images/adc-mesa-01-prod-profile.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+          </figure>
+          <figure class="visual-card">
+            <a class="figure-zoom" href="./assets/images/adc-mesa-02-confirm-start.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/images/adc-mesa-02-confirm-start.jpg" alt="ADC認証の開始確認ダイアログ">
+            </a>
+            <figcaption>② 上書き注意事項等を確認し、「はい」をクリックするとブラウザが開きます。<span class="zoom-note">（<a href="./assets/images/adc-mesa-02-confirm-start.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="visual-pair">
+          <figure class="visual-card">
+            <a class="figure-zoom" href="./assets/images/adc-mesa-03-oauth-account.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/images/adc-mesa-03-oauth-account.jpg" alt="Google アカウント選択画面">
+            </a>
+            <figcaption>③ Google Cloud を利用するご自身の Google アカウントを選択します。<span class="zoom-note">（<a href="./assets/images/adc-mesa-03-oauth-account.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+          </figure>
+          <figure class="visual-card">
+            <a class="figure-zoom" href="./assets/images/adc-mesa-04-oauth-login.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/images/adc-mesa-04-oauth-login.jpg" alt="Google Auth Library にログイン画面">
+            </a>
+            <figcaption>④「Google Auth Library にログイン」画面で「次へ」を押します。<span class="zoom-note">（<a href="./assets/images/adc-mesa-04-oauth-login.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="visual-pair">
+          <figure class="visual-card">
+            <a class="figure-zoom" href="./assets/images/adc-mesa-05-oauth-consent.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/images/adc-mesa-05-oauth-consent.jpg" alt="Google Auth Library アクセス許可画面（すべて選択にチェックを入れた状態）">
+            </a>
+            <figcaption>⑤ <strong>「すべて選択」に必ずチェック</strong>を入れてから「次へ」を押します（※未チェックのまま進むと Vertex AI が呼べません）。<span class="zoom-note">（<a href="./assets/images/adc-mesa-05-oauth-consent.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+          </figure>
+          <figure class="visual-card">
+            <a class="figure-zoom" href="./assets/images/adc-mesa-06-auth-complete.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/images/adc-mesa-06-auth-complete.jpg" alt="gcloud CLI の認証が完了しました 画面">
+            </a>
+            <figcaption>⑥「gcloud CLI の認証が完了しました。」が出たらブラウザを閉じ、MeSA 画面へ戻ります。<span class="zoom-note">（<a href="./assets/images/adc-mesa-06-auth-complete.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+          </figure>
+        </div>
+
+        <figure class="visual-card" style="margin:0.85rem 0;">
+          <a class="figure-zoom" href="./assets/images/adc-mesa-07-cmd-done.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/images/adc-mesa-07-cmd-done.jpg" alt="ADC認証コマンド完了ダイアログと接続テストボタン">
+          </a>
+          <figcaption>⑦「OK」を押したあと、必ず右下の「接続テスト」→「★ この接続先を使用する」→「保存して閉じる」を実行します。<span class="zoom-note">（<a href="./assets/images/adc-mesa-07-cmd-done.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
+        </figure>
+
+        <div class="callout callout-warn" style="margin:0;">
+          <strong class="callout-title"><code>GOOGLE_APPLICATION_CREDENTIALS</code> 環境変数へのご注意</strong>
+          開発用途などで Windows の環境変数 <code>GOOGLE_APPLICATION_CREDENTIALS</code> に別の JSON ファイルパスが設定されている場合、Google の認証仕様によりそちらが優先参照されます。MeSA が起動時や接続時にその状態を検知すると注意表示が出ます。別のサービスアカウント JSON を指していると拒否されるため、不要な場合は環境変数を確認してください。
+        </div>
+      </section>
+
+      <section id="expiry-revoke" class="detail-card">
+        <h2>6. 認証切れ時の再認証と、明示的な ADC 解除方法</h2>
+        <ul>
+          <li><strong>認証の有効期限（セッション失効）時の動き</strong>：<br>
+            Google Workspace や組織ポリシー等の設定によっては、一定時間（例：16時間など）で ADC 認証が期限切れになる場合があります（なお環境やポリシーにより自動更新・失効の挙動は異なるため、常に無期限で自動更新される前提にはしません）。<br>
+            送信時に認証切れ・未認証が検知されると、MeSA は接続設定の再確認を促す日本語エラーを表示し、安全のため接続確認状態を未確認へ戻します。その場合は設定画面を開き、再度 <strong>「ADC認証を開始」→「接続テスト」</strong> をやり直してください。</li>
+          <li><strong>認証の明示的な解除方法</strong>：<br>
+            利用端末から認証状態を外したい場合は、MeSA 設定画面の <strong>「ADC認証を解除」</strong> ボタンを押すか、コマンドプロンプト等で <code>gcloud auth application-default revoke</code> を実行します（※解除後も、すでに Google 側へ送信済みのデータは後から取り消せません）。</li>
+          <li><strong>アプリのアンインストール・引き継ぎ時の注意</strong>：<br>
+            MeSA の設定ファイルを削除しても、<code>gcloud</code> 側の ADC ファイル（通常 <code>%APPDATA%\gcloud\application_default_credentials.json</code> 等）は独立して PC 内に残ります。PC を廃棄・譲渡・共有する場合は、必ず「ADC認証を解除」または <code>gcloud auth application-default revoke</code> を実行してください。</li>
+        </ul>
+      </section>
+
+      <section id="security-notes" class="detail-card">
+        <h2>7. リージョンと端末セキュリティ上の注意</h2>
+        <ul>
+          <li><strong>本番環境と Google 規約・所属機関規程</strong>：本番環境で Vertex AI（東京／大阪）を用いる場合も、Google Cloud 規約の解釈に関する個別承認は取得していないため、所属機関の規程や 3省2ガイドラインの要件をご自身でご確認のうえご利用ください（詳細は <a href="./open-beta.html">Open Beta について</a> および <a href="./guidelines.html">3省2ガイドラインへの対応方針</a>）。</li>
+          <li><strong>PC・アカウント管理</strong>：共有アカウントや他者の資格情報の流用は禁止です。Windows の自動画面ロック、パスワード／生体認証、BitLocker 等によるディスク暗号化、OS・セキュリティソフトの最新化を行ってください。</li>
+          <li><strong>問い合わせ時の非 PHI 原則</strong>：不具合相談（<code>mzcmyk@gmail.com</code>）に、認証ファイル（JSON）、プロジェクト ID、患者情報、音声、SOAP 本文を送付しないでください。</li>
+        </ul>
+
+        <div class="callout" style="margin:1rem 0; background:#f8fafc; border-left-color:#94a3b8; color:#334155;">
+          <strong class="callout-title" style="color:var(--navy);">Google および Google Cloud に関する表示について</strong>
+          <p style="margin:0 0 0.45rem;">
+            本ページに掲載している Google Cloud Console、Google Cloud CLI インストーラー、Google ログイン等の画面画像は、操作手順を説明する目的で掲載しています。Google、Google Cloud、Vertex AI、Agent Platform API および関連する名称・商標・製品画面等に関する権利は、それぞれの権利者に帰属します。
+          </p>
+          <p style="margin:0;">
+            本サイトは Google LLC とは無関係の個人によって運営されており、Google の公式サイト・公式ガイドではなく、Google による公式な提供、推奨、承認、提携を受けたものではありません。
+          </p>
+        </div>
+
         <div class="hero-actions" style="margin:1rem 0 0;">
-          <a class="btn btn-primary" href="./api-key.html">APIキー取得手順（AI Studio）を見る</a>
-          <a class="btn btn-secondary" href="./test-connection-settings.html">テスト環境の接続設定を見る</a>
-          <a class="btn btn-secondary" href="./basic-guide.html#ai-settings">基本的な使い方へ戻る</a>
+          <a class="btn btn-primary" href="./test-connection-settings.html">AI接続設定ガイドを見る</a>
+          <a class="btn btn-secondary" href="./basic-guide.html">基本的な使い方を見る</a>
+          <a class="btn btn-secondary" href="./cost-billing.html">料金・Billing を確認</a>
         </div>
       </section>
     </main>
@@ -141,7 +454,7 @@
       <div class="footer-grid">
         <div>
           <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
-          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Closed Beta First Wave 開始準備中）。</p>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.0-beta.1</code>）。</p>
         </div>
         <div>
           <h2 class="footer-heading">製品・安全性</h2>
@@ -157,22 +470,23 @@
           <ul class="footer-links">
             <li><a href="./environments.html">テスト環境と本番環境</a></li>
             <li><a href="./cost-billing.html">料金・Billing</a></li>
-            <li><a href="./closed-beta.html">Closed Beta の制限</a></li>
-            <li><a href="./download.html">入手・提供状況について</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
+            <li><a href="./download.html">ダウンロード・参加案内</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="footer-heading">ガイド</h2>
-          <ul class="footer-links">
+          <h2 class="footer-heading">ガイド・記録</h2>
+                    <ul class="footer-links">
             <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./api-key.html">APIキー取得手順</a></li>
-            <li><a href="./test-connection-settings.html">テスト環境の接続設定</a></li>
-            <li><a href="./adc-guide.html">ADC認証方法（準備中）</a></li>
+            <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
+            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
+            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
             <li><a href="./faq.html">よくある質問（FAQ）</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>SETUP_GUIDE.txt</code>・<code>docs/</code> 配下各文書・<code>LICENSE.txt</code> 等）をご参照ください。</div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第15版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第18版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>

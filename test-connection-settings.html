@@ -3,11 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>テスト環境の接続設定（AI Studio / APIキー登録）｜MeSA</title>
-  <meta name="description" content="MeSA のテスト環境（TEST - AI Studio）における「AI接続プロファイル設定」画面の見方、APIキーの登録・有効化・保存手順、文字列によるモデル指定、プロファイル複製・削除方法を解説します。">
+  <title>AI接続設定ガイド（AI Studio・Vertex AI 共通）｜MeSA</title>
+  <meta name="description" content="MeSA の「AI接続プロファイル設定」画面の見方、モデルプルダウン＋手入力仕様、APIキー登録・Vertex AI（ADC）設定・有効化・保存手順、自動変更通知や 503 混雑エラー時の対処を解説します。">
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:site_name" content="MeSA（Medical SOAP Assistant）">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="AI接続設定ガイド（AI Studio・Vertex AI 共通）｜MeSA">
+  <meta property="og:description" content="MeSA の「AI接続プロファイル設定」画面の見方、モデルプルダウン＋手入力仕様、APIキー登録・Vertex AI（ADC）設定・有効化・保存手順、自動変更通知や 503 混雑エラー時の対処を解説します。">
+  <meta property="og:url" content="https://mesa-jp.github.io/test-connection-settings.html">
+  <meta property="og:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MeSA（Medical SOAP Assistant）Windows 用診療記録下書き支援アプリ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI接続設定ガイド（AI Studio・Vertex AI 共通）｜MeSA">
+  <meta name="twitter:description" content="MeSA の「AI接続プロファイル設定」画面の見方、モデルプルダウン＋手入力仕様、APIキー登録・Vertex AI（ADC）設定・有効化・保存手順、自動変更通知や 503 混雑エラー時の対処を解説します。">
+  <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
-  <link rel="stylesheet" href="./assets/css/site.css">
+  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.0-beta.1">
   <script src="./assets/js/nav.js" defer></script>
 </head>
 <body id="top">
@@ -22,6 +37,7 @@
           <span class="brand-sub">Medical SOAP Assistant</span>
         </span>
       </a>
+
       <nav class="nav-desktop" aria-label="メインナビゲーション">
         <ul class="nav-list">
           <li class="nav-item"><a class="nav-link" href="./index.html">製品紹介</a></li>
@@ -34,7 +50,7 @@
               <ul class="dropdown-list">
                 <li><a class="dropdown-link" href="./environments.html"><span class="dropdown-title">テスト環境と本番環境</span></a></li>
                 <li><a class="dropdown-link" href="./cost-billing.html"><span class="dropdown-title">料金・Billing</span></a></li>
-                <li><a class="dropdown-link" href="./closed-beta.html"><span class="dropdown-title">Closed Beta の制限</span></a></li>
+                <li><a class="dropdown-link" href="./open-beta.html"><span class="dropdown-title">Open Beta について</span></a></li>
               </ul>
             </div>
           </li>
@@ -54,20 +70,25 @@
               ガイド <span class="nav-caret" aria-hidden="true">▼</span>
             </button>
             <div id="menu-guide" class="dropdown-panel" role="region" aria-label="ガイドサブメニュー">
-              <ul class="dropdown-list">
+                            <ul class="dropdown-list">
                 <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
-                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順</span></a></li>
-                <li><a class="dropdown-link" href="./test-connection-settings.html" aria-current="page"><span class="dropdown-title">テスト環境の接続設定</span></a></li>
-                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証方法（準備中）</span></a></li>
+                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順（AI Studio）</span></a></li>
+                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証ガイド（Vertex AI）</span></a></li>
+                <li><a class="dropdown-link" href="./test-connection-settings.html" aria-current="page"><span class="dropdown-title">AI接続設定ガイド</span></a></li>
+                <li><a class="dropdown-link" href="./update.html"><span class="dropdown-title">更新履歴</span></a></li>
                 <li><a class="dropdown-link" href="./faq.html"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
               </ul>
             </div>
           </li>
         </ul>
-        <a class="nav-cta" href="./download.html">入手・提供状況について</a>
+        <a class="nav-cta" href="./download.html">ダウンロード・参加案内</a>
       </nav>
-      <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">メニュー ☰</button>
+
+      <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">
+        メニュー ☰
+      </button>
     </div>
+
     <div id="mobile-nav-drawer" class="nav-mobile-drawer" role="region" aria-label="モバイルメニュー">
       <ul class="mobile-nav-list">
         <li><a class="mobile-nav-link" href="./index.html">製品紹介</a></li>
@@ -77,7 +98,7 @@
           <ul id="mob-env" class="mobile-sub-list">
             <li><a href="./environments.html">テスト環境と本番環境</a></li>
             <li><a href="./cost-billing.html">料金・Billing</a></li>
-            <li><a href="./closed-beta.html">Closed Beta の制限</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
           </ul>
         </li>
         <li>
@@ -89,25 +110,26 @@
         </li>
         <li>
           <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
-          <ul id="mob-guide" class="mobile-sub-list">
+                    <ul id="mob-guide" class="mobile-sub-list">
             <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./api-key.html">APIキー取得手順</a></li>
-            <li><a href="./test-connection-settings.html" aria-current="page">テスト環境の接続設定</a></li>
-            <li><a href="./adc-guide.html">ADC認証方法（準備中）</a></li>
+            <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
+            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
+            <li><a href="./test-connection-settings.html" aria-current="page">AI接続設定ガイド</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
             <li><a href="./faq.html">よくある質問（FAQ）</a></li>
           </ul>
         </li>
-        <li><a class="mobile-nav-link" href="./download.html">入手・提供状況について</a></li>
+        <li><a class="mobile-nav-link" href="./download.html">ダウンロード・参加案内</a></li>
       </ul>
     </div>
   </header>
 
   <section class="page-banner">
     <div class="container">
-      <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ ガイド ／ テスト環境の接続設定</div>
-      <h1>テスト環境の接続設定（APIキー登録・モデル指定）</h1>
+      <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ ガイド ／ AI接続設定ガイド</div>
+      <h1>AI接続設定ガイド（AI Studio・Vertex AI 共通）</h1>
       <p class="page-banner-lead">
-        MeSA のテスト環境（<code>TEST - AI Studio</code>）における「🌐 AI接続プロファイル設定」画面の見方（文字列でのモデル指定・伏字APIキー管理）と、APIキー登録から有効化・保存完了までの操作手順を解説します。
+        「🌐 AI接続プロファイル設定」画面の構成、プルダウン＋手入力によるモデル選択仕様、疎通確認済みモデル表示、接続テスト〜有効化・保存の手順、および主要エラーの対処方法を解説します。
       </p>
     </div>
   </section>
@@ -118,19 +140,19 @@
         このページの目次 <span>▼</span>
       </button>
       <div id="sidebar-body" class="sidebar-body">
-        <p class="sidebar-heading">テスト環境の接続設定</p>
+        <p class="sidebar-heading">AI接続設定ガイド</p>
         <ul class="sidebar-nav-list">
-          <li><a href="#before-setup">はじめに（対象プロファイル）</a></li>
+          <li><a href="#before-setup">はじめに（2方式の選択）</a></li>
           <li><a href="#screen-items">1. 設定画面の構成と各項目</a></li>
-          <li><a href="#model-input">2. モデルの文字列指定仕様</a></li>
+          <li><a href="#model-input">2. モデル選択と疎通確認表</a></li>
           <li><a href="#register-steps">3. APIキー登録と有効化手順</a></li>
           <li><a href="#profile-ops">4. 追加・複製・変更・削除</a></li>
-          <li><a href="#troubleshooting">5. よくある症状と対処</a></li>
+          <li><a href="#troubleshooting">5. 主なエラー表示と対処</a></li>
         </ul>
         <p class="sidebar-heading" style="margin-top: 1.1rem;">関連ページ</p>
         <ul class="sidebar-nav-list">
-          <li><a href="./api-key.html">APIキー取得手順（前ステップ）</a></li>
-          <li><a href="./basic-guide.html">基本的な使い方（全体）</a></li>
+          <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
+          <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
           <li><a href="./environments.html">テスト環境と本番環境</a></li>
           <li><a href="./cost-billing.html">料金・Billing</a></li>
         </ul>
@@ -142,31 +164,32 @@
       <section id="before-setup" class="detail-card">
         <h2>このページの範囲と事前に準備するもの</h2>
         <p>
-          このページでは、<strong>テスト環境（Google AI Studio／API キー認証）</strong> の接続手順のみを説明します（※録音中および AI 送信中は設定画面を開けません）。Google AI Studio の API キーをまだ取得していない場合は、先に <a href="./api-key.html">APIキー取得手順（実画面ガイド） →</a> でキーをクリップボードへコピーしてから進めてください。
+          このページでは、MeSA 内の「🌐 AI接続プロファイル設定」画面の操作方法を説明します（※録音中および AI 送信中は設定画面を開けません）。利用する環境に合わせて事前の認証準備を行ってください。
         </p>
-        <div class="callout callout-warn" style="margin-bottom:0;">
-          <strong class="callout-title">現在の Closed Beta（v2.0.0-beta.1）における選択対象について</strong>
-          開始準備中の Closed Beta First Wave では、テスト環境のうち <strong><code>TEST - AI Studio</code>（Google AI Studio／API キー認証）のみ</strong> が利用対象です（個別の正式開始通知受領後に設定を開始してください）。本番環境（<code>PRODUCTION - Vertex AI (Tokyo)</code>）および Vertex AI / ADC 認証は Closed Beta の対象外（使用禁止）であり、将来の公開予定手順は <a href="./adc-guide.html">ADC認証方法（準備中）</a> にて順次整備予定です。
-        </div>
+        <ul>
+          <li><strong>テスト環境（<code>Google AI Studio</code> / APIキー方式）</strong>：非臨床・完全架空データでの試用向け。あらかじめ <a href="./api-key.html">APIキー取得手順 →</a> で API キーをコピーしておきます。</li>
+          <li><strong>本番環境・テスト環境（<code>Vertex AI</code> / ADC 認証方式）</strong>：本番環境では東京（<code>asia-northeast1</code>）・大阪（<code>asia-northeast2</code>）限定。あらかじめ <a href="./adc-guide.html">ADC認証ガイド（Vertex AI） →</a> の手順で gcloud CLI のログイン（<code>authorized_user</code>）とプロジェクト設定を済ませておきます。</li>
+        </ul>
       </section>
 
       <section id="screen-items" class="detail-card">
         <h2>1. 「AI接続プロファイル設定」画面の構成と各項目</h2>
         <p>
-          設定画面は、左側の「接続プロファイル一覧」、右側の「設定入力フォーム」、および中段・下段の操作ボタンで構成されています。選択する「環境種別」や「プロバイダー」に応じて、右側の入力項目が自動的に切り替わります。
+          設定画面は、左側の「接続プロファイル一覧」（および左下枠の疎通確認済みモデル目安）、右側の「設定入力フォーム」、下段の操作ボタンで構成されています。選択する「環境種別」や「プロバイダー」に応じて入力項目が自動切替されます。
         </p>
 
         <figure class="visual-card" style="margin:0.85rem 0 1.1rem;">
           <a class="figure-zoom" href="./assets/images/ai-conn-initial.jpg" target="_blank" rel="noopener noreferrer">
-            <img src="./assets/images/ai-conn-initial.jpg" alt="初回起動直後の MeSA AI接続プロファイル設定画面（TEST と PRODUCTION の2行）">
+            <img src="./assets/images/ai-conn-initial.jpg" alt="MeSA AI接続プロファイル設定画面（TEST - AI Studio、既定モデル gemini-3.8-flash、左下確認済みモデル一覧）">
           </a>
-          <figcaption>AI接続プロファイル設定画面（初回起動直後・<code>[テスト] TEST - AI Studio</code> 選択時の状態）。左側には既定の 2 行のみが表示されています。<span class="zoom-note">（<a href="./assets/images/ai-conn-initial.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
+          <figcaption>AI接続プロファイル設定画面（Open Beta <code>v2.1.0-beta.1</code>・<code>TEST - AI Studio</code> 選択時）：右上でプロファイル詳細とモデルを指定し、左下枠で疎通確認済みモデルの目安を確認できます。<span class="zoom-note">（<a href="./assets/images/ai-conn-initial.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
         </figure>
 
-        <h3>左ペイン：接続プロファイル一覧の見方</h3>
+        <h3>左ペイン：接続プロファイル一覧・左下モデル目安</h3>
         <ul>
-          <li><strong>使用中マーク（<code>★</code>）</strong>：現在メイン画面で有効になっているプロファイルの先頭に <code>★</code> が付きます（例：<code>★[テスト] TEST - AI Studio</code>）。初回起動直後はどの行にも <code>★</code> が付いていない未選択状態です。</li>
-          <li><strong>行の文字色（検証状態）</strong>：未設定は<strong>灰色</strong>、キー入力後・設定変更後の未検証状態は<strong>琥珀色（茶系）</strong>、接続テスト成功済みは<strong>深緑色</strong>、テスト失敗時は<strong>赤色</strong>で表示されます（選択中の行は青色ハイライトになります）。</li>
+          <li><strong>使用中マーク（<code>★</code>）</strong>：現在メイン画面で有効になっているプロファイルの先頭に <code>★</code> が付きます。初回起動直後はどの行にも <code>★</code> が付いていない未選択状態です。</li>
+          <li><strong>行の文字色（検証状態）</strong>：未設定は<strong>灰色</strong>、設定変更後の未検証状態は<strong>琥珀色（茶系）</strong>、接続テスト成功済みは<strong>深緑色</strong>、テスト失敗・ADC 失効時は<strong>赤色</strong>等で表示されます。</li>
+          <li><strong>左下の疎通確認モデル目安（3行表示）</strong>：<code>v2.1.0-beta.1</code> からはプロファイル一覧の下部に <code>2026/12/12 疎通確認したモデル</code>（<code>AI Studio: 3.6 / 3.8 / 4-hydro</code>・<code>Vertex AI(東京): 3.5 / 3.8</code>）が表示され、選択時の目安になります。</li>
         </ul>
 
         <h3>右ペイン：各設定項目の役割</h3>
@@ -183,22 +206,22 @@
               <tr>
                 <td><strong>プロファイル名</strong></td>
                 <td>常時</td>
-                <td>一覧やメイン画面バナーに表示する任意の識別名です（例：<code>TEST - AI Studio</code>、モデル比較用の別名など）。</td>
+                <td>一覧やメイン画面バナーに表示する任意の識別名（例：<code>TEST - AI Studio</code>、<code>PRODUCTION - Vertex AI (Tokyo)</code> 等）。</td>
               </tr>
               <tr>
                 <td><strong>環境種別</strong></td>
                 <td>常時</td>
-                <td><code>テスト環境 (実験・プロンプト検証)</code> または <code>本番環境 (Vertex AI 国内限定)</code> を選択します。環境による機能・音声保持仕様の違いは <a href="./environments.html">テスト環境と本番環境 →</a> を参照してください。</td>
+                <td><code>テスト環境 (実験・プロンプト検証)</code> または <code>本番環境 (Vertex AI 国内限定)</code> を選択します。違いは <a href="./environments.html">テスト環境と本番環境 →</a> を参照してください。</td>
               </tr>
               <tr>
                 <td><strong>プロバイダー</strong></td>
                 <td>常時</td>
-                <td>テスト環境では <code>Google AI Studio</code> と <code>Vertex AI</code> を切り替えられます。本番環境を選ぶと安全のため自動的に <code>Vertex AI (本番固定)</code> となり、Google AI Studio は選択できません。</td>
+                <td>テスト環境では <code>Google AI Studio</code> と <code>Vertex AI</code> を選択可能。本番環境では安全のため自動的に <code>Vertex AI (本番固定)</code> に固定されます。</td>
               </tr>
               <tr>
                 <td><strong>モデル</strong></td>
                 <td>常時</td>
-                <td>使用する Gemini モデル識別子を<strong>文字列で直接入力</strong>します（既定値：<code>gemini-3.5-flash</code>）。詳しくは次節「<a href="#model-input">2. モデルの文字列指定仕様</a>」をご覧ください。</td>
+                <td>コンボボックス形式（プルダウン候補選択＋手入力の両方に対応。既定値：<code>gemini-3.8-flash</code>）。次節「<a href="#model-input">2. モデル選択と疎通確認表</a>」をご覧ください。</td>
               </tr>
               <tr>
                 <td><strong>認証方式 (自動)</strong></td>
@@ -208,17 +231,17 @@
               <tr>
                 <td><strong>APIキー</strong></td>
                 <td>Google AI Studio 時のみ</td>
-                <td>発行した API キーを貼り付けます。<strong>常時伏字（<code>*</code>）表示であり、「表示」ボタンはありません</strong>。保存後は平文ファイルに書き出さず Windows 資格情報マネージャーに暗号化保管され、次回開いた際は <code>[登録済] 変更時のみ入力</code> と表示されます。</td>
+                <td>API キーを貼り付けます（常時伏字 <code>*</code> 固定）。保存後は Windows 資格情報マネージャーへ保管され、次回は <code>[登録済] 変更時のみ入力</code> と表示されます。</td>
               </tr>
               <tr>
-                <td><strong>リージョン／ADC認証／プロジェクトID</strong></td>
-                <td>Vertex AI 選択時のみ（本番用）</td>
-                <td>プロバイダーで <code>Vertex AI</code>（または環境種別で <code>本番環境</code>）を選ぶとフォームが自動切替されますが、テスト環境（<code>TEST - AI Studio</code>）および Closed Beta では使用しません（将来の本番設定ガイドで解説予定 → <a href="./adc-guide.html">ADC認証方法（準備中）</a>）。</td>
+                <td><strong>リージョン／GCPプロジェクトID／ADC状態</strong></td>
+                <td>Vertex AI 選択時のみ</td>
+                <td>GCP プロジェクト ID とリージョンを指定します（本番環境は <code>asia-northeast1</code>（東京）／ <code>asia-northeast2</code>（大阪）のみ許可）。設定方法は <a href="./adc-guide.html">ADC認証ガイド →</a> をご参照ください。</td>
               </tr>
               <tr>
                 <td><strong>認証ステータス／接続テスト</strong></td>
                 <td>常時（右下枠）</td>
-                <td>現在の状態ドット（緑・赤・黄・灰）を表示します。設定画面を開いただけでは外部通信は行われず、<span class="ui-btn">接続テスト</span> を押したときのみ最小テキスト（<code>"hello"</code>）を送信して疎通を確認します（タイムアウト最大20秒）。</td>
+                <td>設定画面を開いただけでは通信せず、<span class="ui-btn">接続テスト</span> を押したときのみ最小テキスト（<code>"hello"</code>）を送信して疎通確認を行います（応答時間やモデル一致状況も確認します）。</td>
               </tr>
             </tbody>
           </table>
@@ -226,22 +249,32 @@
       </section>
 
       <section id="model-input" class="detail-card">
-        <h2>2. モデル欄の「文字列指定」仕様について</h2>
+        <h2>2. モデル選択（プルダウン＋手入力）とリダイレクト確認仕様</h2>
         <p>
-          MeSA の「モデル:」欄は固定のプルダウン選択式ではなく、<strong>テキストボックスへモデル識別子を文字列で直接指定する方式</strong>を採用しています。Google 側で新しい Gemini モデルが公開された際も、アプリ本体のアップデートを待たずにモデル名を書き換えて試用・検証できるようにするための設計です。
+          Open Beta（<code>v2.1.0-beta.1</code>）では、プロバイダーごとの確認済み候補を<strong>プルダウンで素早く選べる一方、直接テキストで新モデル名を書き換えて検証することもできるコンボボックス方式</strong>を採用しています。
         </p>
         <ul>
-          <li><strong>初期設定値</strong>：<code>gemini-3.5-flash</code> があらかじめ入力されています（空欄にした場合も環境既定の <code>gemini-3.5-flash</code> が補完されます）。</li>
-          <li><strong>入力可能な文字形式</strong>：半角英数字・ハイフン（<code>-</code>）・ピリオド（<code>.</code>）・アンダースコア（<code>_</code>）のみ（1〜64文字）。前後にスペースが入らないようご注意ください。</li>
-          <li><strong>変更時の再テスト促進</strong>：モデル名やプロバイダー・リージョン等の接続条件を書き換えると、古い「接続テスト成功」表示のまま誤送信するのを防ぐため、認証ステータスが自動的に<strong>「未検証」へリセット</strong>されます。変更後は改めて <span class="ui-btn">接続テスト</span> を実行してください。</li>
-          <li><strong>接続可能なモデルの目安</strong>：指定したモデル名が実際に利用できるかは、接続先（Google AI Studio / Vertex AI）および指定リージョンの提供状況に依存します。2026年11月28日時点の実機接続確認（<code>gemini-3.5-flash</code> / <code>3.6-flash</code> / <code>3.8-flash</code>）は <a href="./how-it-works.html#model-routing">仕組み：モデル識別子と自動ルーティング →</a>、モデル別の公式料金単価は <a href="./cost-billing.html#model-pricing">料金・Billing →</a> をご覧ください。</li>
+          <li><strong>新規プロファイルの既定値</strong>：<code>gemini-3.8-flash</code>（AI Studio / Vertex AI 共通）。</li>
+          <li><strong>プルダウン候補一覧（2026年12月12日確認）</strong>：
+            <br>・<strong>Google AI Studio 選択時</strong>：<code>gemini-3.6-flash</code> / <code>gemini-3.8-flash</code> / <code>gemini-4-hydrogen</code>（画面左下の略記は <code>4-hydro</code>）
+            <br>・<strong>Vertex AI 選択時</strong>：<code>gemini-3.5-flash</code> / <code>gemini-3.8-flash</code>（※大阪 <code>asia-northeast2</code> では時期により一部モデルが使えない場合があります）
+          </li>
+          <li><strong><code>temperature</code> の世代自動判定</strong>：<code>gemini-3.5</code> 以下では <code>temperature=0.0</code> を送信し、<code>gemini-3.6</code> 以上・手入力の新モデルでは <code>temperature</code> を指定せず送信します（一覧ファイル破損時は安全確認ダイアログを表示します）。</li>
+          <li><strong>指定モデルと異なるモデルが応答した場合（自動リダイレクト通知）</strong>：たとえば <code>gemini-3.5-flash</code> を指定して接続テストや送信を行った際、Google 側で <code>gemini-3.6-flash</code> 等へ自動リダイレクトされて応答が返った場合は、<strong>接続設定を勝手に書き換えず、1 回限りの確認ダイアログ表示と接続ステータス表示の色・状態変化によって通知</strong>します。内容を確認のうえ、必要に応じてご自身でモデル欄を見直してください。</li>
+          <li><strong>設定変更時の未検証リセット</strong>：モデル名・プロバイダー・リージョン等を変更すると、古い成功状態を維持したまま誤送信しないようステータスが「未検証」に戻ります。変更後は必ず <span class="ui-btn">接続テスト</span> を実行してください。</li>
         </ul>
+        <figure class="visual-card" style="margin:0.85rem 0 0;">
+          <a class="figure-zoom" href="./assets/images/ai-conn-model-dropdown.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/images/ai-conn-model-dropdown.jpg" alt="モデル選択コンボボックス展開状態と左下の疎通確認済みモデル目安">
+          </a>
+          <figcaption>モデル選択コンボボックスと左下目安表：プロバイダーに応じた候補を一覧から選べるほか、直接モデル識別子を書き換えて検証することもできます。<span class="zoom-note">（<a href="./assets/images/ai-conn-model-dropdown.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
+        </figure>
       </section>
 
       <section id="register-steps" class="detail-card">
-        <h2>3. 初回の API キー登録・有効化・保存手順（Google AI Studio）</h2>
+        <h2>3. 接続登録・有効化・保存の基本手順（AI Studio 例）</h2>
         <p>
-          初回起動直後はどのプロファイルも選択されておらず、メイン画面上部はグレーの <code>【接続先未設定】</code> バナーになっています（このままでは録音・送信できません）。以下の順番で設定を完了させます。
+          初回起動直後はどのプロファイルも選択されておらず、メイン画面上部はグレーの <code>【接続先未設定】</code> バナーになっています（このままでは録音・送信できません）。Vertex AI（ADC）の場合も、認証項目（プロジェクトID・リージョン入力と ADC 認識）以外は同様に <strong>「接続テスト → ★ この接続先を使用する → 保存して閉じる」</strong> の手順で確定させます。
         </p>
 
         <figure class="visual-card" style="margin:0.85rem 0 1.05rem;">
@@ -253,10 +286,9 @@
 
         <ol class="checklist-steps">
           <li>メイン画面左下の <span class="ui-btn">🌐 AI接続設定</span> をクリックし、「🌐 AI接続プロファイル設定」画面を開きます。</li>
-          <li>左側の「接続プロファイル一覧」で <strong><code>[テスト] TEST - AI Studio</code></strong> が選択されていることを確認します。<br>
-            <strong style="color:#b91c1c;">※Closed Beta では下側の <code>PRODUCTION - Vertex AI (Tokyo)</code> を選択しないでください。</strong></li>
-          <li>右側のフォームが <code>テスト環境 (実験・プロンプト検証)</code> ／ <code>Google AI Studio</code> ／ モデル <code>gemini-3.5-flash</code>（または検証したいモデル名）になっていることを確認します。</li>
-          <li><strong>「APIキー:」欄</strong>に、<a href="./api-key.html">APIキー取得手順</a>でコピーした API キーを貼り付けます（図中の <strong>①</strong>：伏字 <code>*</code> で表示され、ステータスが琥珀色の <code>● 未検証</code> になります。貼り直す場合は欄内を全選択・削除してから貼り直してください）。</li>
+          <li>左側の「接続プロファイル一覧」で設定したいプロファイル（例：テスト用の <code>[テスト] TEST - AI Studio</code> または本番用の <code>[本番] PRODUCTION - Vertex AI (Tokyo)</code>）を選択します。</li>
+          <li>右側の環境種別・プロバイダー・モデル（既定：<code>gemini-3.8-flash</code>）を確認します。</li>
+          <li>AI Studio の場合は <strong>「APIキー:」欄</strong>に <a href="./api-key.html">APIキー取得手順</a> でコピーした API キーを貼り付けます（図中の <strong>①</strong>：伏字 <code>*</code> で表示され、ステータスが琥珀色の <code>● 未検証</code> になります）。Vertex AI の場合は GCP プロジェクト ID と国内リージョン（東京 <code>asia-northeast1</code> 等）を指定します（→ <a href="./adc-guide.html">ADC認証ガイド</a>）。</li>
           <li>右下の <span class="ui-btn">接続テスト</span> ボタンをクリックします（図中の <strong>②</strong>）。「接続テスト成功（HTTP 200 OK）」ダイアログが表示されたら内容を確認し、<span class="ui-btn">閉じる</span> を押します（図中の <strong>③</strong>）。</li>
           <li>ダイアログを閉じたあと、認証ステータスが緑色の <code>● 接続テスト成功</code> に変わったことを確認し、中段右側の青いボタン <span class="ui-btn">★ この接続先を使用する</span> を<strong>必ずクリック</strong>します（図中の <strong>④</strong>：一覧の行頭に <code>★</code> が付き、ボタンが緑色の <code>★ この接続先を使用中</code> に変わります）。</li>
           <li>最後に、最下段右下の青いボタン <span class="ui-btn">保存して閉じる</span> を<strong>必ずクリック</strong>します（図中の <strong>⑤</strong>）。</li>
@@ -267,7 +299,7 @@
             <a class="figure-zoom" href="./assets/images/ai-conn-key-and-test.jpg" target="_blank" rel="noopener noreferrer">
               <img src="./assets/images/ai-conn-key-and-test.jpg" alt="手順1と手順2：APIキー欄への貼り付け（伏字）と 接続テスト ボタンのクリック箇所">
             </a>
-            <figcaption><strong>① キー貼り付け → ② 接続テスト実行</strong>：キーを貼り付けるとステータスが琥珀色の「未検証」に変わるので、右下の「接続テスト」を押します。<span class="zoom-note">（<a href="./assets/images/ai-conn-key-and-test.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+            <figcaption><strong>① キー貼り付け → ② 接続テスト実行</strong>：キーを貼り付けるとステータスが琥珀色の「未検証」に変わるので、右下の「接続テスト」を押します（※操作位置の参考画面例）。<span class="zoom-note">（<a href="./assets/images/ai-conn-key-and-test.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
           </figure>
           <figure class="visual-card">
             <a class="figure-zoom" href="./assets/images/ai-conn-test-success.jpg" target="_blank" rel="noopener noreferrer">
@@ -279,7 +311,7 @@
 
         <div class="callout callout-danger">
           <strong class="callout-title">【最重要】「接続テスト」が成功しただけでは設定は保存・有効化されません</strong>
-          <span class="ui-btn">接続テスト</span> に成功してダイアログを閉じた直後は、まだ左一覧に <code>★</code> が付かず、ボタンも青い <code>★ この接続先を使用する</code> のままです（Windows 資格情報マネージャーへの保存も未完了です）。必ず下の図の <strong>④ → ⑤</strong> の順にクリックして完了してください。
+          <span class="ui-btn">接続テスト</span> に成功してダイアログを閉じた直後は、まだ左一覧に <code>★</code> が付かず、ボタンも青い <code>★ この接続先を使用する</code> のままです。必ず上の手順 <strong>④ → ⑤</strong> の順にクリックして完了してください。
         </div>
 
         <div class="visual-pair">
@@ -301,24 +333,24 @@
           <a class="figure-zoom" href="./assets/images/ai-conn-banner-after.jpg" target="_blank" rel="noopener noreferrer">
             <img src="./assets/images/ai-conn-banner-after.jpg" alt="設定完了後の MeSA メイン画面上部バナー（黄色の テスト環境 TEST - AI Studio 状態 テスト済 表示）">
           </a>
-          <figcaption>設定完了後のメイン画面上部：最上部が<strong>黄色</strong>の <code>【テスト環境】 プロファイル: TEST - AI Studio ... 状態: ● テスト済</code> になっていれば準備完了です。<span class="zoom-note">（<a href="./assets/images/ai-conn-banner-after.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
+          <figcaption>設定完了後のメイン画面上部：テスト環境では<strong>黄色</strong>のバナー、本番環境では<strong>緑色</strong>のバナーに <code>● 接続テスト済</code> が表示されれば録音・送信の準備完了です。<span class="zoom-note">（<a href="./assets/images/ai-conn-banner-after.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
         </figure>
       </section>
 
       <section id="profile-ops" class="detail-card">
         <h2>4. プロファイルの追加・複製・変更・削除</h2>
-        <p>画面中段および下段のボタンを使って、モデル比較用のプロファイル作成や登録済みキーの更新・削除を行えます。</p>
+        <p>画面下段のボタンを使って、用途別のプロファイル作成や登録済みキーの更新・削除を行えます。</p>
         <ul>
-          <li><strong><span class="ui-btn">＋ 新規追加</span></strong>：初期状態（テスト環境・Google AI Studio・既定モデル）の新しいプロファイルを一覧末尾に追加します。</li>
-          <li><strong><span class="ui-btn">📋 複製</span></strong>：選択中のプロファイルの設定と登録済み API キー（独立した資格情報参照IDとして複製）を引き継いだコピーを作成します。<strong>同じ API キーのまま <code>gemini-3.5-flash</code> 用と <code>gemini-3.6-flash</code> 用でプロファイルを作り分けたい場合</strong>に便利です（複製後は一度「未検証」状態になるため接続テストを行ってください）。</li>
-          <li><strong>登録済み API キーの変更（上書き）</strong>：すでにキーが保存されているプロファイルでは、APIキー欄に薄く <code>[登録済] 変更時のみ入力</code> と表示されます。キーを差し替えるときだけ新しいキーを貼り付けて <span class="ui-btn">接続テスト</span> → <span class="ui-btn">保存して閉じる</span> を押してください（空欄のまま保存すれば既存のキーが維持されます）。</li>
-          <li><strong><span class="ui-btn">🗑️ 削除</span></strong>：選択中のプロファイルを一覧から削除します。<span class="ui-btn">保存して閉じる</span>（または <span class="ui-btn">💾 設定を保存</span>）で確定した時点で、Windows 資格情報マネージャー内の対応する API キーも破棄されます。なお、<strong>現在使用中（<code>★</code>）のプロファイルを削除した場合、誤って別の環境（本番環境など）へ自動切り替えしない安全設計のため、全プロファイルが未選択（<code>【接続先未設定】</code>）に戻ります</strong>。</li>
-          <li><strong>下段の保存ボタンの違い</strong>：<span class="ui-btn">💾 設定を保存</span> は画面を閉じずにその場で保存します。<span class="ui-btn">保存せずに閉じる</span> を押すと、その画面を開いてから行った変更（キー入力・追加・削除・有効化切替）はすべて破棄されます。</li>
+          <li><strong><span class="ui-btn">＋ 新規追加</span></strong>：初期状態（テスト環境・Google AI Studio・既定モデル <code>gemini-3.8-flash</code>）の新しいプロファイルを一覧末尾に追加します。</li>
+          <li><strong><span class="ui-btn">📋 複製</span></strong>：選択中のプロファイルの設定と登録済み API キー（独立した資格情報参照 ID として複製）を引き継いだコピーを作成します。同じ API キーのままモデル違いのプロファイルを作り分ける場合に便利です（複製後は「未検証」になるため接続テストを行ってください）。</li>
+          <li><strong>登録済み API キーの変更（上書き）</strong>：すでにキーが保存されているプロファイルでは、API キー欄に薄く <code>[登録済] 変更時のみ入力</code> と表示されます。差し替えるときだけ新しいキーを貼り付けて <span class="ui-btn">接続テスト</span> → <span class="ui-btn">保存して閉じる</span> を押してください（空欄のまま保存すれば既存のキーが維持されます）。</li>
+          <li><strong><span class="ui-btn">🗑️ 削除</span></strong>：選択中のプロファイルを一覧から削除します。<span class="ui-btn">保存して閉じる</span>（または <span class="ui-btn">💾 設定を保存</span>）で確定した時点で、Windows 資格情報マネージャー内の対応する API キーも破棄されます。なお、<strong>現在使用中（<code>★</code>）のプロファイルを削除した場合、誤って別の環境へ自動切り替えしない安全設計のため、全プロファイルが未選択（<code>【接続先未設定】</code>）に戻ります</strong>。</li>
+          <li><strong>下段の保存ボタンの違い</strong>：<span class="ui-btn">💾 設定を保存</span> は画面を閉じずにその場で保存します。<span class="ui-btn">保存せずに閉じる</span> を押すと、画面を開いてから行った変更（キー入力・追加・削除・有効化切替）はすべて破棄されます。</li>
         </ul>
       </section>
 
       <section id="troubleshooting" class="detail-card">
-        <h2>5. よくある症状・エラー表示と対処</h2>
+        <h2>5. 主なエラー表示・症状と対処方法</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -332,32 +364,37 @@
               <tr>
                 <td><strong>「接続テスト成功」が出たのにメイン画面が <code>【接続先未設定】</code> のまま／再起動すると消える</strong></td>
                 <td>テスト後に <code>★ この接続先を使用する</code> または <code>保存して閉じる</code> を押さずに閉じた。</td>
-                <td>再度「🌐 AI接続設定」を開き、<code>TEST - AI Studio</code> を選択 → キー確認 → <code>接続テスト</code> → <strong><code>★ この接続先を使用する</code></strong> → <strong><code>保存して閉じる</code></strong> の順で完了させてください。</td>
+                <td>再度「🌐 AI接続設定」を開き、対象プロファイルを選択 → <code>接続テスト</code> → <strong><code>★ この接続先を使用する</code></strong> → <strong><code>保存して閉じる</code></strong> の順で完了させてください。</td>
               </tr>
               <tr>
-                <td><strong>メイン画面上部が緑色の <code>【本番環境】</code> になった／GCP 認証エラーが出る</strong></td>
-                <td>一覧で <code>PRODUCTION - Vertex AI (Tokyo)</code> や環境種別「本番環境」を選択して有効化した。</td>
-                <td>Closed Beta では本番環境は使用禁止です。「🌐 AI接続設定」を開き、<strong><code>[テスト] TEST - AI Studio</code></strong> を選んで <code>★ この接続先を使用する</code> → <code>保存して閉じる</code> を実行してください。</td>
+                <td><strong>「エラー：503」／「モデルに接続を試みましたが混雑を理由にエラー」表示</strong></td>
+                <td>指定したモデルに対する Google サーバー側の一時的な高負荷・混雑。</td>
+                <td>しばらく時間を置いて再試行するか、モデルのドロップダウン／手入力から別の疎通確認済みモデル（例：AI Studio なら <code>gemini-3.6-flash</code>、Vertex AI なら <code>gemini-3.5-flash</code> 等）へ切り替えて接続テストを行ってください。</td>
               </tr>
               <tr>
-                <td><strong><code>API Error</code>（<code>API_KEY_INVALID</code> 等）</strong></td>
-                <td>貼り付け時の前後の空白・文字欠け、または AI Studio 側で削除・無効化されたキー。</td>
-                <td>APIキー欄を全選択して削除し、AI Studio の「鍵をコピー」から余分な空白なしで貼り直してください。解消しない場合は新しいキーを発行します。</td>
+                <td><strong>「エラー：404」／モデルが見つからないエラー</strong></td>
+                <td>指定したモデル名が、選んだプロバイダーまたはリージョン（例：大阪リージョン等）で未提供・綴り誤り。</td>
+                <td>スペルに余分な空白がないか確認し、左下目安やプロバイダー別のプルダウン候補から利用可能なモデル（Vertex AI はまず東京 <code>asia-northeast1</code> 等）を選んで再テストしてください。</td>
               </tr>
               <tr>
-                <td><strong><code>API Error</code>（<code>This model is currently experiencing high demand...</code>／<code>404</code> 等）</strong></td>
-                <td>指定したモデルの一時的な混雑（高負荷）、または該当プロバイダー／リージョンで未提供のモデル文字列を指定している。</td>
-                <td>混雑エラーの場合は時間を置くか、安定稼働が確認されている <code>gemini-3.5-flash</code> 等へモデル欄を戻して再テストしてください。</td>
+                <td><strong>Vertex AI で ADC 認証エラー／再認証を促す表示が出る</strong></td>
+                <td>ADC 未ログイン、または Google Workspace 等のセッション有効期限切れ（既定 16 時間等）。</td>
+                <td><a href="./adc-guide.html">ADC認証ガイド →</a> に沿って <code>gcloud auth application-default login</code> を再実行し、MeSA 側で改めて接続テストを行ってください。</td>
+              </tr>
+              <tr>
+                <td><strong><code>API_KEY_INVALID</code> 等（AI Studio）</strong></td>
+                <td>貼り付け時の余分な空白・文字欠け、または AI Studio 側で削除・無効化されたキー。</td>
+                <td>APIキー欄を全選択して削除し、AI Studio の「鍵をコピー」から貼り直してください。解消しない場合は新しいキーを発行します。</td>
               </tr>
               <tr>
                 <td><strong><code>429 RESOURCE_EXHAUSTED</code> ／ <code>HTTP 402</code></strong></td>
-                <td>無料枠・現在 Tier のレート上限超過（<code>429</code>）、または Prepay クレジット残高 <code>$0</code> 到達による停止（<code>402</code>）。</td>
-                <td>数分待って再試行するか、Google AI Studio の Usage / Rate Limit / Billing 画面で上限・残高をご確認ください（詳細：<a href="./cost-billing.html#cost">料金・Billing →</a>）。</td>
+                <td>無料枠・現在 Tier のレート上限超過（<code>429</code>）、または Prepay クレジット残高不足（<code>402</code>）。</td>
+                <td>数分待って再試行するか、Google AI Studio / Google Cloud の Usage・Billing 画面で上限や請求状況をご確認ください（詳細：<a href="./cost-billing.html">料金・Billing →</a>）。</td>
               </tr>
               <tr>
-                <td><strong><code>Connection Error</code> ／ 20秒タイムアウト</strong></td>
+                <td><strong><code>Connection Error</code> ／ タイムアウト</strong></td>
                 <td>インターネット未接続、または院内・組織ネットワークのプロキシ／ファイアウォールによる通信遮断。</td>
-                <td>ネットワーク接続状態を確認し、組織内ネットワークの場合は管理者の方針に従ってください（規則を無断回避する私用回線接続等は行わないでください）。</td>
+                <td>ネットワーク接続状態を確認し、組織内ネットワークの場合は管理者の方針に従ってください。</td>
               </tr>
             </tbody>
           </table>
@@ -375,7 +412,7 @@
       <div class="footer-grid">
         <div>
           <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
-          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Closed Beta First Wave 開始準備中）。</p>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.0-beta.1</code>）。</p>
         </div>
         <div>
           <h2 class="footer-heading">製品・安全性</h2>
@@ -391,22 +428,23 @@
           <ul class="footer-links">
             <li><a href="./environments.html">テスト環境と本番環境</a></li>
             <li><a href="./cost-billing.html">料金・Billing</a></li>
-            <li><a href="./closed-beta.html">Closed Beta の制限</a></li>
-            <li><a href="./download.html">入手・提供状況について</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
+            <li><a href="./download.html">ダウンロード・参加案内</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="footer-heading">ガイド</h2>
-          <ul class="footer-links">
+          <h2 class="footer-heading">ガイド・記録</h2>
+                    <ul class="footer-links">
             <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./api-key.html">APIキー取得手順</a></li>
-            <li><a href="./test-connection-settings.html">テスト環境の接続設定</a></li>
-            <li><a href="./adc-guide.html">ADC認証方法（準備中）</a></li>
+            <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
+            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
+            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
             <li><a href="./faq.html">よくある質問（FAQ）</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>SETUP_GUIDE.txt</code>・<code>docs/</code> 配下各文書・<code>LICENSE.txt</code> 等）をご参照ください。</div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第15版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第18版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>

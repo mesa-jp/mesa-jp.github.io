@@ -3,16 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>入手・提供状況について｜MeSA</title>
-  <meta name="description" content="MeSA v2.0.0-beta.1 の現在の提供ステータス（Closed Beta First Wave 開始準備中｜一般公開時期未定）と配布構成。">
+  <title>ダウンロード・参加案内｜MeSA</title>
+  <meta name="description" content="MeSA Open Beta v2.1.0-beta.1（Windows 64bit / MIT License）のダウンロード方法、SHA-256 確認、配布パッケージ構成、初回起動時の同意手順を案内します。">
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:site_name" content="MeSA（Medical SOAP Assistant）">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="ダウンロード・参加案内｜MeSA">
+  <meta property="og:description" content="MeSA Open Beta v2.1.0-beta.1（Windows 64bit / MIT License）のダウンロード方法、SHA-256 確認、配布パッケージ構成、初回起動時の同意手順を案内します。">
+  <meta property="og:url" content="https://mesa-jp.github.io/download.html">
+  <meta property="og:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MeSA（Medical SOAP Assistant）Windows 用診療記録下書き支援アプリ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ダウンロード・参加案内｜MeSA">
+  <meta name="twitter:description" content="MeSA Open Beta v2.1.0-beta.1（Windows 64bit / MIT License）のダウンロード方法、SHA-256 確認、配布パッケージ構成、初回起動時の同意手順を案内します。">
+  <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
-  <link rel="stylesheet" href="./assets/css/site.css">
+  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.0-beta.1">
   <script src="./assets/js/nav.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">本文へ移動</a>
-
 
   <header class="site-header">
     <div class="container nav-bar">
@@ -23,6 +37,7 @@
           <span class="brand-sub">Medical SOAP Assistant</span>
         </span>
       </a>
+
       <nav class="nav-desktop" aria-label="メインナビゲーション">
         <ul class="nav-list">
           <li class="nav-item"><a class="nav-link" href="./index.html">製品紹介</a></li>
@@ -35,7 +50,7 @@
               <ul class="dropdown-list">
                 <li><a class="dropdown-link" href="./environments.html"><span class="dropdown-title">テスト環境と本番環境</span></a></li>
                 <li><a class="dropdown-link" href="./cost-billing.html"><span class="dropdown-title">料金・Billing</span></a></li>
-                <li><a class="dropdown-link" href="./closed-beta.html"><span class="dropdown-title">Closed Beta の制限</span></a></li>
+                <li><a class="dropdown-link" href="./open-beta.html"><span class="dropdown-title">Open Beta について</span></a></li>
               </ul>
             </div>
           </li>
@@ -55,20 +70,25 @@
               ガイド <span class="nav-caret" aria-hidden="true">▼</span>
             </button>
             <div id="menu-guide" class="dropdown-panel" role="region" aria-label="ガイドサブメニュー">
-              <ul class="dropdown-list">
+                            <ul class="dropdown-list">
                 <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
-                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順</span></a></li>
-                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">テスト環境の接続設定</span></a></li>
-                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証方法（準備中）</span></a></li>
+                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順（AI Studio）</span></a></li>
+                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証ガイド（Vertex AI）</span></a></li>
+                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">AI接続設定ガイド</span></a></li>
+                <li><a class="dropdown-link" href="./update.html"><span class="dropdown-title">更新履歴</span></a></li>
                 <li><a class="dropdown-link" href="./faq.html"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
               </ul>
             </div>
           </li>
         </ul>
-        <a class="nav-cta" href="./download.html" aria-current="page">入手・提供状況について</a>
+        <a class="nav-cta" href="./download.html" aria-current="page">ダウンロード・参加案内</a>
       </nav>
-      <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">メニュー ☰</button>
+
+      <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">
+        メニュー ☰
+      </button>
     </div>
+
     <div id="mobile-nav-drawer" class="nav-mobile-drawer" role="region" aria-label="モバイルメニュー">
       <ul class="mobile-nav-list">
         <li><a class="mobile-nav-link" href="./index.html">製品紹介</a></li>
@@ -78,7 +98,7 @@
           <ul id="mob-env" class="mobile-sub-list">
             <li><a href="./environments.html">テスト環境と本番環境</a></li>
             <li><a href="./cost-billing.html">料金・Billing</a></li>
-            <li><a href="./closed-beta.html">Closed Beta の制限</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
           </ul>
         </li>
         <li>
@@ -90,45 +110,86 @@
         </li>
         <li>
           <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
-          <ul id="mob-guide" class="mobile-sub-list">
+                    <ul id="mob-guide" class="mobile-sub-list">
             <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./api-key.html">APIキー取得手順</a></li>
-            <li><a href="./test-connection-settings.html">テスト環境の接続設定</a></li>
-            <li><a href="./adc-guide.html">ADC認証方法（準備中）</a></li>
+            <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
+            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
+            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
             <li><a href="./faq.html">よくある質問（FAQ）</a></li>
           </ul>
         </li>
-        <li><a class="mobile-nav-link" href="./download.html" aria-current="page">入手・提供状況について</a></li>
+        <li><a class="mobile-nav-link" href="./download.html" aria-current="page">ダウンロード・参加案内</a></li>
       </ul>
     </div>
   </header>
 
   <section class="page-banner">
     <div class="container">
-      <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ 入手・提供状況について</div>
-      <h1>入手・提供状況について</h1>
-      <p class="page-banner-lead">現在のバージョン（<code>v2.0.0-beta.1</code>）の配布ステータスとパッケージ構成です。</p>
+      <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ ダウンロード・参加案内</div>
+      <h1>ダウンロード・参加案内（Open Beta <code>v2.1.0-beta.1</code>）</h1>
+      <p class="page-banner-lead">Windows 64bit 版の配布パッケージ入手方法、チェックサム検証、展開および初回起動までの手順を案内します。</p>
     </div>
   </section>
 
   <div class="detail-shell">
     <main id="main-content" class="detail-main">
-      <section class="detail-card">
-        <span class="badge badge-test">Closed Beta First Wave 開始準備中｜一般公開時期未定</span>
-        <h2 style="margin-top:0.65rem;">現在の提供ステータス</h2>
+      <div class="callout callout-warn" style="margin:0;">
+        <strong class="callout-title">ダウンロード前に Open Beta の条件をご確認ください</strong>
+        MeSA は診断・治療判断の代替には使用できない事務補助ツールです。利用環境（非臨床の「テスト環境」／国内 Vertex AI 限定の「本番環境」）の使い分けや安全利用 6 条件をご確認のうえご利用ください（詳細：<a href="./open-beta.html">Open Beta について →</a>）。
+      </div>
+
+      <section id="download-box" class="detail-card">
+        <span class="badge badge-ok">Open Beta v2.1.0-beta.1｜MIT License（Windows 10 / 11 64-bit）</span>
+        <h2 style="margin-top:0.65rem;">1. 配布 ZIP パッケージの入手（GitHub Releases）</h2>
         <p>
-          MeSA <code>v2.0.0-beta.1</code> は現在、事前同意いただく医師向けの <strong>Closed Beta（First Wave）開始に向けた準備段階</strong> です（個別説明・明示同意確認・個別配布・正式な開始通知の完了後に利用可能となります）。Web からの一般公開ダウンロードもまだ開始していません（参加条件は <a href="./closed-beta.html">Closed Beta について</a> をご覧ください）。
+          一般利用者の方は、ソースコードではなく実行ファイル一式を含む <strong>Windows 用ビルド済み ZIP（<code>MeSA-v2.1.0-beta.1-win64.zip</code>）</strong> をダウンロードしてください（GitHub Releases ページにある <code>Source code (zip)</code> は開発者向けであり、<code>MeSA.exe</code> は含まれません）。
         </p>
+
+        <div class="surface-card" style="background:var(--bg-subtle); margin:1rem 0;">
+          <h3 style="margin-top:0;">公開配布リンク（リリース公開後に有効化）</h3>
+          <p style="margin:0.35rem 0 0.75rem;">
+            現在、GitHub Releases へのパッケージ登録および最終公開作業を進めています。公開完了と同時に、この枠へ <strong>①直接ダウンロードリンク</strong> と <strong>②GitHub Releases 案内ページへの副次リンク</strong> を反映します（ZIP ファイルと <code>SHA-256</code> チェックサムは生成確定済み）。
+          </p>
+          <div class="hero-actions" style="margin-bottom:0.5rem;">
+            <span class="btn btn-secondary" aria-disabled="true">📦 MeSA-v2.1.0-beta.1-win64.zip（公開準備中）</span>
+            <span class="btn btn-secondary" aria-disabled="true">GitHub Releases ページ（公開後リンク反映）</span>
+          </div>
+          <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">
+            <strong>SHA-256（<code>MeSA-v2.1.0-beta.1-win64.zip</code>）：</strong><br>
+            <code style="word-break:break-all;">69a3e100ca5e0c5cd0de393fa68013bec2794714eea9ac8ff1d01b3924934639</code>
+          </p>
+        </div>
+
+        <h3>ダウンロード後の整合性確認（SHA-256）</h3>
+        <p>ZIP を取得した後は、PowerShell で以下のコマンドを実行し、掲載値と一致することをご確認いただくことを推奨します。</p>
+        <pre><code>Get-FileHash .\MeSA-v2.1.0-beta.1-win64.zip -Algorithm SHA256</code></pre>
       </section>
 
-      <section class="detail-card">
-        <h2>配布パッケージに含まれる主な構成（<code>MeSA/</code>）</h2>
+      <section id="package-contents" class="detail-card">
+        <h2>2. 配布パッケージに含まれる主な構成（<code>MeSA/</code>）</h2>
+        <p>ZIP を展開すると、以下のフォルダ・ファイル一式が格納されています（インストーラーによるシステム書き換え不要のポータブル構成です）。</p>
         <ul>
-          <li><code>MeSA.exe</code>・<code>_internal/</code>（実行本体・依存ランタイム）</li>
-          <li><code>index.html</code>・<code>google-ai-studio-api-key.html</code>・<code>assets/</code>（初期設定ガイド）</li>
-          <li><code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>LICENSE.txt</code>・<code>THIRD_PARTY_NOTICES.md</code>・<code>licenses/</code></li>
-          <li><code>docs/CASE_C_PUBLIC_SUMMARY.md</code>・<code>CLOSED_BETA_GUIDE.md</code>・<code>USER_TERMS_AND_DISCLAIMER.md</code>・<code>DATA_PRIVACY_AND_SECURITY_POLICY.md</code></li>
+          <li><code>MeSA.exe</code>・<code>_internal/</code>（アプリケーション本体・Python ランタイム・依存ライブラリ・Opus エンコーダー一式）</li>
+          <li><code>README.md</code>・<code>SETUP_GUIDE.txt</code>（全体概要・接続設定手順書）</li>
+          <li><code>LICENSE.txt</code>・<code>THIRD_PARTY_NOTICES.md</code>・<code>licenses/</code>（MIT License 原文およびサードパーティライセンス表示）</li>
+          <li><code>docs/USER_TERMS_AND_DISCLAIMER.md</code>（第15版：利用規約・免責事項）</li>
+          <li><code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code>（第18版：データ取扱い・セキュリティ仕様）</li>
+          <li><code>docs/USER_MANUAL.md</code>（操作マニュアル）</li>
         </ul>
+      </section>
+
+      <section id="setup-flow" class="detail-card">
+        <h2>3. 導入・初回起動までの流れ</h2>
+        <ol class="checklist-steps">
+          <li><strong>推奨フォルダへ展開</strong>：パス長や文字化けトラブルを避けるため、日本語・全角文字・スペースを含まない短いフォルダ（例：<code>C:\MeSA\</code>）に ZIP を展開してください。</li>
+          <li><strong>初回起動と Windows の保護警告について</strong>：<code>MeSA.exe</code> はコード署名を行っていない個人・β配布バイナリのため、Windows Defender SmartScreen（「Windows によって PC が保護されました」）が表示される場合があります。ファイル名・SHA-256・取得元が公式ページであることを確認のうえ、自己判断で「詳細情報」→「実行」をご確認いただくか、実行前にお使いの環境での取扱方針をご確認ください。</li>
+          <li><strong>初回起動時の利用規約確認（第15版）</strong>：起動すると利用規約全文画面が表示されます。内容を確認して同意チェックを入れて利用開始してください（同意しない場合はそのまま終了します）。設定やプロファイル情報は起動フォルダ（またはローカル設定フォルダ）の <code>app_settings.json</code> / <code>profiles.dat</code> に保存されます。</li>
+          <li><strong>接続設定を実施</strong>：まずは架空音声等を使う <a href="./api-key.html">AI Studio APIキー設定</a>、または Vertex AI を使う <a href="./adc-guide.html">ADC認証設定</a> を行い、<a href="./test-connection-settings.html">AI接続設定ガイド</a> に沿って接続テストを実行します。</li>
+        </ol>
+        <p style="margin-bottom:0; font-size:0.9rem; color:var(--text-muted);">
+          過去の履歴：募集・試験が終了した Closed Beta（<code>v2.0.0-beta.1</code>）の記録は <a href="./closed-beta.html">Closed Beta の記録</a> に保全しています。更新内容は <a href="./update.html">更新履歴</a> をご覧ください。
+        </p>
       </section>
     </main>
   </div>
@@ -138,7 +199,7 @@
       <div class="footer-grid">
         <div>
           <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
-          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Closed Beta First Wave 開始準備中）。</p>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.0-beta.1</code>）。</p>
         </div>
         <div>
           <h2 class="footer-heading">製品・安全性</h2>
@@ -154,22 +215,23 @@
           <ul class="footer-links">
             <li><a href="./environments.html">テスト環境と本番環境</a></li>
             <li><a href="./cost-billing.html">料金・Billing</a></li>
-            <li><a href="./closed-beta.html">Closed Beta の制限</a></li>
-            <li><a href="./download.html">入手・提供状況について</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
+            <li><a href="./download.html">ダウンロード・参加案内</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="footer-heading">ガイド</h2>
-          <ul class="footer-links">
+          <h2 class="footer-heading">ガイド・記録</h2>
+                    <ul class="footer-links">
             <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./api-key.html">APIキー取得手順</a></li>
-            <li><a href="./test-connection-settings.html">テスト環境の接続設定</a></li>
-            <li><a href="./adc-guide.html">ADC認証方法（準備中）</a></li>
+            <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
+            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
+            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
             <li><a href="./faq.html">よくある質問（FAQ）</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>SETUP_GUIDE.txt</code>・<code>docs/</code> 配下各文書・<code>LICENSE.txt</code> 等）をご参照ください。｜現在一般公開前のため、公開ダウンロードリンクは配置していません。</div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第15版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第18版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>

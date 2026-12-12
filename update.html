@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ja" data-nav-mode="c">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>更新履歴｜MeSA</title>
+  <meta name="description" content="MeSA（Medical SOAP Assistant）の改善履歴、Open Beta v2.1.0-beta.1 の更新内容、AI 指示・接続設計・利用規約同意 UI の改訂履歴を新しい順に掲載しています。">
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:site_name" content="MeSA（Medical SOAP Assistant）">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="更新履歴｜MeSA">
+  <meta property="og:description" content="MeSA（Medical SOAP Assistant）の改善履歴、Open Beta v2.1.0-beta.1 の更新内容、AI 指示・接続設計・利用規約同意 UI の改訂履歴を新しい順に掲載しています。">
+  <meta property="og:url" content="https://mesa-jp.github.io/update.html">
+  <meta property="og:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MeSA（Medical SOAP Assistant）Windows 用診療記録下書き支援アプリ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="更新履歴｜MeSA">
+  <meta name="twitter:description" content="MeSA（Medical SOAP Assistant）の改善履歴、Open Beta v2.1.0-beta.1 の更新内容、AI 指示・接続設計・利用規約同意 UI の改訂履歴を新しい順に掲載しています。">
+  <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
+  <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
+  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.0-beta.1">
+  <script src="./assets/js/nav.js" defer></script>
+  <style>
+    .updates-intro {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .update-entry {
+      border-left: 4px solid var(--teal);
+    }
+
+    .update-entry--prep {
+      border-left-color: var(--navy);
+    }
+
+    .update-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 0.6rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .update-date {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.02em;
+    }
+
+    .badge-cat {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid #bae6fd;
+    }
+
+    .badge-dev {
+      background: var(--bg-muted);
+      color: var(--navy);
+      border: 1px solid var(--border-strong);
+    }
+
+    .update-entry h2 {
+      margin: 0 0 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--bg-muted);
+      font-size: 1.24rem;
+      line-height: 1.4;
+      color: var(--navy);
+    }
+
+    .update-entry p {
+      margin: 0 0 0.7rem;
+    }
+
+    .update-list {
+      margin: 0.45rem 0 0.85rem;
+      padding-left: 1.3rem;
+    }
+
+    .update-list li {
+      margin: 0.35rem 0;
+    }
+
+    .update-note {
+      margin: 0;
+      padding: 0.6rem 0.85rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    .update-disclaimer {
+      margin: 0;
+    }
+
+    @media (max-width: 720px) {
+      .update-entry h2 {
+        font-size: 1.14rem;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="./index.html">
+        <img class="brand-logo" src="./assets/images/mesa-icon.png" alt="" width="38" height="38">
+        <span class="brand-text-group">
+          <span class="brand-name">MeSA</span>
+          <span class="brand-sub">Medical SOAP Assistant</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="メインナビゲーション">
+        <ul class="nav-list">
+          <li class="nav-item"><a class="nav-link" href="./index.html">製品紹介</a></li>
+          <li class="nav-item"><a class="nav-link" href="./how-it-works.html">仕組み</a></li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-env-cost">
+              環境・費用 <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-env-cost" class="dropdown-panel" role="region" aria-label="環境・費用サブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./environments.html"><span class="dropdown-title">テスト環境と本番環境</span></a></li>
+                <li><a class="dropdown-link" href="./cost-billing.html"><span class="dropdown-title">料金・Billing</span></a></li>
+                <li><a class="dropdown-link" href="./open-beta.html"><span class="dropdown-title">Open Beta について</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-safety">
+              安全性・責任 <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-safety" class="dropdown-panel" role="region" aria-label="安全性・責任サブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./safety-privacy.html"><span class="dropdown-title">データ保護と利用者の責任</span></a></li>
+                <li><a class="dropdown-link" href="./guidelines.html"><span class="dropdown-title">3省2ガイドラインへの対応方針</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-guide">
+              ガイド <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-guide" class="dropdown-panel" role="region" aria-label="ガイドサブメニュー">
+                            <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
+                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順（AI Studio）</span></a></li>
+                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証ガイド（Vertex AI）</span></a></li>
+                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">AI接続設定ガイド</span></a></li>
+                <li><a class="dropdown-link" href="./update.html" aria-current="page"><span class="dropdown-title">更新履歴</span></a></li>
+                <li><a class="dropdown-link" href="./faq.html"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+        <a class="nav-cta" href="./download.html">ダウンロード・参加案内</a>
+      </nav>
+
+      <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">
+        メニュー ☰
+      </button>
+    </div>
+
+    <div id="mobile-nav-drawer" class="nav-mobile-drawer" role="region" aria-label="モバイルメニュー">
+      <ul class="mobile-nav-list">
+        <li><a class="mobile-nav-link" href="./index.html">製品紹介</a></li>
+        <li><a class="mobile-nav-link" href="./how-it-works.html">仕組み</a></li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-env">環境・費用 <span>＋</span></button>
+          <ul id="mob-env" class="mobile-sub-list">
+            <li><a href="./environments.html">テスト環境と本番環境</a></li>
+            <li><a href="./cost-billing.html">料金・Billing</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-safety">安全性・責任 <span>＋</span></button>
+          <ul id="mob-safety" class="mobile-sub-list">
+            <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
+            <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
+                    <ul id="mob-guide" class="mobile-sub-list">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
+            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
+            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
+            <li><a href="./update.html" aria-current="page">更新履歴</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          </ul>
+        </li>
+        <li><a class="mobile-nav-link" href="./download.html">ダウンロード・参加案内</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ ガイド ／ 更新履歴</div>
+      <h1>更新履歴</h1>
+      <p class="page-banner-lead">
+        MeSA の機能改善、AI 指示・接続設計の見直し、および Open Beta 配布版のリリース履歴を新しい順に掲載しています。
+      </p>
+    </div>
+  </section>
+
+  <div class="detail-shell">
+    <main id="main-content" class="detail-main">
+      <section class="detail-card" aria-label="掲載方針">
+        <p class="updates-intro">
+          本ページでは、利用者にとって重要な機能追加・AI 指示の改善・利用条件およびエラー案内の更新を記録しています。Open Beta 版の入手方法や最新条件は <a href="./open-beta.html">Open Beta について</a> および <a href="./download.html">ダウンロード・参加案内</a> をご確認ください。
+        </p>
+      </section>
+
+      <article class="detail-card update-entry" id="update-2026-12-12">
+        <div class="update-meta">
+          <time class="update-date" datetime="2026-12-12">2026年12月12日</time>
+          <span class="badge badge-ok">Open Beta（<code>v2.1.0-beta.1</code>）</span>
+          <span class="badge badge-cat">モデル対応・要確認ルール・規約UI</span>
+        </div>
+        <h2>Open Beta 初版（<code>v2.1.0-beta.1</code>）整備：<code>gemini-3.8-flash</code> 既定化、不明瞭箇所の要確認表示、混雑エラー案内・初回同意 UI を実装</h2>
+        <p>
+          Open Beta 版の公開に向けた機能整備と検証を踏まえ、モデル設定・システム指示・エラー案内・利用規約確認画面を統合しました。
+        </p>
+        <ul class="update-list">
+          <li><strong>新規プロファイル既定モデルを <code>gemini-3.8-flash</code> へ更新し、利用可能モデル候補を整理：</strong>テスト環境・本番環境とも新規作成時の初期モデルを <code>gemini-3.8-flash</code> に揃えました。AI 接続設定の候補一覧は利用可能なモデル（Google AI Studio：<code>3.6</code> / <code>3.8</code> / <code>4-hydrogen</code>、Vertex AI：<code>3.5</code> / <code>3.8</code>）へ整理し、設定画面左下に疎通確認済みモデルのメモを表示しています。</li>
+          <li><strong>一部不明瞭な音声箇所への要確認コメント付与：</strong>雑音や小声等で音声の一部が聞き取りにくい場合でも無理に推測で補完せず「詳細不明」または省略する原則を維持したうえで、一部不明瞭な状態で文字化された箇所には「<code>（不明瞭部分あり要確認）</code>」を付記するよう固定システム指示を改善しました。</li>
+          <li><strong>サーバー混雑（<code>503</code>）や未対応モデル（<code>404</code>）等の日本語エラー案内を強化：</strong>API 通信や接続テストで一時的な混雑（<code>503</code>）やモデル未検出（<code>404</code>）等が発生した際、先頭にエラー番号を明示したうえで別モデル選択や時間変更を促す日本語案内を表示するようにしました。</li>
+          <li><strong>初回起動時の利用規約（第15版）全文同意画面を追加：</strong>初回起動時および規約改訂時に利用規約全文を表示して同意確認を行い、同意しない場合はそのまま終了します。同意後はメイン画面左下の「利用規約・免責事項」リンクからいつでも再確認できます。また環境種別の画面表記も「テスト環境」「本番環境」へ統一しました。</li>
+        </ul>
+        <p class="update-note">
+          関連ページ：<a href="./open-beta.html">Open Beta について</a> ／ <a href="./test-connection-settings.html">AI接続設定ガイド</a> ／ <a href="./download.html">ダウンロード・参加案内</a>
+        </p>
+      </article>
+
+      <article class="detail-card update-entry" id="update-2026-12-11">
+        <div class="update-meta">
+          <time class="update-date" datetime="2026-12-11">2026年12月11日</time>
+          <span class="badge badge-cat">接続設計・モデル管理</span>
+          <span class="badge badge-ok"><code>v2.1.0-beta.1</code> に反映済み</span>
+        </div>
+        <h2>実処理モデルの自動切替検知、<code>temperature</code> 送信制御、および ADC 認証失効時の案内を改善</h2>
+        <p>
+          Gemini モデル世代間の仕様差および Google Cloud 認証（ADC）失効時への対応を実装し、Open Beta 版へ反映しました。
+        </p>
+        <ul class="update-list">
+          <li><strong>モデル選択 UI と実処理モデル不一致の検知・通知：</strong>AI 接続設定のモデル欄を候補選択と手入力（任意モデル名の指定）の両対応へ改善しました。API 応答の実処理モデル識別子（<code>model_version</code>）を確認し、設定モデルと異なるモデルで自動処理された場合も設定値を自動上書きせず、警告ダイアログとヘッダの紫色表示（「別モデル動作中」）で通知します。</li>
+          <li><strong>モデル定義に基づく <code>temperature</code> 送信出し分け：</strong>同梱モデル一覧（<code>model_catalog.json</code>）を参照し、<code>Gemini 3.5</code> 系以下には <code>temperature=0.0</code> を指定する一方、<code>Gemini 3.6</code> 以降や未記載モデルには <code>temperature</code> を指定せずに送信します。一覧欠損・破損時は送信前に確認ダイアログを表示し、監査ログへ実処理モデルと指定有無を記録します。</li>
+          <li><strong>Vertex AI（ADC 認証）失効時の検知・再認証案内：</strong>Google Cloud の ADC 認証が失効・未検出となった場合の検知を強化し、日本語のエラー案内から「AI接続設定」の再確認へ誘導します。エラー検知時は本番環境・テスト環境双方の Vertex AI 接続確認状態を未確認へ戻します。</li>
+        </ul>
+        <p class="update-note">
+          補足：実処理モデルの表示や <code>temperature</code> 制御は設定確認の透明性を高めるものであり、AI 出力の正確性や安全性を保証するものではありません。
+        </p>
+      </article>
+
+      <article class="detail-card update-entry" id="update-2026-12-07">
+        <div class="update-meta">
+          <time class="update-date" datetime="2026-12-07">2026年12月7日</time>
+          <span class="badge badge-cat">AI指示・安全性</span>
+          <span class="badge badge-ok"><code>v2.1.0-beta.1</code> に反映済み</span>
+        </div>
+        <h2>生成 AI 向けシステム指示を見直し、事実保持と医療判断抑制の安定性を改善</h2>
+        <p>
+          MeSA が Google Gemini API に送信する固定システム指示（アプリ本体側の基本指示）について、複数の指示案を用いた検証を行い、より一貫性の高い内容へ改定しました。
+        </p>
+        <ul class="update-list">
+          <li>発話内の事実や数値の取りこぼしを抑えつつ、入力に含まれない情報の推測補完を避ける指示構成を整理しました。</li>
+          <li>独自の診断・治療方針・処方などを新たに提案せず、音声記録からの下書き要約・整形に専念する制約をより明確にしました。</li>
+          <li>音声内容の揺らぎや指示風の表現による意図しない振る舞いの変化を抑えるため、システム指示領域と利用者プロンプトの役割分担を踏まえた見直しを行いました。</li>
+        </ul>
+        <p class="update-note">
+          補足：本検証は合成音声・完全架空シナリオを用いた非臨床評価によるものであり、AI 出力の完全性や医学的妥当性を保証するものではありません。
+        </p>
+      </article>
+
+      <article class="detail-card update-entry" id="update-2026-12-02">
+        <div class="update-meta">
+          <time class="update-date" datetime="2026-12-02">2026年12月2日</time>
+          <span class="badge badge-cat">接続設計・安定性</span>
+          <span class="badge badge-ok"><code>v2.1.0-beta.1</code> に反映済み</span>
+        </div>
+        <h2>Google Gemini API への基本指示送信方式を分離・整理</h2>
+        <p>
+          MeSA の二層プロンプト設計（開発側が固定する基本指示と、利用者が設定画面から編集する追加プロンプト）について、Google Gemini API の <code>system_instruction</code> パラメータを用いて基本指示を分離して渡す送信方式へ整理しました。
+        </p>
+        <ul class="update-list">
+          <li>アプリ本体側の基本ルール（要約専念・推測禁止・役割表記など）と、利用者のプロンプト設定・入力データとの技術的な境界がより明確になりました。</li>
+          <li>入力内の命令的な発話によって基本方針が上書きされにくい構成へ近づけ、継続的なプロンプト改善を行いやすくしています。</li>
+        </ul>
+      </article>
+
+      <article class="detail-card update-entry update-entry--prep" id="update-2026-11-25">
+        <div class="update-meta">
+          <time class="update-date" datetime="2026-11-25">2026年11月25日</time>
+          <span class="badge badge-test">Closed Beta 履歴（<code>v2.0.0-beta.1</code>）</span>
+        </div>
+        <h2>Closed Beta（<code>v2.0.0-beta.1</code>）配布パッケージ整備および製品紹介サイトの公開</h2>
+        <p>
+          音声記録から SOAP 形式の診療記録下書き作成を支援する Windows デスクトップアプリ「MeSA（Medical SOAP Assistant）」について、Closed Beta（<code>v2.0.0-beta.1</code>）向けの配布パッケージおよび製品紹介サイトを公開しました。
+        </p>
+        <ul class="update-list">
+          <li>スタンドアローン構成（MeSA 開発元の中継サーバー非経由）の仕様や、テスト環境（Google AI Studio）と本番環境（Vertex AI）の分離設計を公開文書に反映しました。</li>
+          <li>Closed Beta 時点の制限事項や履歴は <a href="./closed-beta.html">Closed Beta の記録（履歴）</a> に保全しています。</li>
+        </ul>
+      </article>
+
+      <section class="detail-card" aria-label="ご利用上の注意">
+        <h2>更新履歴および出力内容に関するご注意事項</h2>
+        <div class="callout callout-warn update-disclaimer">
+          <strong class="callout-title">必ず医師ご自身の責任で照合・確認を行ってください</strong>
+          MeSA が生成する出力は診療記録の「下書き」であり、AI の応答には誤認識・事実誤認・欠落が含まれ得ます。実際のカルテ作成・確定にあたっては、<strong>必ず医師ご自身の診察上の認識・記憶・手元メモ等と照合し、内容を確認・修正のうえご使用ください。</strong>
+          <br>
+          なお、MeSA は個人情報保護のため、通常モードでは下書きの画面挿入後に元録音 WAV の自動削除（論理削除）を試行する設計となっており、通常運用後の音声再聴取・再生成には対応していません（詳細は <a href="./how-it-works.html#design-rationale">仕組み：一時保存と削除の意図</a> および <a href="./safety-privacy.html#data-deletion">データ保護と利用者の責任</a> をご参照ください）。
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.0-beta.1</code>）。</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">製品・安全性</h2>
+          <ul class="footer-links">
+            <li><a href="./index.html">製品紹介</a></li>
+            <li><a href="./how-it-works.html">仕組み</a></li>
+            <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
+            <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">環境・費用・提供</h2>
+          <ul class="footer-links">
+            <li><a href="./environments.html">テスト環境と本番環境</a></li>
+            <li><a href="./cost-billing.html">料金・Billing</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
+            <li><a href="./download.html">ダウンロード・参加案内</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">ガイド・記録</h2>
+                    <ul class="footer-links">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
+            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
+            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第15版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第18版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
+    </div>
+  </footer>
+</body>
+</html>

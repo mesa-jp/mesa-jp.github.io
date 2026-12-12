@@ -4,10 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>料金・Billing｜MeSA</title>
-  <meta name="description" content="MeSA 本体の費用構造と、Google AI Studio（3.6/3.8 Flash）および Vertex AI 東京リージョン（3.5 Flash）の公式単価・1回あたり推定料金（10/20/30分）をまとめています。">
+  <meta name="description" content="MeSA 自体の無償性（MIT License）と、Google AI Studio 無料枠・有料課金・Google Cloud Vertex AI（東京リージョン asia-northeast1）の2026年12月12日時点公式単価に基づく10分/20分/30分利用時の推定料金試算をまとめています。">
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:site_name" content="MeSA（Medical SOAP Assistant）">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="料金・Billing｜MeSA">
+  <meta property="og:description" content="MeSA 自体の無償性（MIT License）と、Google AI Studio 無料枠・有料課金・Google Cloud Vertex AI（東京リージョン asia-northeast1）の2026年12月12日時点公式単価に基づく10分/20分/30分利用時の推定料金試算をまとめています。">
+  <meta property="og:url" content="https://mesa-jp.github.io/cost-billing.html">
+  <meta property="og:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MeSA（Medical SOAP Assistant）Windows 用診療記録下書き支援アプリ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="料金・Billing｜MeSA">
+  <meta name="twitter:description" content="MeSA 自体の無償性（MIT License）と、Google AI Studio 無料枠・有料課金・Google Cloud Vertex AI（東京リージョン asia-northeast1）の2026年12月12日時点公式単価に基づく10分/20分/30分利用時の推定料金試算をまとめています。">
+  <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
-  <link rel="stylesheet" href="./assets/css/site.css">
+  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.0-beta.1">
   <script src="./assets/js/nav.js" defer></script>
 </head>
 <body id="top">
@@ -22,6 +37,7 @@
           <span class="brand-sub">Medical SOAP Assistant</span>
         </span>
       </a>
+
       <nav class="nav-desktop" aria-label="メインナビゲーション">
         <ul class="nav-list">
           <li class="nav-item"><a class="nav-link" href="./index.html">製品紹介</a></li>
@@ -34,7 +50,7 @@
               <ul class="dropdown-list">
                 <li><a class="dropdown-link" href="./environments.html"><span class="dropdown-title">テスト環境と本番環境</span></a></li>
                 <li><a class="dropdown-link" href="./cost-billing.html" aria-current="page"><span class="dropdown-title">料金・Billing</span></a></li>
-                <li><a class="dropdown-link" href="./closed-beta.html"><span class="dropdown-title">Closed Beta の制限</span></a></li>
+                <li><a class="dropdown-link" href="./open-beta.html"><span class="dropdown-title">Open Beta について</span></a></li>
               </ul>
             </div>
           </li>
@@ -54,20 +70,25 @@
               ガイド <span class="nav-caret" aria-hidden="true">▼</span>
             </button>
             <div id="menu-guide" class="dropdown-panel" role="region" aria-label="ガイドサブメニュー">
-              <ul class="dropdown-list">
+                            <ul class="dropdown-list">
                 <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
-                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順</span></a></li>
-                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">テスト環境の接続設定</span></a></li>
-                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証方法（準備中）</span></a></li>
+                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順（AI Studio）</span></a></li>
+                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証ガイド（Vertex AI）</span></a></li>
+                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">AI接続設定ガイド</span></a></li>
+                <li><a class="dropdown-link" href="./update.html"><span class="dropdown-title">更新履歴</span></a></li>
                 <li><a class="dropdown-link" href="./faq.html"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
               </ul>
             </div>
           </li>
         </ul>
-        <a class="nav-cta" href="./download.html">入手・提供状況について</a>
+        <a class="nav-cta" href="./download.html">ダウンロード・参加案内</a>
       </nav>
-      <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">メニュー ☰</button>
+
+      <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">
+        メニュー ☰
+      </button>
     </div>
+
     <div id="mobile-nav-drawer" class="nav-mobile-drawer" role="region" aria-label="モバイルメニュー">
       <ul class="mobile-nav-list">
         <li><a class="mobile-nav-link" href="./index.html">製品紹介</a></li>
@@ -77,7 +98,7 @@
           <ul id="mob-env" class="mobile-sub-list">
             <li><a href="./environments.html">テスト環境と本番環境</a></li>
             <li><a href="./cost-billing.html" aria-current="page">料金・Billing</a></li>
-            <li><a href="./closed-beta.html">Closed Beta の制限</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
           </ul>
         </li>
         <li>
@@ -89,15 +110,16 @@
         </li>
         <li>
           <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
-          <ul id="mob-guide" class="mobile-sub-list">
+                    <ul id="mob-guide" class="mobile-sub-list">
             <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./api-key.html">APIキー取得手順</a></li>
-            <li><a href="./test-connection-settings.html">テスト環境の接続設定</a></li>
-            <li><a href="./adc-guide.html">ADC認証方法（準備中）</a></li>
+            <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
+            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
+            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
             <li><a href="./faq.html">よくある質問（FAQ）</a></li>
           </ul>
         </li>
-        <li><a class="mobile-nav-link" href="./download.html">入手・提供状況について</a></li>
+        <li><a class="mobile-nav-link" href="./download.html">ダウンロード・参加案内</a></li>
       </ul>
     </div>
   </header>
@@ -105,9 +127,9 @@
   <section class="page-banner">
     <div class="container">
       <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ 環境・費用 ／ 料金・Billing</div>
-      <h1>料金・Billing と課金体系の比較</h1>
+      <h1>料金・Billing と利用コストの目安</h1>
       <p class="page-banner-lead">
-        MeSA 本体の費用構造（開発元の中継利用料なし）と、Google AI Studio（無料枠・有料枠）および Vertex AI の課金方式・モデル別公式単価、10分・20分・30分音声あたりの推定料金目安をまとめています。
+        MeSA 本体は無料（MIT License）で利用でき、開発元への月額利用料や中継料はありません。<br>一方で、Google の AI サービス（AI Studio / Vertex AI）側で発生する従量課金と、2026年12月12日確認時点のモデル単価・推定コストをまとめています。
       </p>
     </div>
   </section>
@@ -118,155 +140,154 @@
         このページの目次 <span>▼</span>
       </button>
       <div id="sidebar-body" class="sidebar-body">
-        <p class="sidebar-heading">料金・Billing</p>
+        <p class="sidebar-heading">このページの項目</p>
         <ul class="sidebar-nav-list">
-          <li><a href="#cost">1. 費用構造と料金・Billing 比較</a></li>
-          <li><a href="#model-pricing">2. モデル別単価と 1 回あたり試算</a></li>
+          <li><a href="#cost-structure">1. MeSA 自体の費用と Google 実費</a></li>
+          <li><a href="#free-vs-paid">2. 無料利用枠と有料課金の違い</a></li>
+          <li><a href="#model-pricing">3. 公式モデル単価の比較</a></li>
+          <li><a href="#per-visit-estimate">4. 1回あたりの推定料金目安</a></li>
+          <li><a href="#billing-notes">5. 課金管理と注意点</a></li>
         </ul>
         <p class="sidebar-heading" style="margin-top: 1.1rem;">関連ページ</p>
         <ul class="sidebar-nav-list">
           <li><a href="./environments.html">テスト環境と本番環境</a></li>
-          <li><a href="./closed-beta.html">Closed Beta の制限</a></li>
+          <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
+          <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
         </ul>
       </div>
     </aside>
 
     <main id="main-content" class="detail-main">
-      <div class="callout callout-warn" style="margin:0;">
-        <strong class="callout-title">現在の Closed Beta（v2.0.0-beta.1）における利用対象について</strong>
-        開始準備中の Closed Beta ではテスト環境のうち <strong>Google AI Studio（API キー方式／<code>TEST - AI Studio</code>）のみ</strong> を利用対象とし（所定の手順完了後に利用可能）、Vertex AI（テスト・本番とも）は対象外です。無料枠（Unpaid）と有料枠（Paid）の違いや TTS 必須条件・制限事項は下の表および <a href="./closed-beta.html">Closed Beta の制限</a> をご確認ください（テスト環境と本番環境の役割の違いは <a href="./environments.html">テスト環境と本番環境 →</a>）。
-      </div>
-
-      <section id="cost" class="detail-card">
-        <h2>1. 費用構造と接続先別の料金・Billing 比較</h2>
+      <section id="cost-structure" class="detail-card">
+        <h2>1. MeSA 自体の費用と Google 実費のみが掛かる仕組み</h2>
         <ul>
-          <li><strong>MeSA 本体の利用費用（仲介料なし）</strong>：MeSA 本体（同梱される第三者製コンポーネントを除く）には <strong>MIT License</strong>（同梱 <code>LICENSE.txt</code>）を採用しており、将来的なオープンソースとしての一般公開を目指しています。現在は一般公開に先立つ招待制 Closed Beta First Wave の開始準備段階であり、所定の手続き完了後に対象者を限定して動作確認を行う予定です（Open Beta および一般公開の時期は未定）。SaaS 型の月額利用料や開発元による課金はありません。</li>
-          <li><strong>Google API 利用料（BYOK 直接課金）</strong>：Gemini API の利用料金が発生する場合は Google 側の料金体系に従い、利用者ご自身の Google アカウント／プロジェクトへ直接課金されます。</li>
-          <li><strong>Closed Beta の方針</strong>：Google AI Studio の無料枠（Free Tier）から試用でき、Paid Tier（有料枠）への移行を必須条件とはしていません。</li>
+          <li><strong>MeSA ソフトウェア本体</strong>：無料（MIT License）。初期費用・月額ライセンス料・1回あたりの中継手数料を MeSA 開発元へ支払う必要はありません。</li>
+          <li><strong>Google AI サービス利用料</strong>：MeSA は利用者の PC からご自身の Google アカウント／Google Cloud プロジェクト経由で Google の AI サービスへ直接送信するため、発生した API 従量課金のみを Google 社へ直接お支払いいただきます。</li>
         </ul>
+      </section>
 
+      <section id="free-vs-paid" class="detail-card">
+        <h2>2. 無料利用と有料課金（Cloud Billing）の違い</h2>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>比較項目</th>
-                <th>Google AI Studio<br>（無料枠 / Unpaid）</th>
-                <th>Google AI Studio<br>（有料枠 / Paid）</th>
-                <th>Google Cloud Vertex AI<br>（GCP Billing）</th>
+                <th>項目</th>
+                <th>Google AI Studio 無料枠<br>（Cloud Billing 未紐付け）</th>
+                <th>Google AI Studio 有料枠<br>（Cloud Billing 有効化後）</th>
+                <th>Google Cloud Vertex AI<br>（国内リージョン / 有料課金必須）</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>利用料金・課金方式</strong></td>
-                <td><strong>無料</strong></td>
-                <td>従量課金。新規アカウント等は原則 <strong>Prepay（最低 $5 購入・12か月有効）</strong> が適用され、残高 $0 時は <code class="nowrap">HTTP 402</code> で即時停止（無料枠へ自動降格なし）</td>
-                <td>従量課金が基本（Google Cloud Billing アカウント紐付け）</td>
+                <td><strong>MeSA での対応環境</strong></td>
+                <td><span class="badge badge-test">テスト環境</span>（非臨床検証専用）</td>
+                <td><span class="badge badge-test">テスト環境</span>（非臨床検証専用）</td>
+                <td><span class="badge badge-prod">本番環境</span>（東京・大阪限定）<br>※テスト環境からも利用可</td>
               </tr>
               <tr>
-                <td><strong>レート制限（利用上限）</strong></td>
-                <td>厳しい上限あり（RPM / TPM / RPD）。連続送信で <code>429</code> エラーになりやすい</td>
-                <td>Paid Tier に応じた緩和上限（RPM / TPM / RPD 引き上げ）</td>
-                <td>Google Cloud プロジェクト側の Quota・Tier 準拠</td>
+                <td><strong>モデル単価・無料枠</strong></td>
+                <td>条件・回数上限の範囲で <code>$0</code></td>
+                <td>使ったトークン数に応じた従量課金</td>
+                <td>使ったトークン数に応じた従量課金（※新規ユーザー向け初回無料クレジットが付与される場合あり）</td>
               </tr>
               <tr>
-                <td><strong>画面上の表示・見分け方</strong></td>
-                <td><code>Projects</code> の Billing Tier 列に <code>Free</code> や <code>Set up billing</code> と表示</td>
-                <td>Billing 紐付け済みで <code>Tier 1</code> 等が表示（<code>Set up Prepay</code> / <code>No credits</code> は未完了・残高不足）</td>
-                <td>Google Cloud Console の「お支払い」および Vertex AI 画面で管理</td>
-              </tr>
-              <tr>
-                <td><strong>有料移行時の位置づけ・注意</strong></td>
-                <td>モデル学習・人手レビュー対象のため非臨床・完全架空データ限定</td>
-                <td>モデル学習・改善には不使用（DPA 適用）ですが、国内リージョン指定不可・Abuse Monitoring（55日保持）等があるため、<strong>安全のため MeSA 本番環境では使用不可（テスト専用）</strong></td>
-                <td>将来構想の本番環境用（Closed Beta では利用対象外）</td>
-              </tr>
-              <tr>
-                <td><strong>現行 Closed Beta での音声条件</strong></td>
-                <td><strong>TTS（機械合成音声）必須</strong>（Billing 不明時も必須）</td>
-                <td>TTS を標準推奨（本人模擬肉声は 5 条件充足時のみ例外）</td>
-                <td>Closed Beta では利用対象外（テスト・本番とも使用禁止）</td>
+                <td><strong>モデル改善・学習利用・人手レビュー</strong></td>
+                <td><strong>Google 公式規約上、入力・出力データが製品改善（学習）や人手レビューの対象になる旨が明記されています。</strong>（実患者データは厳禁）</td>
+                <td>公式説明では有料課金により製品改善のためのデータ利用対象外（不正利用監視ログ等は別枠）。※詳細条件は <a href="./safety-privacy.html">データ保護</a> 参照</td>
+                <td>Cloud Data Processing Addendum / Data Governance 対象（顧客データを基盤モデル学習に使用しない旨の公式説明 ※不正利用監視や新規プロジェクト Logs 既定等は別枠）</td>
               </tr>
             </tbody>
           </table>
         </div>
-
-        <div class="callout callout-warn" style="margin:0.9rem 0;">
-          <strong class="callout-title">Billing・有料枠（Paid）に関する重要なご注意</strong>
-          <ul style="margin:0; padding-left:1.25rem;">
-            <li><strong>Paid（有料枠）にしても本番利用・実患者データの入力はできません</strong>：安全のため MeSA の本番環境では Google AI Studio を使用不可としています。Closed Beta の「完全架空データ限定・非臨床」条件は Unpaid / Paid 問わず同様に適用されます。</li>
-            <li><strong>Prepay 残高と上限は各自でご確認ください</strong>：Prepay 対象アカウントでは残高が $0 になると無料枠へ自動降格せず停止します。現在の枠や利用状況・残高は AI Studio の <a href="https://aistudio.google.com/usage" target="_blank" rel="noopener noreferrer">使用量（Usage）</a>・<a href="https://aistudio.google.com/rate-limit" target="_blank" rel="noopener noreferrer">レート制限（Rate Limit）</a>・<a href="https://aistudio.google.com/billing" target="_blank" rel="noopener noreferrer">課金（Billing）</a> 各画面でご自身の責任においてご確認ください。</li>
-          </ul>
-        </div>
-
         <p style="margin-bottom:0;">
-          ※テスト環境と本番環境の仕様比較・学習・リージョン配慮の整理は <a href="./environments.html">テスト環境と本番環境 →</a>、Q18 を含む法制度・ガイドライン観点は <a href="./guidelines.html#framework">3省2ガイドラインへの対応方針 →</a>、接続テスト確認状況は <a href="./how-it-works.html#model-routing">仕組み：モデル識別子と自動ルーティング →</a> をご覧ください。<br>
-          ※公式料金・リージョン対応の一次情報：
-          <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer">Gemini API Pricing</a> ／
-          <a href="https://ai.google.dev/gemini-api/docs/billing" target="_blank" rel="noopener noreferrer">Billing ガイド</a> ／
-          <a href="https://cloud.google.com/model-garden/pricing?hl=ja" target="_blank" rel="noopener noreferrer">Vertex AI 料金（Model Garden）</a> ／
-          <a href="https://cloud.google.com/vertex-ai/generative-ai/docs/learn/locations" target="_blank" rel="noopener noreferrer">Vertex AI リージョン別提供状況</a> ／
-          <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-8-flash?hl=ja" target="_blank" rel="noopener noreferrer">Gemini 3.8 Flash（Google Cloud 公式）</a>
+          ※Google AI Studio は無料で試用を始める場合でも、後から Google Cloud Billing を紐付けると有料枠に切り替わります（設定・権限管理は利用者側の操作となります）。テスト環境で使う場合でも<strong>実患者情報や要配慮個人情報は一切入力しないでください</strong>。
         </p>
       </section>
 
       <section id="model-pricing" class="detail-card">
-        <h2>2. モデル別の公式単価と 1 回あたりの推定料金（10分・20分・30分）</h2>
+        <h2>3. 確認対象モデルの公式単価比較（2026年12月12日時点）</h2>
         <p>
-          2026年11月28日時点の公式単価表（Standard、1M トークンあたり USD）と、MeSA 既定プロンプト＋診察音声を送信した際の 1 回あたり推定コストです。<code>gemini-3.5-flash</code>・<code>3.6-flash</code>・<code>3.8-flash</code> はいずれも音声を含む全入力モダリティが同額で、思考（Thinking）トークンは出力単価で課金されます。
+          MeSA Open Beta（<code>v2.1.0-beta.1</code>）の既定モデル <code>gemini-3.8-flash</code> および接続画面で選択候補としているモデルの公開単価（100万トークンあたり・米ドル建）は次のとおりです。なお、<code>gemini-3.6-flash</code> / <code>gemini-3.8-flash</code> は <strong>2026年12月31日まで導入価格（Introductory）が適用され、2027年1月1日から通常価格（Standard）へ移行予定</strong> と案内されています。
         </p>
 
-        <h3>2.1 公式単価（1M トークンあたり USD）</h3>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>環境・モデル（2026年11月28日確認）</th>
-                <th>適用期間・条件</th>
-                <th>入力（音声含む）<br>/ 1M tokens</th>
-                <th>出力（思考含む）<br>/ 1M tokens</th>
-                <th>実機接続・提供メモ</th>
+                <th>サービス区分</th>
+                <th>モデル名</th>
+                <th>価格区分・時期</th>
+                <th>音声・テキスト入力<br>（100万トークンあたり）</th>
+                <th>出力（Thinking 含む）<br>（100万トークンあたり）</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Google AI Studio（無料枠）</strong><br><code>gemini-3.6-flash</code> / <code>3.8-flash</code></td>
-                <td>常時</td>
-                <td><strong>$0</strong></td>
-                <td><strong>$0</strong></td>
-                <td>製品改善（学習）・人手レビュー対象となり得る（レート制限あり）</td>
+                <td>AI Studio 無料枠</td>
+                <td><code>gemini-3.6-flash</code> / <code>3.8-flash</code> / <code>4-hydrogen</code></td>
+                <td>無料枠（レート上限あり）</td>
+                <td><code>$0</code></td>
+                <td><code>$0</code></td>
               </tr>
               <tr>
-                <td><strong>Google AI Studio（Paid）</strong><br><code>gemini-3.6-flash</code> / <code>3.8-flash</code></td>
-                <td>2026年12月31日まで<br>（導入価格）</td>
-                <td><strong>$0.75</strong></td>
-                <td><strong>$3.75</strong></td>
-                <td><code>3.5</code>・<code>3.6</code> は接続成功確認済み（<code>3.5</code> は <code>3.6</code> へ自動転送）。<code>3.8</code> は 11/28 時点で高負荷エラーのため実機未確認</td>
+                <td rowspan="2">AI Studio 有料枠</td>
+                <td rowspan="2"><code>gemini-3.6-flash</code> / <code>3.8-flash</code></td>
+                <td>導入価格（〜2026年12月31日）</td>
+                <td><code>$0.75</code></td>
+                <td><code>$3.75</code></td>
               </tr>
               <tr>
-                <td><strong>Google AI Studio（Paid）</strong><br><code>gemini-3.6-flash</code> / <code>3.8-flash</code></td>
-                <td>2027年1月1日から<br>（標準価格）</td>
-                <td><strong>$1.50</strong></td>
-                <td><strong>$7.50</strong></td>
-                <td>導入価格期間終了後の標準価格</td>
+                <td>通常価格（2027年1月1日〜）</td>
+                <td><code>$1.50</code></td>
+                <td><code>$7.50</code></td>
               </tr>
               <tr>
-                <td><strong>Vertex AI（<code>asia-northeast1</code> 東京）</strong><br><code>gemini-3.5-flash</code></td>
-                <td>現行標準<br>（Global 比 +10%）</td>
-                <td><strong>$1.65</strong></td>
-                <td><strong>$9.90</strong></td>
-                <td>11/28 時点で東京リージョン接続成功を確認済み（<code>3.6</code>・<code>3.8</code> はエラー）</td>
+                <td>AI Studio 有料枠</td>
+                <td><code>gemini-4-hydrogen</code></td>
+                <td>通常価格（導入割引なし）</td>
+                <td><code>$1.50</code></td>
+                <td><code>$7.50</code></td>
+              </tr>
+              <tr>
+                <td rowspan="2">Vertex AI<br>（東京 <code>asia-northeast1</code>）</td>
+                <td rowspan="2"><code>gemini-3.8-flash</code><br>（現行既定）</td>
+                <td>導入価格（〜2026年12月31日）</td>
+                <td><code>$0.825</code></td>
+                <td><code>$4.125</code></td>
+              </tr>
+              <tr>
+                <td>通常価格（2027年1月1日〜）</td>
+                <td><code>$1.65</code></td>
+                <td><code>$8.25</code></td>
+              </tr>
+              <tr>
+                <td>Vertex AI<br>（東京 <code>asia-northeast1</code>）</td>
+                <td><code>gemini-3.5-flash</code></td>
+                <td>通常価格</td>
+                <td><code>$1.65</code></td>
+                <td><code>$9.90</code></td>
               </tr>
             </tbody>
           </table>
         </div>
+        <p style="margin-bottom:0; font-size:0.9rem;">
+          ※上記は 2026年12月12日時点に Google 公式ドキュメント（<a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer">Gemini API Pricing</a>・<a href="https://cloud.google.com/vertex-ai/generative-ai/pricing" target="_blank" rel="noopener noreferrer">Vertex AI Pricing</a>）で確認した通常バッチでないオンライン処理単価です。単価やリージョン係数・プロモーション期間は Google 社により変更される場合があります。
+        </p>
+      </section>
 
-        <h3>2.2 1 回あたりの推定料金（10分・20分・30分）</h3>
-        <div class="callout" style="margin:0.65rem 0 0.9rem;">
-          <strong class="callout-title">試算の前提（文字トークン・思考トークンは変動するため目安値です）</strong>
-          <ul style="margin:0; padding-left:1.25rem;">
-            <li><strong>音声入力は時間依存（ファイル容量非依存）</strong>：音声はファイルサイズ（MB）ではなく再生時間によって <strong>32 トークン／秒（1,920 トークン／分）</strong> で計算されます。</li>
-            <li><strong>文字トークン・思考トークンの不確定性</strong>：テキスト入力（既定プロンプト＋補助辞書への登録語句）および出力（生成される SOAP 本文と、MeSA 既定の <code>medium</code> 思考で消費される <strong>Thinking トークン</strong>）は会話内容やモデル応答によって変動するため、<strong>正確なトークン数を事前に固定することはできません</strong>。</li>
-            <li><strong>計算に用いた仮定条件</strong>：MeSA 既定プロンプト（固定システム指示＋既定 SOAP 指示 計 1,284 文字、初期辞書は空）を <strong>約 1,000 入力トークン</strong>、出力（SOAP 本文＋Thinking トークン）を <strong>1,500〜3,000 トークン</strong>、為替を <strong>1 USD = 160 円</strong> として算出しています。</li>
+      <section id="per-visit-estimate" class="detail-card">
+        <h2>4. 1回あたりの推定料金シミュレーション（参考試算）</h2>
+        <p>
+          MeSA で 10分・20分・30分の音声を送信した場合の、<strong>1回あたりの概算コスト</strong>（<code>1 USD = 160 円</code> 換算）です。公式料金改定前後を比較しやすいよう、導入価格（〜2026年末）と通常価格（2027年1月〜）の双方を併記しています。
+        </p>
+
+        <div class="callout" style="margin:0.85rem 0 1rem;">
+          <strong class="callout-title">試算の前提条件（v2.1.0-beta.1 実測に基づく概算モデル）</strong>
+          <ul style="margin:0.4rem 0 0; padding-left:1.25rem;">
+            <li><strong>固定システムプロンプト＋既定追加指示（計 約 1,756〜1,932 文字 ※辞書設定を含む）</strong>：日本語トークン換算の目安として <strong>約 1,400 トークン（テキスト入力）</strong></li>
+            <li><strong>音声入力</strong>：Gemini 公式仕様の <strong>32 トークン / 秒（＝ 1 分あたり 1,920 トークン）</strong>（10分で 19,200 / 20分で 38,400 / 30分で 57,600 トークン）</li>
+            <li><strong>出力＋Thinking（推論）トークン</strong>：会話の密度やモデル挙動による振れ幅を含め <strong>1,500〜3,000 トークン</strong> として下限〜上限を算出（実際の消費量は会話内容や追加プロンプトにより増減します）</li>
           </ul>
         </div>
 
@@ -274,42 +295,58 @@
           <table>
             <thead>
               <tr>
-                <th>音声時間<br>（合計入力トークン目安）</th>
-                <th>AI Studio <code>3.6</code> / <code>3.8</code>（Paid）<br>導入価格（〜2026/12/31）</th>
-                <th>AI Studio <code>3.6</code> / <code>3.8</code>（Paid）<br>標準価格（2027/1/1〜）</th>
-                <th>Vertex AI 東京 <code>3.5</code><br>（将来本番想定の参考値）</th>
+                <th>環境・モデル・価格区分</th>
+                <th>10分音声（1回）</th>
+                <th>20分音声（1回）</th>
+                <th>30分音声（1回）</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>10分</strong><br>（音声 19,200 + 指示 1,000 = 20,200 tok）</td>
-                <td>$0.0208〜0.0264<br><strong>約 3.3〜4.2 円</strong></td>
-                <td>$0.0416〜0.0528<br><strong>約 6.7〜8.5 円</strong></td>
-                <td>$0.0482〜0.0630<br><strong>約 7.7〜10.1 円</strong></td>
+                <td><strong>AI Studio 有料（3.6 / 3.8）</strong><br><span class="text-muted">導入価格（〜2026/12/31）</span></td>
+                <td>$0.0211 〜 $0.0267<br>（<strong>約 3.4 〜 4.3 円</strong>）</td>
+                <td>$0.0355 〜 $0.0411<br>（<strong>約 5.7 〜 6.6 円</strong>）</td>
+                <td>$0.0499 〜 $0.0555<br>（<strong>約 8.0 〜 8.9 円</strong>）</td>
               </tr>
               <tr>
-                <td><strong>20分</strong><br>（音声 38,400 + 指示 1,000 = 39,400 tok）</td>
-                <td>$0.0352〜0.0408<br><strong>約 5.6〜6.5 円</strong></td>
-                <td>$0.0704〜0.0816<br><strong>約 11.3〜13.1 円</strong></td>
-                <td>$0.0799〜0.0947<br><strong>約 12.8〜15.2 円</strong></td>
+                <td><strong>AI Studio 有料（3.6 / 3.8 / 4-hydrogen）</strong><br><span class="text-muted">通常価格（3.6/3.8 は 2027/1/1〜）</span></td>
+                <td>$0.0421 〜 $0.0534<br>（<strong>約 6.7 〜 8.5 円</strong>）</td>
+                <td>$0.0709 〜 $0.0822<br>（<strong>約 11.4 〜 13.2 円</strong>）</td>
+                <td>$0.0997 〜 $0.1110<br>（<strong>約 16.0 〜 17.8 円</strong>）</td>
               </tr>
               <tr>
-                <td><strong>30分</strong><br>（音声 57,600 + 指示 1,000 = 58,600 tok）</td>
-                <td>$0.0496〜0.0552<br><strong>約 7.9〜8.8 円</strong></td>
-                <td>$0.0992〜0.1104<br><strong>約 15.9〜17.7 円</strong></td>
-                <td>$0.1115〜0.1264<br><strong>約 17.9〜20.2 円</strong></td>
+                <td><strong>Vertex AI 東京（3.8-flash）</strong><br><span class="text-muted">導入価格（〜2026/12/31）</span></td>
+                <td>$0.0232 〜 $0.0294<br>（<strong>約 3.7 〜 4.7 円</strong>）</td>
+                <td>$0.0390 〜 $0.0452<br>（<strong>約 6.2 〜 7.2 円</strong>）</td>
+                <td>$0.0549 〜 $0.0610<br>（<strong>約 8.8 〜 9.8 円</strong>）</td>
+              </tr>
+              <tr>
+                <td><strong>Vertex AI 東京（3.8-flash）</strong><br><span class="text-muted">通常価格（2027/1/1〜）</span></td>
+                <td>$0.0464 〜 $0.0587<br>（<strong>約 7.4 〜 9.4 円</strong>）</td>
+                <td>$0.0780 〜 $0.0904<br>（<strong>約 12.5 〜 14.5 円</strong>）</td>
+                <td>$0.1097 〜 $0.1221<br>（<strong>約 17.6 〜 19.5 円</strong>）</td>
+              </tr>
+              <tr>
+                <td><strong>Vertex AI 東京（3.5-flash）</strong><br><span class="text-muted">通常価格</span></td>
+                <td>$0.0488 〜 $0.0637<br>（<strong>約 7.8 〜 10.2 円</strong>）</td>
+                <td>$0.0805 〜 $0.0954<br>（<strong>約 12.9 〜 15.3 円</strong>）</td>
+                <td>$0.1122 〜 $0.1270<br>（<strong>約 18.0 〜 20.3 円</strong>）</td>
               </tr>
             </tbody>
           </table>
         </div>
+        <p style="margin-bottom:0; font-size:0.9rem;">
+          ※上記は 1 回単位の概算であり、実際には Google Cloud の為替レート、消費税・課税取扱い、Thinking トークンの増減、辞書文字数、自動モデル切替の有無等により前後します。
+        </p>
+      </section>
 
-        <div class="callout callout-warn" style="margin:0.85rem 0 0;">
-          <strong class="callout-title">試算値を見るうえでのご注意（Closed Beta 対象外・上振れ要因）</strong>
-          <ul style="margin:0; padding-left:1.25rem;">
-            <li><strong>Vertex AI（<code>asia-northeast1</code> / <code>gemini-3.5-flash</code>）の試算は将来の本番環境構想向けの参考値であり、現行 Closed Beta（<code>v2.0.0-beta.1</code>）では利用対象外（禁止）です。</strong></li>
-            <li>会話量が多い場合や <code>3.8 Flash</code> 等で思考（Thinking）ステップが増えた場合は、出力トークン増加により上記目安から数円程度上振れすることがあります。実際の請求は各コンソールの実績値をご確認ください。</li>
-          </ul>
-        </div>
+      <section id="billing-notes" class="detail-card">
+        <h2>5. 課金管理と想定外コストを防ぐ注意点</h2>
+        <ul>
+          <li><strong>予算アラートの設定</strong>：Google Cloud Billing を有効化する場合は、意図しない連打やテスト送信による高額請求を防ぐため、Google Cloud コンソールの「お支払い」→「予算と上限」で月額の通知ライン（アラートのみ）を事前に設定することを強く推奨します（画像付き手順：<a href="./adc-guide.html#budget-alerts">ADC認証ガイド：予算とアラートの設定 →</a>）。</li>
+          <li><strong>API キーの漏えい対策</strong>：AI Studio の API キーや Google 認証情報が第三者に流出すると、他者の API 利用料金がご自身の請求先に課金されるおそれがあります（不要になったキーのローテーションや、MeSA 画面以外への貼り付け・ログ共有時の注意を徹底してください）。</li>
+          <li><strong>Vertex AI（本番環境）は課金有効プロジェクトが必須</strong>：ADC 認証を使って Vertex AI を利用するには、請求先アカウント（Cloud Billing）が紐付いた Google Cloud プロジェクトで Agent Platform API（<code>aiplatform.googleapis.com</code>）を有効化する必要があります（手順は <a href="./adc-guide.html">ADC認証ガイド →</a>）。</li>
+        </ul>
       </section>
     </main>
   </div>
@@ -319,7 +356,7 @@
       <div class="footer-grid">
         <div>
           <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
-          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Closed Beta First Wave 開始準備中）。</p>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.0-beta.1</code>）。</p>
         </div>
         <div>
           <h2 class="footer-heading">製品・安全性</h2>
@@ -335,22 +372,23 @@
           <ul class="footer-links">
             <li><a href="./environments.html">テスト環境と本番環境</a></li>
             <li><a href="./cost-billing.html">料金・Billing</a></li>
-            <li><a href="./closed-beta.html">Closed Beta の制限</a></li>
-            <li><a href="./download.html">入手・提供状況について</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
+            <li><a href="./download.html">ダウンロード・参加案内</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="footer-heading">ガイド</h2>
-          <ul class="footer-links">
+          <h2 class="footer-heading">ガイド・記録</h2>
+                    <ul class="footer-links">
             <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./api-key.html">APIキー取得手順</a></li>
-            <li><a href="./test-connection-settings.html">テスト環境の接続設定</a></li>
-            <li><a href="./adc-guide.html">ADC認証方法（準備中）</a></li>
+            <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
+            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
+            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
             <li><a href="./faq.html">よくある質問（FAQ）</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>SETUP_GUIDE.txt</code>・<code>docs/</code> 配下各文書・<code>LICENSE.txt</code> 等）をご参照ください。｜Google 公式資料・実機接続確認日：2026-11-28。</div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第15版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第18版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>

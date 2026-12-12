@@ -3,16 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>現在の Closed Beta について｜MeSA</title>
-  <meta name="description" content="MeSA v2.0.0-beta.1 Closed Beta First Wave における機能制限、完全架空データ限定、TTS 条件、医療機器該当性・Google規約上の未確定事項。">
+  <meta name="robots" content="noindex">
+  <title>Closed Beta（v2.0.0-beta.1）の記録｜MeSA</title>
+  <meta name="description" content="過去の招待制 Closed Beta（v2.0.0-beta.1）における機能制限、完全架空データ限定、TTS 条件、医療機器該当性・Google規約上の記録ページです。">
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:site_name" content="MeSA（Medical SOAP Assistant）">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="【終了・履歴】Closed Beta（v2.0.0-beta.1）の記録｜MeSA">
+  <meta property="og:description" content="過去の招待制 Closed Beta（v2.0.0-beta.1）における機能制限、完全架空データ限定、TTS 条件、医療機器該当性・Google規約上の記録ページです。">
+  <meta property="og:url" content="https://mesa-jp.github.io/closed-beta.html">
+  <meta property="og:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MeSA（Medical SOAP Assistant）Windows 用診療記録下書き支援アプリ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="【終了・履歴】Closed Beta（v2.0.0-beta.1）の記録｜MeSA">
+  <meta name="twitter:description" content="過去の招待制 Closed Beta（v2.0.0-beta.1）における機能制限、完全架空データ限定、TTS 条件、医療機器該当性・Google規約上の記録ページです。">
+  <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
-  <link rel="stylesheet" href="./assets/css/site.css">
+  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.0-beta.1">
   <script src="./assets/js/nav.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">本文へ移動</a>
-
 
   <header class="site-header">
     <div class="container nav-bar">
@@ -35,7 +50,7 @@
               <ul class="dropdown-list">
                 <li><a class="dropdown-link" href="./environments.html"><span class="dropdown-title">テスト環境と本番環境</span></a></li>
                 <li><a class="dropdown-link" href="./cost-billing.html"><span class="dropdown-title">料金・Billing</span></a></li>
-                <li><a class="dropdown-link" href="./closed-beta.html" aria-current="page"><span class="dropdown-title">Closed Beta の制限</span></a></li>
+                <li><a class="dropdown-link" href="./open-beta.html"><span class="dropdown-title">Open Beta について</span></a></li>
               </ul>
             </div>
           </li>
@@ -55,17 +70,18 @@
               ガイド <span class="nav-caret" aria-hidden="true">▼</span>
             </button>
             <div id="menu-guide" class="dropdown-panel" role="region" aria-label="ガイドサブメニュー">
-              <ul class="dropdown-list">
+                            <ul class="dropdown-list">
                 <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
-                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順</span></a></li>
-                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">テスト環境の接続設定</span></a></li>
-                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証方法（準備中）</span></a></li>
+                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順（AI Studio）</span></a></li>
+                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証ガイド（Vertex AI）</span></a></li>
+                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">AI接続設定ガイド</span></a></li>
+                <li><a class="dropdown-link" href="./update.html"><span class="dropdown-title">更新履歴</span></a></li>
                 <li><a class="dropdown-link" href="./faq.html"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
               </ul>
             </div>
           </li>
         </ul>
-        <a class="nav-cta" href="./download.html">入手・提供状況について</a>
+        <a class="nav-cta" href="./download.html">ダウンロード・参加案内</a>
       </nav>
       <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">メニュー ☰</button>
     </div>
@@ -78,7 +94,7 @@
           <ul id="mob-env" class="mobile-sub-list">
             <li><a href="./environments.html">テスト環境と本番環境</a></li>
             <li><a href="./cost-billing.html">料金・Billing</a></li>
-            <li><a href="./closed-beta.html" aria-current="page">Closed Beta の制限</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
           </ul>
         </li>
         <li>
@@ -90,25 +106,26 @@
         </li>
         <li>
           <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
-          <ul id="mob-guide" class="mobile-sub-list">
+                    <ul id="mob-guide" class="mobile-sub-list">
             <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./api-key.html">APIキー取得手順</a></li>
-            <li><a href="./test-connection-settings.html">テスト環境の接続設定</a></li>
-            <li><a href="./adc-guide.html">ADC認証方法（準備中）</a></li>
+            <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
+            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
+            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
             <li><a href="./faq.html">よくある質問（FAQ）</a></li>
           </ul>
         </li>
-        <li><a class="mobile-nav-link" href="./download.html">入手・提供状況について</a></li>
+        <li><a class="mobile-nav-link" href="./download.html">ダウンロード・参加案内</a></li>
       </ul>
     </div>
   </header>
 
   <section class="page-banner">
     <div class="container">
-      <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ 環境・費用 ／ Closed Beta の制限</div>
-      <h1>現在の Closed Beta（v2.0.0-beta.1）における制限事項</h1>
+      <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ <a href="./open-beta.html">Open Beta について</a> ／ Closed Beta の記録</div>
+      <h1>Closed Beta（v2.0.0-beta.1）時点の記録（履歴保全）</h1>
       <p class="page-banner-lead">
-        Closed Beta（First Wave）は現在、開始に向けた準備段階です。個別説明・明示的な同意取得・個別配布・正式な開始通知の完了後、一部機能および利用範囲を制限したうえで技術評価を行う位置付けであり、将来の公開時に変更・見直しを行う前提として以下のルールが適用されます。
+        このページは、Open Beta 移行前の Closed Beta（First Wave / <code>v2.0.0-beta.1</code>）で適用していた制限事項の履歴記録です。
       </p>
     </div>
   </section>
@@ -119,7 +136,7 @@
         このページの目次 <span>▼</span>
       </button>
       <div id="sidebar-body" class="sidebar-body">
-        <p class="sidebar-heading">Closed Beta の制限</p>
+        <p class="sidebar-heading">Closed Beta の記録</p>
         <ul class="sidebar-nav-list">
           <li><a href="#scope">1. 参加対象と環境限定</a></li>
           <li><a href="#prohibited">2. 全期間厳守の禁止事項</a></li>
@@ -131,24 +148,30 @@
     </aside>
 
     <main id="main-content" class="detail-main">
+      <div class="callout callout-warn" style="margin:0;">
+        <strong class="callout-title">このページは過去の Closed Beta（v2.0.0-beta.1）の履歴記録です</strong>
+        Closed Beta の案内は終了しています。最新の Open Beta（<code>v2.1.0-beta.1</code>）における参加条件・環境区分・ダウンロード方法は、以下の現行ページをご参照ください。<br>
+        → <a href="./open-beta.html"><strong>Open Beta について（現行）</strong></a> ／ <a href="./download.html"><strong>ダウンロード・参加案内（現行）</strong></a>
+      </div>
+
       <section id="scope" class="detail-card">
-        <h2>1. Closed Beta（First Wave）の限定範囲</h2>
+        <h2>1. Closed Beta（First Wave）の限定範囲（当時の記録）</h2>
         <ul>
-          <li><strong>対象者・年齢条件</strong>：運営元から個別に招待された <strong>満18歳以上の成人医師本人</strong> に限ります（18歳未満による利用および 18歳未満への再配布は全面禁止）。</li>
-          <li><strong>利用可能な接続環境</strong>：MeSA の <strong><code>TEST - AI Studio</code>（Google AI Studio / BYOK）のみ</strong> です。本番想定の <code>PRODUCTION - Vertex AI (Tokyo)</code> は現在利用対象外（禁止）です。</li>
-          <li><strong>将来の公開について</strong>：Open Beta への移行可否やその際の条件は、First Wave の評価結果等を踏まえ別途判断します。</li>
+          <li><strong>対象者・年齢条件</strong>：運営元から個別に招待された <strong>満18歳以上の成人医師本人</strong> に限定（18歳未満による利用および再配布は禁止）。</li>
+          <li><strong>利用可能な接続環境</strong>：当時の位置づけとして <strong><code>TEST - AI Studio</code>（Google AI Studio / BYOK）のみ</strong> を対象とし、Vertex AI は対象外としていました。</li>
+          <li><strong>現在との違い</strong>：現行 Open Beta（<code>v2.1.0-beta.1</code>）での利用条件は <a href="./open-beta.html">Open Beta について</a> をご覧ください。</li>
         </ul>
       </section>
 
       <section id="prohibited" class="detail-card">
-        <h2>2. 全期間適用される禁止事項</h2>
+        <h2>2. 全期間適用されていた禁止事項（当時の記録）</h2>
         <div class="callout callout-danger">
-          <strong class="callout-title">有料枠（Paid）利用時・医師確認後を含め例外はありません</strong>
+          <strong class="callout-title">有料枠（Paid）利用時・医師確認後を含め例外なし</strong>
           <ul>
-            <li><strong>実患者データの入力・送信禁止</strong>：実在患者の音声、氏名、ID、病歴、検査値、処方内容、および加工・匿名化・変調した患者由来データの使用は禁止します。</li>
-            <li><strong>第三者肉声の全面禁止</strong>：同僚医師・職員・家族を含む第三者の生身の肉声は、本人の同意の有無を問わず禁止します。</li>
-            <li><strong>プロンプト・補助辞書への機密記載禁止</strong>：音声と同様に Google へテキスト送信されるため、個人情報や院内機密を記載しないでください。</li>
-            <li><strong>実診療・電子カルテ転記の全面禁止</strong>：臨床判断や診断・処方に使用せず、電子カルテ・診療録へ転記しないでください。</li>
+            <li><strong>実患者データの入力・送信禁止</strong>：実在患者の音声、氏名、ID、病歴、検査値、処方内容、および加工・匿名化・変調した患者由来データの使用は禁止。</li>
+            <li><strong>第三者肉声の全面禁止</strong>：同僚医師・職員・家族を含む第三者の生身の肉声は、本人の同意の有無を問わず禁止。</li>
+            <li><strong>プロンプト・補助辞書への機密記載禁止</strong>：音声と同様に Google へテキスト送信されるため、個人情報や院内機密の記載を禁止。</li>
+            <li><strong>実診療・電子カルテ転記の全面禁止</strong>：臨床判断や診断・処方に使用せず、電子カルテ・診療録へ転記しないこと。</li>
           </ul>
         </div>
       </section>
@@ -184,15 +207,15 @@
         <h2>4. AI 出力の限界と画面上の非監視前提</h2>
         <ul>
           <li>生成される SOAP ドラフトは統計的補完結果であり、聞き間違い、情報欠落、ハルシネーションが含まれ得るため正確性を保証しません。</li>
-          <li>MeSA 自身で録音した通常のテスト用音声送信時には事前モーダル確認は表示されず、開発者が送信内容を事前監視する仕組みもありません。送信直前にご自身で非 PHI・完全架空を確認してください。</li>
+          <li>MeSA 自身で録音した通常のテスト用音声送信時には事前モーダル確認は表示されず、開発者が送信内容を事前監視する仕組みもありません。</li>
         </ul>
       </section>
 
       <section id="unconfirmed" class="detail-card">
         <h2>5. 医療機器該当性・ガイドライン・Google 規約の未確定事項</h2>
         <ul>
-          <li><strong>医療機器該当性（SaMD）</strong>：薬機法上の承認・認証・届出は取得しておらず、公的機関への相談未実施のため該当性自体も未確定です（非臨床利用に限定する理由は安全設計方針と利用規約によるものです）。</li>
-          <li><strong>3省2ガイドライン・Google 規約（Case C 評価）</strong>：3省2ガイドラインへの包括適合や、Google の <code>Use Restrictions</code>・年齢要件・<code>professional or business purposes</code>・<code>Google APIs Terms §9(c)</code>・Vertex AI の Section 20(e) 解釈はいずれも未確定事項として管理しています。最新規約は利用者自身でもご確認ください。</li>
+          <li><strong>医療機器該当性（SaMD）</strong>：薬機法上の承認・認証・届出は取得しておらず、公的機関への相談未実施のため該当性自体も未確定です。</li>
+          <li><strong>3省2ガイドライン・Google 規約</strong>：3省2ガイドラインへの包括適合や Google 各規約の個別解釈・個別承認は取得していません（現行の位置づけは <a href="./open-beta.html">Open Beta について</a> および <a href="./guidelines.html">3省2ガイドラインへの対応方針</a> をご参照ください）。</li>
         </ul>
       </section>
     </main>
@@ -203,7 +226,7 @@
       <div class="footer-grid">
         <div>
           <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
-          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Closed Beta First Wave 開始準備中）。</p>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.0-beta.1</code>）。</p>
         </div>
         <div>
           <h2 class="footer-heading">製品・安全性</h2>
@@ -219,22 +242,23 @@
           <ul class="footer-links">
             <li><a href="./environments.html">テスト環境と本番環境</a></li>
             <li><a href="./cost-billing.html">料金・Billing</a></li>
-            <li><a href="./closed-beta.html">Closed Beta の制限</a></li>
-            <li><a href="./download.html">入手・提供状況について</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
+            <li><a href="./download.html">ダウンロード・参加案内</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="footer-heading">ガイド</h2>
-          <ul class="footer-links">
+          <h2 class="footer-heading">ガイド・記録</h2>
+                    <ul class="footer-links">
             <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./api-key.html">APIキー取得手順</a></li>
-            <li><a href="./test-connection-settings.html">テスト環境の接続設定</a></li>
-            <li><a href="./adc-guide.html">ADC認証方法（準備中）</a></li>
+            <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
+            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
+            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
             <li><a href="./faq.html">よくある質問（FAQ）</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>docs/USER_TERMS_AND_DISCLAIMER.md</code>・<code>docs/CLOSED_BETA_GUIDE.md</code>・<code>docs/CASE_C_PUBLIC_SUMMARY.md</code> 等）をご参照ください。</div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第15版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第18版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>

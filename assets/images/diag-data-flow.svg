@@ -12,7 +12,7 @@
   <rect x="36" y="78" width="308" height="82" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
   <text x="48" y="99" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" font-weight="bold" fill="#0f2942">1. アプリ管理フォルダ（平文保存あり）</text>
   <text x="48" y="120" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.5" fill="#475569">• 録音 WAV（MeSA独自署名データ付）</text>
-  <text x="48" y="139" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.5" fill="#475569">• 送信用一時 OGG・指示文・辞書・ログ</text>
+  <text x="48" y="139" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.5" fill="#475569">• 一時 OGG・設定・指示文・辞書・ログ</text>
 
   <rect x="36" y="172" width="308" height="66" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
   <text x="48" y="194" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">2. 暗号化接続設定（Windows DPAPI）</text>
@@ -29,7 +29,7 @@
   <rect x="382" y="34" width="276" height="164" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
   <text x="396" y="58" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="13" font-weight="bold" fill="#92400e">明示送信時のみ TLS/HTTPS 送信 ▶</text>
   <text x="396" y="82" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" fill="#334155">• 圧縮音声（Ogg Opus バイナリ）</text>
-  <text x="396" y="103" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" fill="#334155">• 固定システム指示＋ユーザー指示文</text>
+  <text x="396" y="103" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" fill="#334155">• 固定システム指示＋ユーザー指示（分離）</text>
   <text x="396" y="124" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" fill="#334155">• 有効な専門用語辞書テキスト</text>
   <text x="396" y="145" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" fill="#334155">• 生成設定・認証情報（ヘッダ）</text>
   <text x="396" y="176" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.5" font-weight="bold" fill="#b45309">※開発者の中継サーバは経由しません</text>
@@ -73,5 +73,5 @@
   <text x="708" y="288" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.5" font-weight="bold" fill="#065f46">Vertex AI（GCP｜テスト／本番）</text>
   <text x="708" y="307" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11" fill="#047857">• モデル学習不使用・国内リージョン指定可</text>
   <text x="708" y="325" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11" fill="#047857">• ZDRやキャッシュ・監視免除は要契約確認</text>
-  <text x="708" y="343" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11" fill="#047857">• 本番は国内限定のみ許可（CB対象外）</text>
+  <text x="708" y="343" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11" fill="#047857">• 本番は東京・大阪リージョン限定</text>
 </svg>

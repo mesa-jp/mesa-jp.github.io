@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja" data-nav-mode="c">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open Beta（v2.1.0-beta.1）について｜MeSA</title>
+  <meta name="description" content="MeSA v2.1.0-beta.1 Open Beta の対象者、初回同意フロー、テスト環境と本番環境（東京・大阪 Vertex AI）の使い分け、安全利用6条件、元音声削除仕様と照合義務をまとめています。">
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:site_name" content="MeSA（Medical SOAP Assistant）">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="Open Beta（v2.1.0-beta.1）について｜MeSA">
+  <meta property="og:description" content="MeSA v2.1.0-beta.1 Open Beta の対象者、初回同意フロー、テスト環境と本番環境（東京・大阪 Vertex AI）の使い分け、安全利用6条件、元音声削除仕様と照合義務をまとめています。">
+  <meta property="og:url" content="https://mesa-jp.github.io/open-beta.html">
+  <meta property="og:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MeSA（Medical SOAP Assistant）Windows 用診療記録下書き支援アプリ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Open Beta（v2.1.0-beta.1）について｜MeSA">
+  <meta name="twitter:description" content="MeSA v2.1.0-beta.1 Open Beta の対象者、初回同意フロー、テスト環境と本番環境（東京・大阪 Vertex AI）の使い分け、安全利用6条件、元音声削除仕様と照合義務をまとめています。">
+  <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
+  <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
+  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.0-beta.1">
+  <script src="./assets/js/nav.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="./index.html">
+        <img class="brand-logo" src="./assets/images/mesa-icon.png" alt="" width="38" height="38">
+        <span class="brand-text-group">
+          <span class="brand-name">MeSA</span>
+          <span class="brand-sub">Medical SOAP Assistant</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="メインナビゲーション">
+        <ul class="nav-list">
+          <li class="nav-item"><a class="nav-link" href="./index.html">製品紹介</a></li>
+          <li class="nav-item"><a class="nav-link" href="./how-it-works.html">仕組み</a></li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-env-cost">
+              環境・費用 <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-env-cost" class="dropdown-panel" role="region" aria-label="環境・費用サブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./environments.html"><span class="dropdown-title">テスト環境と本番環境</span></a></li>
+                <li><a class="dropdown-link" href="./cost-billing.html"><span class="dropdown-title">料金・Billing</span></a></li>
+                <li><a class="dropdown-link" href="./open-beta.html" aria-current="page"><span class="dropdown-title">Open Beta について</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-safety">
+              安全性・責任 <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-safety" class="dropdown-panel" role="region" aria-label="安全性・責任サブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./safety-privacy.html"><span class="dropdown-title">データ保護と利用者の責任</span></a></li>
+                <li><a class="dropdown-link" href="./guidelines.html"><span class="dropdown-title">3省2ガイドラインへの対応方針</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-guide">
+              ガイド <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-guide" class="dropdown-panel" role="region" aria-label="ガイドサブメニュー">
+                            <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
+                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順（AI Studio）</span></a></li>
+                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証ガイド（Vertex AI）</span></a></li>
+                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">AI接続設定ガイド</span></a></li>
+                <li><a class="dropdown-link" href="./update.html"><span class="dropdown-title">更新履歴</span></a></li>
+                <li><a class="dropdown-link" href="./faq.html"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+        <a class="nav-cta" href="./download.html">ダウンロード・参加案内</a>
+      </nav>
+
+      <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">
+        メニュー ☰
+      </button>
+    </div>
+
+    <div id="mobile-nav-drawer" class="nav-mobile-drawer" role="region" aria-label="モバイルメニュー">
+      <ul class="mobile-nav-list">
+        <li><a class="mobile-nav-link" href="./index.html">製品紹介</a></li>
+        <li><a class="mobile-nav-link" href="./how-it-works.html">仕組み</a></li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-env">環境・費用 <span>＋</span></button>
+          <ul id="mob-env" class="mobile-sub-list">
+            <li><a href="./environments.html">テスト環境と本番環境</a></li>
+            <li><a href="./cost-billing.html">料金・Billing</a></li>
+            <li><a href="./open-beta.html" aria-current="page">Open Beta について</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-safety">安全性・責任 <span>＋</span></button>
+          <ul id="mob-safety" class="mobile-sub-list">
+            <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
+            <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
+                    <ul id="mob-guide" class="mobile-sub-list">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
+            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
+            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          </ul>
+        </li>
+        <li><a class="mobile-nav-link" href="./download.html">ダウンロード・参加案内</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ 環境・費用 ／ Open Beta について</div>
+      <h1>MeSA Open Beta（v2.1.0-beta.1）のご案内</h1>
+      <p class="page-banner-lead">
+        診察会話等の音声から SOAP 形式の診療記録下書き作成を支援する Windows デスクトップアプリ「MeSA」の Open Beta 版について、位置づけ、動作モードの使い分け、安全利用条件、およびご利用開始までの流れをまとめています。
+      </p>
+    </div>
+  </section>
+
+  <div class="detail-shell has-sidebar">
+    <aside class="detail-sidebar" aria-label="ページ内セクション">
+      <button type="button" id="sidebar-mobile-toggle" class="sidebar-mobile-toggle" aria-expanded="false" aria-controls="sidebar-body">
+        このページの目次 <span>▼</span>
+      </button>
+      <div id="sidebar-body" class="sidebar-body">
+        <p class="sidebar-heading">Open Beta 案内</p>
+        <ul class="sidebar-nav-list">
+          <li><a href="#overview">1. 位置づけと対象利用者</a></li>
+          <li><a href="#modes">2. テスト環境と本番環境</a></li>
+          <li><a href="#conditions">3. 安全利用 6 条件と確認義務</a></li>
+          <li><a href="#consent">4. 初回同意と利用開始手順</a></li>
+          <li><a href="#risks">5. 留保・未確定事項・連絡先</a></li>
+        </ul>
+        <p class="sidebar-heading" style="margin-top: 1.1rem;">関連ページ</p>
+        <ul class="sidebar-nav-list">
+          <li><a href="./download.html">ダウンロード・参加案内</a></li>
+          <li><a href="./environments.html">環境比較の詳細</a></li>
+          <li><a href="./adc-guide.html">ADC認証ガイド</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main id="main-content" class="detail-main">
+      <div class="callout callout-warn" style="margin:0;">
+        <strong class="callout-title">医療機器ではなく、内容の正確性も保証されません</strong>
+        MeSA は診療記録の下書き作成を補助する事務補助ツールであり、診断・治療方針・処方の決定や医学的判断の代替には使用できません。薬機法上のプログラム医療機器（SaMD）の承認や公的な非該当判断は取得しておらず、Google 社からの個別承認・非学習保証も取得していません。
+      </div>
+
+      <section id="overview" class="detail-card">
+        <h2>1. Open Beta 版の位置づけと対象利用者</h2>
+        <ul>
+          <li><strong>対象バージョン</strong>：MeSA Open Beta <code>v2.1.0-beta.1</code>（MIT License / <code>Copyright (c) 2026 MZCMYK</code>、現状有姿提供）</li>
+          <li><strong>想定利用者</strong>：日本の医師免許を有する成人（満 18 歳以上）の医師による、業務および技術検証での利用を想定しています（※Google 側規約上の年齢・業務目的要件を自動的に満たすとは断定しないため、ご自身でもご確認ください）。</li>
+          <li><strong>β版としての前提</strong>：Open Beta 段階のプレリリース版であり、モデル更新や外部 API 仕様変更・想定外の不具合により挙動が変わる場合があります。不具合や違和感があった場合は使用を控え、必要に応じてフィードバックをお寄せください。</li>
+        </ul>
+      </section>
+
+      <section id="modes" class="detail-card">
+        <h2>2. テスト環境と本番環境の厳格な使い分け</h2>
+        <p>
+          Open Beta 版では、用途に応じてアプリ内の<strong>「テスト環境」</strong>と<strong>「本番環境」</strong>を切り替えて使用します。環境ごとに接続先と入力できるデータが厳しく異なります。
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>動作モード</th>
+                <th>利用できる接続先</th>
+                <th>入力できる音声・データ</th>
+                <th>実診療での利用可否</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-test">テスト環境</span><br>（実験・プロンプト検証）</td>
+                <td><strong>Google AI Studio</strong>（API キー）<br>または <strong>Vertex AI</strong>（ADC 認証 / <code>global</code> 等も可）</td>
+                <td><strong>100% 架空のシナリオ・模擬会話・合成音声等のみ</strong><br>（※実患者情報・要配慮個人情報・無承諾の第三者肉声は厳禁）</td>
+                <td><strong>不可（非臨床検証専用）</strong></td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-prod">本番環境</span><br>（Vertex AI 国内限定）</td>
+                <td><strong>Google Cloud Vertex AI のみ</strong><br>（※<strong>東京 <code>asia-northeast1</code> ／ 大阪 <code>asia-northeast2</code></strong> にアプリ側で限定）</td>
+                <td>医師の業務としての診察関連音声・口述メモ<br>（※下記「安全利用 6 条件」および所属機関規程の遵守が前提）</td>
+                <td><strong>下書き作成の事務的補助として利用可</strong><br>（※診断・治療判断の代替は不可）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-bottom:0;">
+          ※大阪リージョン（<code>asia-northeast2</code>）では時期により一部モデルが提供されていない場合があります。また、新規プロファイル作成時の既定モデルは <code>gemini-3.8-flash</code> ですが、接続先と時期に応じて設定画面から他の確認済みモデルへ切り替えられます（詳細は <a href="./environments.html">テスト環境と本番環境 →</a>）。
+        </p>
+      </section>
+
+      <section id="conditions" class="detail-card">
+        <h2>3. 安全利用 6 条件と元音声削除仕様</h2>
+        <p>同梱の利用規約（第15版）では、安全な運用のため次の <strong>6 条件</strong> を定めています。</p>
+        <ol class="checklist-steps">
+          <li>実患者情報・要配慮個人情報の不適切な入力を行わないこと（テスト環境への実データ入力禁止・国内リージョン外送信禁止）。</li>
+          <li>診断・治療方針の決定・処方・医療判断の代替には使用しないこと。</li>
+          <li>生成結果をそのまま採用せず、<strong>医師ご自身の認識・記憶・手元メモ等と照合して確認・修正</strong>し、AI を理由に確認を省略しないこと。</li>
+          <li>AI 出力には聞き間違い・欠落・未発話事項の補完・話者取り違え・曖昧箇所の誤認等が生じ得る限界と残余リスクを理解し受容すること。</li>
+          <li>API キー・課金・ADC 認証・リージョン・利用端末および外部 AI サービスの規約確認を自己責任で管理すること。</li>
+          <li>関係法令（個人情報保護法・医師法・医療法・薬機法等）および Google の適用規約・禁止用途に反する利用を行わないこと。</li>
+        </ol>
+
+        <div class="callout callout-warn" style="margin:0.85rem 0 0;">
+          <strong class="callout-title">通常送信後の元音声自動削除と確認方法について</strong>
+          MeSA はプライバシー保護のため、通常送信（「選択した音声を送信」）で SOAP 下書きが画面へ正常に表示された直後に、<strong>元の録音 WAV ファイルの自動削除を試行</strong>します（削除後はアプリから聞き直せません）。そのため確認は<strong>「元の音声を聞き直す」のではなく「診察時のご自身の記憶・メモと照合する」</strong>前提で運用してください。検証用に音声を残したい場合のみ、テスト環境の「音声を残して送信 (SOAP検証用)」を使用し、完全架空データであることを必ずご確認ください。
+        </div>
+      </section>
+
+      <section id="consent" class="detail-card">
+        <h2>4. 初回起動時の規約同意と利用開始の流れ</h2>
+        <ol class="checklist-steps">
+          <li><strong>ダウンロードと展開</strong>：<a href="./download.html">ダウンロード・参加案内</a> から ZIP を取得して SHA-256 を確認し、日本語や空白を含まないフォルダ（例：<code>C:\MeSA\</code>）に展開します。</li>
+          <li><strong>初回起動時の利用規約確認（第15版）</strong>：<code>MeSA.exe</code> を起動すると利用規約全文画面が表示されます。内容を確認して同意チェックを入れて利用開始してください（同意しない場合はそのまま安全に終了し、個人情報等は外部へ送信されません）。同意後はメイン画面左下のリンクからいつでも再確認できます。</li>
+          <li><strong>マイク設定・AI 接続設定</strong>：テスト環境で試す場合は <a href="./api-key.html">APIキー取得手順</a>、本番環境や Vertex AI を使う場合は <a href="./adc-guide.html">ADC認証ガイド</a> を参考に <a href="./test-connection-settings.html">AI接続設定ガイド</a> で接続テストを実施します。</li>
+          <li><strong>テスト環境での動作確認後に本番利用を検討</strong>：まずは完全架空・合成音声等を使ってテスト環境でプロンプト形式や動作感を確認してから、所属機関の方針に照らして本番環境の利用可否をご判断ください。</li>
+        </ol>
+        <figure class="visual-card" style="margin:0.85rem 0 0; max-width:680px;">
+          <a class="figure-zoom" href="./assets/images/mesa-terms-consent.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/images/mesa-terms-consent.jpg" alt="MeSA 初回起動時の利用規約および免責事項（第15版）確認・同意画面">
+          </a>
+          <figcaption>初回起動時の利用規約確認画面（第15版）：全文を確認のうえ同意チェックを入れ、「同意して利用を開始する」をクリックします。<span class="zoom-note">（<a href="./assets/images/mesa-terms-consent.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
+        </figure>
+      </section>
+
+      <section id="risks" class="detail-card">
+        <h2>5. 留保・未確定事項・フィードバック連絡先</h2>
+        <ul>
+          <li><strong>Google 規約解釈の不確実性</strong>：Google Cloud Service Specific Terms の医療制限条項（Section 20(e) 等）や Google AI Studio の利用制限に関し、MeSA の特定利用形態が許容されるかについて Google からの個別承認は取得していません。また規約に禁止事項を定めることのみで Google 規約上問題となり得る利用が自動許容されるわけではありません。</li>
+          <li><strong>完全ゼロ保持の非成立</strong>：AI Studio 無料枠は製品改善（学習）・人手レビュー対象です。有料枠や Vertex AI でも、不正利用監視ログ・新規プロジェクト Logs 既定設定・暗黙キャッシュ等により完全なゼロ保持にはならない場合があります（詳細は <a href="./safety-privacy.html">データ保護と利用者の責任 →</a>）。</li>
+          <li><strong>不具合連絡・フィードバック先（非 PHI 限定）</strong>：<code>mzcmyk@gmail.com</code><br>※ご連絡の際は、<strong>実患者の氏名・ID・音声（WAV/OGG）・SOAP 本文・API キー・認証ファイル（JSON）を絶対に含めないでください</strong>（ログ共有時も事前に機微情報が含まれないことを目視でご確認ください）。</li>
+        </ul>
+        <p style="margin-bottom:0; font-size:0.9rem; color:var(--text-muted);">
+          過去の履歴参考：募集・準備段階として位置づけていた Closed Beta（<code>v2.0.0-beta.1</code>）の記録は <a href="./closed-beta.html">Closed Beta の記録（履歴）</a> に保全しています。
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.0-beta.1</code>）。</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">製品・安全性</h2>
+          <ul class="footer-links">
+            <li><a href="./index.html">製品紹介</a></li>
+            <li><a href="./how-it-works.html">仕組み</a></li>
+            <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
+            <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">環境・費用・提供</h2>
+          <ul class="footer-links">
+            <li><a href="./environments.html">テスト環境と本番環境</a></li>
+            <li><a href="./cost-billing.html">料金・Billing</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
+            <li><a href="./download.html">ダウンロード・参加案内</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">ガイド・記録</h2>
+                    <ul class="footer-links">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
+            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
+            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第15版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第18版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
+    </div>
+  </footer>
+</body>
+</html>

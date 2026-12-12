@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 282" role="img" aria-labelledby="env-title env-desc">
-  <title id="env-title">MeSA テスト環境と将来の本番環境構想の違い</title>
-  <desc id="env-desc">Google AI StudioとVertex AIの両方・検証用音声保持機能が使えるテスト環境と、AI Studioを禁止し国内限定Vertex AIと挿入後・終了時の音声削除試行設計を備えた将来構想の本番環境との比較図</desc>
+  <title id="env-title">MeSA テスト環境と本番環境の違い</title>
+  <desc id="env-desc">Google AI StudioとVertex AIの両方・検証用音声保持機能が使えるテスト環境と、AI Studioを禁止し国内限定Vertex AIと挿入後・終了時の音声削除試行設計を備えた本番環境との比較図</desc>
   <rect width="960" height="282" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
 
   <!-- Left: テスト環境 -->
@@ -22,10 +22,10 @@
   <rect x="492" y="24" width="444" height="234" rx="10" fill="#ffffff" stroke="#047857" stroke-width="2.5"/>
   <rect x="492" y="24" width="444" height="46" rx="10" fill="#dcfce7"/>
   <rect x="492" y="56" width="444" height="14" fill="#dcfce7"/>
-  <text x="512" y="53" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="14.5" font-weight="bold" fill="#064e3b">将来の本番環境構想（Vertex AI・国内限定）</text>
+  <text x="512" y="53" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="14.5" font-weight="bold" fill="#064e3b">本番環境（Vertex AI・国内リージョン限定）</text>
 
   <text x="512" y="96" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" font-weight="bold" fill="#0f2942">• AI Studio は使用禁止（Vertex AI のみ許可）</text>
-  <text x="512" y="120" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" fill="#334155">• 非学習契約前提＋東京・大阪限定（CB対象外）</text>
+  <text x="512" y="120" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" fill="#334155">• 非学習契約前提＋東京・大阪リージョン限定</text>
   <text x="512" y="144" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" fill="#334155">• 音声保持機能なし（挿入後・終了時に削除試行）</text>
 
   <rect x="512" y="168" width="404" height="72" rx="6" fill="#fffbeb" stroke="#f59e0b"/>

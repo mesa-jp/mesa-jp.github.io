@@ -1,48 +1,52 @@
 # MeSA（Medical SOAP Assistant）製品紹介・ガイドサイト
 
-**Medical SOAP Assistant（`MeSA`）** の製品概要、設計思想、環境・費用、安全性方針、および利用ガイドをまとめた静的 Web サイトです。
+**Medical SOAP Assistant（`MeSA`）** の製品概要、設計思想、環境・費用、安全利用条件・データ保護方針、および導入・認証ガイドをまとめた公式製品 Web サイトです。
 
-- **公開予定 URL（GitHub Pages）**: `https://mesa-jp.github.io/`
-- **現在の提供状況**: **Closed Beta First Wave 開始準備中｜一般公開時期未定**（`v2.0.0-beta.1`）
+- **公開 URL（GitHub Pages）**: `https://mesa-jp.github.io/`
+- **現在の公開段階**: **Open Beta（`v2.1.0-beta.1`）**
 
 > [!NOTE]
-> このリポジトリは **製品紹介・説明用 Web サイト専用** です。MeSA 本体のソースコード、実行バイナリ、Closed Beta 配布 ZIP はこのリポジトリには含まれません。また、Web サイトの公開をもって Closed Beta の開始許可や一般ダウンロードの開始を意味するものではありません。
+> このリポジトリは **製品紹介・ガイド用の静的 Web サイト専用** です。MeSA 本体のソースコードやビルド済み配布 ZIP ファイル自体は本リポジトリに含まれません（入手案内は `download.html` をご参照ください）。
 
 ---
 
 ## MeSA とは
 
-MeSA は、録音音声を中継サーバーを介さず Google Gemini API へ直接送信し、SOAP 形式の下書き作成を支援するスタンドアローン型 Windows デスクトップアプリケーションです。
+MeSA は、録音した診察会話などの音声を PC 内に一時保存し、開発元の中継サーバーを介さず Google Gemini API（Google AI Studio / Google Cloud Vertex AI）へ直接送信して SOAP 形式の診療記録下書き作成を支援する、スタンドアローン型 Windows デスクトップアプリケーションです。
 
-- **非医療機器（診断・治療目的ではない作成補助ツール）**: 生成された文章には誤認や欠落が含まれる可能性があるため、必ず利用者（医師等）が内容を確認・推敲したうえで運用してください。
-- **現在の利用範囲**: 開始準備中の Closed Beta First Wave では、完全架空データを用いたテスト環境（`TEST - AI Studio`）のみを対象としています。本番環境構想（Vertex AI 国内リージョン＋ADC 認証）は将来段階向けの設計です。
+- **非医療機器（事務補助ツール）**: 診断・治療方針・処方の決定や医学的判断の代替には使用できません。薬機法上のプログラム医療機器（SaMD）の承認や公的な非該当判断、Google 社からの個別承認は取得していません。生成結果には誤りや欠落が含まれ得るため、必ず医師ご自身の認識・記憶・手元メモ等と照合し確認・修正のうえご使用ください。
+- **2 つの動作環境**:
+  - **テスト環境（試用・プロンプト検証用）**: Google AI Studio（API キー）または Vertex AI（ADC 認証）を利用可能。**100% 架空の模擬・合成音声専用**（実患者情報・要配慮個人情報は厳禁）。
+  - **本番環境（国内 Vertex AI 限定）**: Google Cloud Vertex AI の国内リージョン（東京 `asia-northeast1`／大阪 `asia-northeast2`）にアプリ側で限定。安全利用 6 条件（利用規約 第15版）および所属機関規程のもとで診察記録下書き作成の事務的補助として利用可能です。
 
 ---
 
-## ページ構成（全 13 ページ）
+## ページ構成（全 15 ページ）
+
+### メイン・案内・安全性・ガイド（14 ページ）
 
 | 分類 | ファイル | 内容 |
 |---|---|---|
-| 製品紹介 | `index.html` | 製品概要・特徴・全体案内 |
-| 仕組み | `how-it-works.html` | 二層プロンプト・中継サーバー非経由・ライセンス整理・モデル仕様 |
-| 環境・費用 | `environments.html` | テスト環境と将来本番環境の違い・バナーでの見分け方 |
-| 環境・費用 | `cost-billing.html` | 費用構造・公式単価・1 回あたり試算 |
-| 環境・費用 | `closed-beta.html` | 現行 Closed Beta（`v2.0.0-beta.1`）の利用条件・禁止事項・未確定事項 |
-| 安全性・責任 | `safety-privacy.html` | 直接接続の利点と責任分界・データ保護・削除仕様 |
-| 安全性・責任 | `guidelines.html` | 3省2ガイドラインへの対応方針・技術仕様・利用者側確認事項 |
-| ガイド | `basic-guide.html` | 初期設定の流れ・メイン画面・各種設定画面の概要 |
-| ガイド | `api-key.html` | Google AI Studio での API キー取得手順 |
-| ガイド | `test-connection-settings.html` | MeSA テスト環境（`TEST - AI Studio`）の接続設定手順 |
-| ガイド | `adc-guide.html` | Vertex AI / ADC 認証手順（現在準備中・今後の展開予告） |
-| ガイド | `faq.html` | よくある質問（FAQ） |
-| 提供状況 | `download.html` | 現行バージョン（`v2.0.0-beta.1`）の提供ステータス（一般公開時期未定） |
+| 製品紹介 | `index.html` | 製品概要・特徴・段階的導入案内・安全利用の位置づけ |
+| 仕組み | `how-it-works.html` | 二層プロンプト・中継サーバー非経由・元音声削除意図・モデル/エラー仕様 |
+| 環境・費用 | `environments.html` | テスト環境と本番環境（東京・大阪限定）の機能・制約・バナー見分け方 |
+| 環境・費用 | `cost-billing.html` | MIT License の無償性と Google 公式単価（2026-12 時点）に基づく料金試算 |
+| 環境・費用 | `open-beta.html` | Open Beta（`v2.1.0-beta.1`）の対象範囲・安全利用 6 条件・初回同意・残余リスク |
+| 安全性・責任 | `safety-privacy.html` | 直接接続の責任分界・端末内 4 領域・Google 保持条件（第18版準拠）・削除限界 |
+| 安全性・責任 | `guidelines.html` | 3省2ガイドライン（厚労省 第7.0版／総務省・経産省 第2.0版）への対応状況 |
+| ガイド | `basic-guide.html` | 導入ステップ・メイン画面の見方・マイク/AI接続/プロンプト/補助辞書設定 |
+| ガイド | `api-key.html` | Google AI Studio での API キー取得手順（実画面ガイド・テスト環境用） |
+| ガイド | `adc-guide.html` | Google Cloud 準備・予算アラート・Agent Platform API・gcloud CLI・ADC 認証ガイド |
+| ガイド | `test-connection-settings.html` | AI 接続プロファイル設定・モデル選択・登録有効化・503/ADC 失効エラー対処 |
+| ガイド | `update.html` | 更新履歴（`v2.1.0-beta.1` Open Beta 改訂内容を含む） |
+| ガイド | `faq.html` | よくある質問（初回同意・元音声削除後の照合・混雑/ADCエラー・連絡先等） |
+| 参加・入手 | `download.html` | Open Beta（`v2.1.0-beta.1`）配布パッケージ構成・SHA-256 確認・導入手順 |
 
----
+### 履歴アーカイブ（1 ページ）
 
-## 配布・一般公開の現在位置
-
-- **Closed Beta First Wave**: 所定の事前説明・明示的同意取得・個別配布・正式開始通知を経た対象者のみへ個別に ZIP を配布する前提で準備中です。
-- **一般ダウンロード／GitHub Releases**: 現時点では実施していません（一般公開時期未定）。
+| 分類 | ファイル | 内容 |
+|---|---|---|
+| 履歴アーカイブ | `closed-beta.html` | 募集・試験を終了した Closed Beta（`v2.0.0-beta.1`）の履歴記録（`noindex` 指定） |
 
 ---
 
@@ -54,16 +58,17 @@ MeSA は、録音音声を中継サーバーを介さず Google Gemini API へ�
 
 なお、公開リポジトリの閲覧・フォーク等については、GitHub 利用規約および GitHub のサービス機能に定められた条件が適用されます。
 
-Google AI Studio 等の第三者サービスの画面画像（`assets/images/ai-studio-step-*.jpg` 等）、名称、商標等に関する権利は、それぞれの権利者に帰属します。これらの掲載は操作手順等の説明を目的としたものであり、各権利者による公式な提供、承認、推奨、提携を意味するものではありません。
+Google AI Studio、Google Cloud Console、Google Cloud CLI インストーラー、Google ログイン等の第三者サービスの画面画像（`assets/images/ai-studio-step-*.jpg`・`assets/images/adc-*.jpg` 等）、名称、商標等に関する権利は、それぞれの権利者に帰属します。これらの掲載は操作手順等の説明を目的としたものであり、各権利者による公式な提供、承認、推奨、提携を意味するものではありません。
 
 ### MeSA 本体アプリケーション（別成果物）
 
-- MeSA アプリケーション本体（同梱される第三者製コンポーネントを除く）には **MIT License** を採用しています。
+- MeSA アプリケーション本体（同梱される第三者製コンポーネントを除く）には **MIT License**（同梱 `LICENSE.txt`）を採用しています。
 - 配布パッケージに同梱される第三者製ライブラリ・バイナリ（Python ランタイム・依存パッケージ・Opus 関連 DLL 等）のライセンスは、配布パッケージ内の `THIRD_PARTY_NOTICES.md` および `licenses/` にて区分して明示しています。本 Web サイトリポジトリの権利条件は、MeSA 本体ソフトウェアのライセンスとは別個に管理されます。
 
 ---
 
-## 連絡先・お問い合わせ
+## お問い合わせ（非 PHI 限定）
 
-- 現時点では、一般向けの公開問い合わせ窓口や Issue 受付はまだ開設していません。
-- Closed Beta 関係者は、配布時に別途ご案内した個別連絡先および運用ルールに従ってください。
+- **連絡先（非 PHI 限定）**: `mzcmyk@gmail.com`
+- ご連絡やログ・画面情報をご共有いただく際は、**実患者の氏名・ID・録音音声（WAV/OGG）・SOAP 本文・API キー・GCP 認証ファイル（JSON）・患者情報が映り込んだスクリーンショットを絶対に含めないでください**。
+- 本サイトおよび一次正本文書（配布同梱 `docs/USER_TERMS_AND_DISCLAIMER.md` 第15版・`docs/DATA_PRIVACY_AND_SECURITY_POLICY.md` 第18版）と記述に差異がある場合は、配布パッケージ同梱の一次文書を優先します。
