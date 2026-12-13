@@ -159,14 +159,14 @@
       </div>
     </section>
 
-    <!-- 2. Why MeSA & Sample -->
+    <!-- 2. Why MeSA -->
     <section class="home-section">
       <div class="container">
         <div class="section-header">
           <span class="section-kicker">Why MeSA</span>
           <h2 class="section-title">訪問診療・外来の記録負担を、シンプルな手元ツールで軽くする。</h2>
           <p class="section-lead">
-            クラウド型 SaaS の管理機能や月額費用の代わりに、医師の PC とご自身の Google API 環境を直接つなぐことで得られる実務上のメリットです。
+            日々の診察や訪問先での記録作成を無理なく効率化するための、4つの実務上の特徴です。
           </p>
         </div>
 
@@ -196,23 +196,23 @@
       <div class="container">
         <div class="section-header">
           <span class="section-kicker">Getting Started &amp; Safety</span>
-          <h2 class="section-title">まずはテスト環境から。用途に応じた 2 環境と安全利用の境界。</h2>
+          <h2 class="section-title">まずは無料のテスト環境から。用途に応じた 2 環境と安全利用の境界。</h2>
           <p class="section-lead">
-            最初から Google Cloud 本番設定まで構築する必要はありません。段階的に操作感を確かめてから本番利用をご判断いただけます。
+            まずは Google アカウントだけで数分から無料でお試しいただけます（テスト環境／架空音声専用）。診察など要配慮個人情報を扱う本番環境では、Vertex AI（国内限定）の設定と API 従量課金が必要になります。
           </p>
         </div>
 
         <div class="card-grid-2" style="margin-bottom:1.15rem;">
           <article class="surface-card env-card-test">
-            <span class="badge badge-test">Step 1｜まずはお試し（非臨床限定）</span>
+            <span class="badge badge-test">Step 1｜まずは無料でお試し（非臨床限定）</span>
             <h3>テスト環境（Google AI Studio）で動作確認</h3>
-            <p>無料の API キーを取得するだけで数分で試用できます。プロンプト形式や補助辞書の効き方をご自身の環境で確かめられます（<strong>100% 架空・模擬音声専用／実患者情報の入力は厳禁</strong>）。</p>
+            <p>普段お使いの Google アカウントで無料の API キーを取得するだけで、数分で SOAP 生成や書式・辞書の操作感を体験できます（<strong>100% 架空・模擬音声専用／実患者情報の入力は厳禁</strong>）。</p>
             <p style="margin-top:auto;"><a href="./api-key.html">APIキー取得手順（実画面ガイド） →</a></p>
           </article>
           <article class="surface-card env-card-prod">
-            <span class="badge badge-prod">Step 2｜実務で検討する場合（国内限定）</span>
+            <span class="badge badge-prod">Step 2｜実診療で検討する場合（国内限定）</span>
             <h3>本番環境（Vertex AI 東京・大阪限定）で運用</h3>
-            <p>Google Cloud プロジェクトと <code>gcloud</code> CLI の ADC 認証を用い、接続先を国内リージョンに限定します。安全利用 6 条件と所属機関規程を確認のうえご利用ください。</p>
+            <p>要配慮個人情報を扱う場合は、Google Cloud（Vertex AI）のプロジェクト・従量課金設定と ADC 認証を行い、接続先を国内リージョンに限定します（安全利用 6 条件と所属機関規程の確認が必須）。</p>
             <p style="margin-top:auto;"><a href="./adc-guide.html">ADC認証ガイド（Vertex AI） →</a></p>
           </article>
         </div>
@@ -237,40 +237,82 @@
       </div>
     </section>
 
-    <!-- 4. How it Works & Standalone Direct Architecture -->
+    <!-- 4. How it Works -->
     <section class="home-section">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">How it Works &amp; Architecture</span>
-          <h2 class="section-title">録音・直接送信・削除の 3 ステップと、開発元サーバー非経由の構造。</h2>
+          <span class="section-kicker">How it Works</span>
+          <h2 class="section-title">録音・直接送信・表示後削除の 3 ステップ。</h2>
           <p class="section-lead">
-            PC から Google へ直接通信する処理の流れと、開発元サーバーを持たない構成における設定・端末管理の役割分担です。
+            録音した音声を端末内で Ogg Opus 形式へ圧縮して Gemini API へ送信し、SOAP 下書きを画面へ表示したあと、通常送信では元録音 WAV の削除を試行します。
           </p>
         </div>
 
-        <figure class="visual-card" style="margin:0 0 1.15rem;">
+        <figure class="visual-card" style="margin:0 0 1rem;">
           <a class="figure-zoom" href="./assets/images/diag-how-it-works.svg" target="_blank" rel="noopener noreferrer">
             <img src="./assets/images/diag-how-it-works.svg" alt="録音、圧縮しGoogle Gemini APIへ直接送信、SOAP下書きの画面挿入と通常モードでの元音声削除試行の3ステップ図">
           </a>
           <figcaption>3段階の処理フロー（通常送信では画面表示後に元 WAV 削除を試行）。</figcaption>
         </figure>
 
-        <figure class="visual-card" style="margin:0 0 1rem;">
-          <a class="figure-zoom" href="./assets/images/diag-standalone-direct.svg" target="_blank" rel="noopener noreferrer">
-            <img src="./assets/images/diag-standalone-direct.svg" alt="一般的なSaaS型とMeSA直接接続型の比較図">
-          </a>
-          <figcaption>開発元の中継サーバーを持たないスタンドアローン直接接続型。</figcaption>
-        </figure>
-
         <p class="section-footer-link">
-          <a href="./how-it-works.html">音声容量・二層プロンプト・削除仕様の詳細 →</a> ／
-          <a href="./safety-privacy.html">データ保護と利用者の責任 →</a>
+          <a href="./how-it-works.html">音声容量・二層プロンプト・削除仕様の詳細 →</a>
         </p>
       </div>
     </section>
 
-    <!-- 5. Next Links -->
+    <!-- 5. Security Design Rationale (Trade-off) -->
     <section class="home-section home-section--alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Why Direct Architecture</span>
+          <h2 class="section-title">SaaS の利便性を手放し、開発元サーバーへの集約リスクをなくす選択。</h2>
+          <p class="section-lead">
+            クラウド型 SaaS と直接接続型は「どちらが優れているか」ではなく、何を事業者に委託し、何を手元で管理するかの設計上のトレードオフです。
+          </p>
+        </div>
+
+        <figure class="visual-card" style="margin:0 0 1.25rem;">
+          <a class="figure-zoom" href="./assets/images/diag-standalone-direct.svg" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/images/diag-standalone-direct.svg" alt="一般的なSaaS型とMeSA直接接続型の比較図">
+          </a>
+          <figcaption>開発元の中継サーバーを持たず、利用者の PC と Google を直接つなぐスタンドアローン構成。</figcaption>
+        </figure>
+
+        <div class="card-grid-3" style="margin-bottom:1.15rem;">
+          <article class="surface-card">
+            <h3>1. 医療情報流出の主軸は「集約サーバー攻撃」へ</h3>
+            <p>
+              かつての USB 紛失等の物理持ち出しから、近年の大規模流出・診療停止の主因は、外部接続点や複数施設のデータが集積する <strong>SaaS・委託先サーバーへのサイバー攻撃</strong> へと移行しています。
+            </p>
+          </article>
+          <article class="surface-card">
+            <h3>2. クラウド型 SaaS の利便性とのトレードオフ</h3>
+            <p>
+              事業者サーバーを持つクラウド型 SaaS は、電子カルテ連携、複数端末での同期、過去データの検索、保守サポートや各種認証・契約担保など、多機能で導入しやすい利便性を提供します。MeSA はこれらを持たない代わりに、<strong>開発元サーバー侵害による一括流出・一斉停止の経路が構造的に存在せず、月額固定費もかからない</strong> 設計を選びました。
+            </p>
+          </article>
+          <article class="surface-card">
+            <h3>3. リスクは消えない（利用者側の安全管理が必須）</h3>
+            <p>
+              リスクは消えるのではなく、利用端末と Google 側へ移ります。盗難・不正アクセス・マルウェア等を防ぐため、<strong>PC の暗号化（BitLocker 等）・画面ロック・OS 更新や、Google アカウントの多要素認証（MFA）・契約条件の確認など、適切な安全管理措置</strong>が利用施設側で必須となります。
+            </p>
+          </article>
+        </div>
+
+        <div class="callout" style="margin:0 0 1.15rem;">
+          <strong class="callout-title">オープンソース（MIT License）としての公開と「無保証」の趣旨</strong>
+          MeSA 本体（同梱の外部ライブラリ等を除く）は、著作権表示等を残せば商用・非商用を問わず無償利用・改変・再配布ができる一方、開発元が動作や損害の保証を負わない <strong>MIT License</strong> で提供しています。<strong>プログラムの中身を <a href="https://github.com/mesa-jp/mesa" target="_blank" rel="noopener noreferrer">GitHub（mesa-jp/mesa）</a> に公開して「裏で別のサーバーへ音声を送っていないこと」を誰でも検証できる透明性</strong>と、利用施設ごとの自由な調整・継続利用を可能にするためこの形式を採っています（詳細なライセンス表記は同梱の <code>LICENSE.txt</code>・<code>THIRD_PARTY_NOTICES.md</code> をご参照ください）。
+        </div>
+
+        <p class="section-footer-link">
+          <a href="./safety-privacy.html">データ保護と利用者の責任の詳細 →</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. Next Links -->
+    <section class="home-section">
       <div class="container">
         <div class="card-grid-3">
           <a class="surface-card guide-link-card" href="./open-beta.html">
