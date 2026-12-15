@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MeSA（Medical SOAP Assistant）｜会話から、SOAPの下書きへ。</title>
-  <meta name="description" content="録音した音声を PC 内に一時保存し、開発元の中継サーバーを介さず Google Gemini API（AI Studio / Vertex AI）へ直接送信して SOAP 形式の記録下書きを作成する Windows アプリ MeSA（Open Beta v2.1.0-beta.1）の公式製品サイトです。">
+  <meta name="description" content="録音した音声を PC 内に一時保存し、開発元の中継サーバーを介さず AI へ直接送信して SOAP 形式の記録下書きを作成する Windows アプリ MeSA（Open Beta v2.1.1-beta.1）の公式製品サイトです。">
   <!-- Open Graph / Social Sharing -->
   <meta property="og:site_name" content="MeSA（Medical SOAP Assistant）">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:title" content="MeSA（Medical SOAP Assistant）｜会話から、SOAPの下書きへ。">
-  <meta property="og:description" content="録音した音声を PC 内に一時保存し、開発元の中継サーバーを介さず Google Gemini API（AI Studio / Vertex AI）へ直接送信して SOAP 形式の記録下書きを作成する Windows アプリ MeSA（Open Beta v2.1.0-beta.1）の公式製品サイトです。">
+  <meta property="og:description" content="録音した音声を PC 内に一時保存し、開発元の中継サーバーを介さず AI へ直接送信して SOAP 形式の記録下書きを作成する Windows アプリ MeSA（Open Beta v2.1.1-beta.1）の公式製品サイトです。">
   <meta property="og:url" content="https://mesa-jp.github.io/">
   <meta property="og:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <meta property="og:image:width" content="1200">
@@ -18,11 +18,11 @@
   <meta property="og:image:alt" content="MeSA（Medical SOAP Assistant）Windows 用診療記録下書き支援アプリ">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="MeSA（Medical SOAP Assistant）｜会話から、SOAPの下書きへ。">
-  <meta name="twitter:description" content="録音した音声を PC 内に一時保存し、開発元の中継サーバーを介さず Google Gemini API（AI Studio / Vertex AI）へ直接送信して SOAP 形式の記録下書きを作成する Windows アプリ MeSA（Open Beta v2.1.0-beta.1）の公式製品サイトです。">
+  <meta name="twitter:description" content="録音した音声を PC 内に一時保存し、開発元の中継サーバーを介さず AI へ直接送信して SOAP 形式の記録下書きを作成する Windows アプリ MeSA（Open Beta v2.1.1-beta.1）の公式製品サイトです。">
   <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
-  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.0-beta.1">
+  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.1-beta.1">
   <script src="./assets/js/nav.js" defer></script>
 </head>
 <body id="top">
@@ -31,7 +31,7 @@
   <header class="site-header">
     <div class="container nav-bar">
       <a class="brand-link" href="./index.html">
-        <img class="brand-logo" src="./assets/images/mesa-icon.png" alt="" width="38" height="38">
+        <img class="brand-logo" src="./assets/images/mesa-brand-mark.png" alt="" width="38" height="38">
         <span class="brand-text-group">
           <span class="brand-name">MeSA</span>
           <span class="brand-sub">Medical SOAP Assistant</span>
@@ -130,7 +130,7 @@
     <section class="hero-section">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow">Windows 用記録支援ソフトウェア｜Open Beta v2.1.0-beta.1</span>
+          <span class="eyebrow">Windows 用記録支援ソフトウェア｜Open Beta v2.1.1-beta.1</span>
           <h1 class="hero-title">会話から、SOAPの下書きへ。</h1>
           <p class="hero-lead">
             録音した音声を PC 内に一時保存し、開発元の中継サーバーを介さず Google Gemini API（AI Studio / Vertex AI）へ直接送信して、<br class="hero-break">SOAP 形式の記録下書きを作成するスタンドアローン型 Windows アプリです。
@@ -146,15 +146,15 @@
             <a class="btn btn-secondary" href="./open-beta.html">Open Beta の条件を見る</a>
           </div>
           <p class="hero-safety-note">
-            ※ 診断・治療判断を行う医療機器（SaMD）ではありません。AI 出力の誤認識・欠落を防げないため、医師による確認・修正が必須です。
+            ※ 医療機器（SaMD）ではありません。また外部 AI の不正利用監視（人手確認）リスクの再評価に伴い、現 Open Beta は原則「模擬音声での検証専用（実臨床データ不可）」です（<a href="#getting-started">詳細・運用方針 →</a>）。
           </p>
         </div>
 
         <figure class="hero-visual-frame">
           <a class="figure-zoom" href="./assets/images/mesa-hero-clean.jpg" target="_blank" rel="noopener noreferrer" title="クリックすると別タブで原寸大表示します">
-            <img src="./assets/images/mesa-hero-clean.jpg" alt="MeSA メイン画面（Open Beta v2.1.0-beta.1 本番環境表示例）">
+            <img src="./assets/images/mesa-hero-clean.jpg" alt="MeSA メイン画面（Open Beta 本番環境設定表示例）">
           </a>
-          <figcaption class="hero-visual-caption">MeSA メイン画面（Open Beta <code>v2.1.0-beta.1</code>／本番環境 <code>PRODUCTION - Vertex AI (Tokyo)</code> 選択例）。クリックで拡大表示します。</figcaption>
+          <figcaption class="hero-visual-caption">MeSA メイン画面（Open Beta <code>v2.1.1-beta.1</code>／<code>PRODUCTION - Vertex AI (Tokyo)</code> 選択表示例）。クリックで拡大表示します。</figcaption>
         </figure>
       </div>
     </section>
@@ -184,21 +184,31 @@
             <p>記載ルール（ユーザープロンプト）や院内用語・薬剤名の補助辞書を調整でき、結果をワンクリックでクリップボードへコピーしてあらゆる電子カルテへ貼り付けられます。</p>
           </article>
           <article class="surface-card">
-            <h3>4. 推測補完を抑える二層プロンプトと音声削除試行</h3>
-            <p>音声に含まれない診断や数値を勝手に補わない固定システムプロンプトを内蔵。通常送信では画面表示の直後に端末内の元録音 WAV の自動削除を試行します。</p>
+            <h3>4. 不明瞭箇所ハイライト・無音警告・音声削除試行</h3>
+            <p>推測補完を抑える固定システムプロンプトを内蔵し、要確認箇所のカラーハイライト表示や録音中 5 秒無音警告を搭載。通常送信では画面表示後に元録音 WAV の削除を試行します。</p>
           </article>
         </div>
       </div>
     </section>
 
     <!-- 3. Getting Started & Safety Boundaries -->
-    <section class="home-section home-section--alt">
+    <section id="getting-started" class="home-section home-section--alt">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">Getting Started &amp; Safety</span>
-          <h2 class="section-title">まずは無料のテスト環境から。用途に応じた 2 環境と安全利用の境界。</h2>
+          <span class="section-kicker">Getting Started &amp; Policy Notice</span>
+          <h2 class="section-title">まずはテスト環境から。Open Beta での実臨床データ制限と人手監視回避（ZDR）方針。</h2>
           <p class="section-lead">
-            まずは Google アカウントだけで数分から無料でお試しいただけます（テスト環境／架空音声専用）。診察など要配慮個人情報を扱う本番環境では、Vertex AI（国内限定）の設定と API 従量課金が必要になります。
+            医療情報保護における本質的な懸念は「サーバー上での一時処理そのもの」よりも、<strong>標準オンライン契約の Vertex AI で有効な不正利用監視（Abuse Monitoring）により海外拠点含む Google 担当者の人手確認（閲覧・聴取）や一時保管の対象となり得る点</strong>にあります。そのため現 Open Beta 版（<code>v2.1.1-beta.1</code>）は、この人手確認リスクを確実に断てる新接続方式への刷新が完了するまで、<mark class="hl-danger">原則として模擬音声等による検証専用（実患者・実臨床データの送信不可）</mark>といたします。
+          </p>
+        </div>
+
+        <div class="callout callout-danger" style="margin:0 0 1.15rem;">
+          <strong class="callout-title">【重要なお知らせ】Vertex AI 本番利用の見直しと今後の人手監視回避・ZDR 方針</strong>
+          <p style="margin:0.35rem 0;">
+            当初 Open Beta では Vertex AI 国内リージョン限定を条件に本番利用を案内していましたが、モデル学習への不使用とは別枠で、標準オンライン契約（クレジットカード払い）では不正利用監視（Abuse Monitoring）による一時保管（最大 30〜90 日の記載）および海外含む担当者による人手確認の対象となり得る点を重く見ました。個人・小規模環境でのオプトアウト取得はハードルが高いため、<mark class="hl-danger">一般のオンライン契約をご利用の場合は現 Open Beta でも実臨床音声を投入せず、模擬音声での動作確認・プロンプト検証用途に限定</mark>してください。
+          </p>
+          <p style="margin:0.35rem 0 0;">
+            <strong>例外と今後の予定：</strong>必ずしも全方式で厳密な完全非保持（ZDR）自体が唯一要件となるわけではありませんが、Google Cloud の標準枠組みでは人手確認リスクを確実に断つ手段が法人・正規代理店等を通じた<strong>個別の Abuse Monitoring オプトアウト（実質 ZDR 適用）契約</strong>となるため、当該契約を取得できている組織が責任下で国内 Vertex AI を運用する場合を例外としています。なお開発元では、標準利用者でも人手確認・国外アクセスや不要なデータ残存を構造的に断てる次期本番接続方式（国内ノーログ型音声認識＋国内リージョン ZDR クラウド LLM、および閉鎖 LAN オンプレミス接続等）への刷新に向けて技術検証（PoC）を進めています。
           </p>
         </div>
 
@@ -210,9 +220,9 @@
             <p style="margin-top:auto;"><a href="./api-key.html">APIキー取得手順（実画面ガイド） →</a></p>
           </article>
           <article class="surface-card env-card-prod">
-            <span class="badge badge-prod">Step 2｜実診療で検討する場合（国内限定）</span>
-            <h3>本番環境（Vertex AI 東京・大阪限定）で運用</h3>
-            <p>要配慮個人情報を扱う場合は、Google Cloud（Vertex AI）のプロジェクト・従量課金設定と ADC 認証を行い、接続先を国内リージョンに限定します（安全利用 6 条件と所属機関規程の確認が必須）。</p>
+            <span class="badge badge-prod">Step 2｜本番環境について（現在：原則検証専用）</span>
+            <h3>本番環境（Vertex AI 東京・大阪限定／法人 ZDR 例外）</h3>
+            <p>Vertex AI（国内限定）との ADC 接続テストは検証いただけますが、<mark class="hl-danger">標準オンライン契約では Abuse Monitoring（人手確認・保管可能性）を解除できないため実患者・実臨床データの送信はお控えください</mark>（法人／代理店経由で個別にオプトアウト〔ZDR〕契約を取得済みで、安全利用 6 条件・所属機関規程を満たす組織を除く）。</p>
             <p style="margin-top:auto;"><a href="./adc-guide.html">ADC認証ガイド（Vertex AI） →</a></p>
           </article>
         </div>
@@ -228,7 +238,7 @@
           <ul style="margin:0.35rem 0 0; padding-left:1.25rem;">
             <li><strong>非医療機器・個別承認なし</strong>：本ソフトウェアは薬機法上のプログラム医療機器（SaMD）の承認や公的な非該当判断、Google 社の個別承認・非学習保証を取得していません。</li>
             <li><strong>医師による確認・照合必須</strong>：通常送信後は元録音 WAV の削除を試行するためアプリから聞き直せません。必ず<strong>医師ご自身の認識・記憶・手元メモ等と照合して確認・修正</strong>し、AI の生成物を無確認で採用・転記しないでください。</li>
-            <li><strong>医療機関・利用者側の確認責任</strong>：本番環境を選ぶだけで 3省2ガイドラインや関係法令、Google Cloud 契約条件（監視ログ・キャッシュ・ZDR・医療制限条項等）への適合が自動保証されるわけではありません。各医療機関の責任でご確認のうえご利用ください。</li>
+            <li><strong>医療機関・利用者側の確認責任</strong>：アプリ上の本番環境を選ぶだけで 3省2ガイドラインや関係法令、Google Cloud 契約条件（Abuse Monitoring・ZDR オプトアウト・キャッシュ・医療制限条項等）への適合が自動保証されるわけではありません。各医療機関の責任でご確認のうえご利用ください。</li>
           </ul>
           <p style="margin:0.65rem 0 0; font-size:0.9rem;">
             条件の全文と詳細境界：<a href="./open-beta.html">Open Beta について（安全利用 6 条件） →</a> ／ <a href="./environments.html">テスト環境と本番環境 →</a> ／ <a href="./guidelines.html">3省2ガイドラインへの対応方針 →</a>
@@ -317,7 +327,7 @@
         <div class="card-grid-3">
           <a class="surface-card guide-link-card" href="./open-beta.html">
             <h3>Open Beta について</h3>
-            <p>対象範囲、初回規約同意（第15版）フロー、安全利用 6 条件、残余リスクの整理。</p>
+            <p>対象範囲、初回規約同意（第16版）フロー、ZDR 方針・安全利用 6 条件、残余リスクの整理。</p>
             <span class="guide-arrow">詳細 →</span>
           </a>
           <a class="surface-card guide-link-card" href="./basic-guide.html">
@@ -327,7 +337,7 @@
           </a>
           <a class="surface-card guide-link-card" href="./download.html">
             <h3>ダウンロード・参加案内</h3>
-            <p>Open Beta <code>v2.1.0-beta.1</code>（MIT License）の配布構成と導入手順。</p>
+            <p>Open Beta <code>v2.1.1-beta.1</code>（MIT License）の配布構成と導入手順。</p>
             <span class="guide-arrow">確認 →</span>
           </a>
         </div>
@@ -341,7 +351,7 @@
       <div class="footer-grid">
         <div>
           <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
-          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.0-beta.1</code>）。</p>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.1-beta.1</code>）。</p>
         </div>
         <div>
           <h2 class="footer-heading">製品・安全性</h2>
@@ -373,7 +383,7 @@
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第15版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第18版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第16版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第19版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>

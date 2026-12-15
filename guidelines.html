@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>3省2ガイドラインへの対応方針｜MeSA</title>
-  <meta name="description" content="医療情報システムの安全管理に関する3省2ガイドライン（厚労省 第7.0版・総務省/経産省 第2.0版）の骨子に対し、MeSA Open Beta v2.1.0-beta.1 の実装到達状況・未対応事項（2FA・SBOM・SaMD相談等）と医療機関側の確認事項を整理しています。">
+  <meta name="description" content="医療情報システムの安全管理に関する3省2ガイドライン（厚労省 第7.0版・総務省/経産省 第2.0版）の骨子に対し、MeSA Open Beta v2.1.1-beta.1 の実装到達状況・未対応事項（2FA・コード署名・SaMD相談等）と医療機関側の確認事項を整理しています。">
   <!-- Open Graph / Social Sharing -->
   <meta property="og:site_name" content="MeSA（Medical SOAP Assistant）">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:title" content="3省2ガイドラインへの対応方針｜MeSA">
-  <meta property="og:description" content="医療情報システムの安全管理に関する3省2ガイドライン（厚労省 第7.0版・総務省/経産省 第2.0版）の骨子に対し、MeSA Open Beta v2.1.0-beta.1 の実装到達状況・未対応事項（2FA・SBOM・SaMD相談等）と医療機関側の確認事項を整理しています。">
+  <meta property="og:description" content="医療情報システムの安全管理に関する3省2ガイドライン（厚労省 第7.0版・総務省/経産省 第2.0版）の骨子に対し、MeSA Open Beta v2.1.1-beta.1 の実装到達状況・未対応事項（2FA・コード署名・SaMD相談等）と医療機関側の確認事項を整理しています。">
   <meta property="og:url" content="https://mesa-jp.github.io/guidelines.html">
   <meta property="og:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <meta property="og:image:width" content="1200">
@@ -18,11 +18,11 @@
   <meta property="og:image:alt" content="MeSA（Medical SOAP Assistant）Windows 用診療記録下書き支援アプリ">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="3省2ガイドラインへの対応方針｜MeSA">
-  <meta name="twitter:description" content="医療情報システムの安全管理に関する3省2ガイドライン（厚労省 第7.0版・総務省/経産省 第2.0版）の骨子に対し、MeSA Open Beta v2.1.0-beta.1 の実装到達状況・未対応事項（2FA・SBOM・SaMD相談等）と医療機関側の確認事項を整理しています。">
+  <meta name="twitter:description" content="医療情報システムの安全管理に関する3省2ガイドライン（厚労省 第7.0版・総務省/経産省 第2.0版）の骨子に対し、MeSA Open Beta v2.1.1-beta.1 の実装到達状況・未対応事項（2FA・コード署名・SaMD相談等）と医療機関側の確認事項を整理しています。">
   <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
-  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.0-beta.1">
+  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.1-beta.1">
   <script src="./assets/js/nav.js" defer></script>
 </head>
 <body id="top">
@@ -31,7 +31,7 @@
   <header class="site-header">
     <div class="container nav-bar">
       <a class="brand-link" href="./index.html">
-        <img class="brand-logo" src="./assets/images/mesa-icon.png" alt="" width="38" height="38">
+        <img class="brand-logo" src="./assets/images/mesa-brand-mark.png" alt="" width="38" height="38">
         <span class="brand-text-group">
           <span class="brand-name">MeSA</span>
           <span class="brand-sub">Medical SOAP Assistant</span>
@@ -129,7 +129,7 @@
       <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ 安全性・責任 ／ 3省2ガイドラインへの対応方針</div>
       <h1>3省2ガイドラインの骨子と MeSA の対応方針</h1>
       <p class="page-banner-lead">
-        医療情報システムに関わる3省2ガイドラインの基本的な考え方に対し、MeSA Open Beta（<code>v2.1.0-beta.1</code>）における技術的到達点・未対応事項と、医療機関・利用者側でご確認いただく事項を整理しています。
+        医療情報システムに関わる3省2ガイドラインの基本的な考え方に対し、MeSA Open Beta（<code>v2.1.1-beta.1</code>）における技術的到達点・未対応事項と、医療機関・利用者側でご確認いただく事項を整理しています。
       </p>
     </div>
   </section>
@@ -158,7 +158,7 @@
           本ページおよび MeSA 本番環境（国内 Vertex AI 限定）の設計仕様は、3省2ガイドラインや関係法令への適合を認証・証明・保証するものではありません。適合可否はクラウド事業者との契約・設定、端末管理、二要素認証などの院内運用規程を含め、各医療機関の責任で総合的に確認・判断されるものです。
         </div>
         <p style="margin-bottom:0;">
-          Open Beta（<code>v2.1.0-beta.1</code>）では、非臨床・完全架空データ専用の<strong>テスト環境</strong>に加え、国内リージョン（東京 <code>asia-northeast1</code>・大阪 <code>asia-northeast2</code>）の Vertex AI を用いた<strong>本番環境</strong>も安全利用 6 条件のもとでご利用いただけます（参加条件・安全利用条件は <a href="./open-beta.html">Open Beta について →</a> および同梱 <code>USER_TERMS_AND_DISCLAIMER.md</code> 第15版をご参照ください）。ただしテスト環境への実患者情報の入力は厳禁であり、本番環境においても診断・治療方針決定等の代替や電子カルテへの無確認転記は禁止しています。
+          Open Beta（<code>v2.1.1-beta.1</code>）では、標準オンライン契約の Vertex AI において不正利用監視（Abuse Monitoring）による一時保管・海外拠点含む担当者による人手確認の対象となり得る点を踏まえ、<strong>人手確認や国外アクセスのおそれがない接続構成（Abuse Monitoring オプトアウト＝ZDR 枠組みや非保持型の新接続方式等）の検証・実装が完了するまでは、原則としてテスト環境・本番環境ともに「模擬音声等での機能検証専用（実患者データの投入不可）」</strong>と整理しています（参加条件・法人／代理店経由の個別オプトアウト契約取得時の例外は <a href="./open-beta.html">Open Beta について →</a> および同梱 <code>USER_TERMS_AND_DISCLAIMER.md</code> 第16版をご参照ください）。
         </p>
       </section>
 
@@ -204,21 +204,23 @@
             <tbody>
               <tr>
                 <td><strong>1. 外部 AI 通信・非学習・国内リージョン配慮</strong></td>
-                <td>中継サーバーなしで直接 TLS/HTTPS 通信。本番環境では Vertex AI（ADC <code>authorized_user</code> のみ）および東京／大阪以外のリージョン指定拒否を実装済み（送信時の ADC 失効検知・未確認戻しおよび再認証案内も実装済み。大阪は時期により一部モデル非対応の場合あり）。</td>
+                <td>中継サーバーなしで直接 TLS/HTTPS 通信。本番環境では Vertex AI（ADC <code>authorized_user</code> のみ）および東京／大阪以外のリージョン指定拒否を実装済み（送信時の ADC 失効検知・未確認戻しおよび再認証案内も実装済み。大阪は時期により一部モデル非対応の場合あり）。※ただし標準オンライン契約の不正利用監視（人手確認対象等）を解除する仕組みは未搭載のため、新本番経路を検証中です。</td>
                 <td>
-                  <span class="badge badge-ok" style="white-space:nowrap;margin-bottom:0.25rem;">本番補助制御済み</span><br>
+                  <span class="badge badge-ok" style="white-space:nowrap;margin-bottom:0.15rem;">本番補助制御済み</span><br><small style="display:inline-block;margin-bottom:0.25rem;">（Vertex AI 東京・大阪限定）</small><br>
+                  <span class="badge badge-test" style="white-space:nowrap;margin-bottom:0.15rem;">新本番経路 検証中</span><br><small style="display:inline-block;margin-bottom:0.25rem;">（人手監視回避・ZDR構成）</small><br>
                   <span class="badge" style="white-space:nowrap;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;">医療機関・利用者側対応</span>
                 </td>
                 <td>Google Cloud 側の学習不使用条件、Abuse Monitoring・一時キャッシュ（既定 24h 等）・ZDR 契約、外的環境の把握、医療制限条項（SST 20(e)）への自施設適用を確認すること（詳細：<a href="./safety-privacy.html#google-transmission">データ保護と利用者の責任 →</a>）。</td>
               </tr>
               <tr>
                 <td><strong>2. 要配慮個人情報の保持最小化（音声削除）</strong></td>
-                <td>通常送信では、SOAP 応答受信後のメイン画面（GUI）挿入成功直後に元録音 WAV および復旧メタデータ（<code>.meta</code>）の論理削除（<code>os.remove</code>）を試行します。本番環境ではアプリ終了時の残存音声削除確認も実装済み。保持モード・外部音声はテスト環境限定。強制終了時の復旧や物理的完全消去は非保証。</td>
+                <td>通常送信では、SOAP 応答受信後のメイン画面（GUI）挿入成功直後に元録音 WAV および復旧メタデータ（<code>.meta</code>）の論理削除（<code>os.remove</code>）を試行します。本番環境ではアプリ終了時の残存音声削除確認も実装済み。保持モード・外部音声はテスト環境限定。強制終了時の復旧や物理的完全消去は非保証。※なお本削除は端末内ファイルのみが対象であり、送信済みデータの Google 側からの削除・非保持は未保証です。</td>
                 <td>
-                  <span class="badge badge-ok" style="white-space:nowrap;margin-bottom:0.25rem;">実装済み</span><br>
+                  <span class="badge badge-ok" style="white-space:nowrap;margin-bottom:0.15rem;">端末側のみ実装済み</span><br><small style="display:inline-block;margin-bottom:0.25rem;">（元WAV論理削除・終了時確認）</small><br>
+                  <span class="badge badge-test" style="white-space:nowrap;margin-bottom:0.15rem;">外部AI側 調査・対応中</span><br><small style="display:inline-block;margin-bottom:0.25rem;">（Abuse Monitoring保管・ZDR回避）</small><br>
                   <span class="badge" style="white-space:nowrap;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;">医療機関・利用者側対応</span>
                 </td>
-                <td>異常終了・ファイルロック時の残存可能性と物理抹消非保証を踏まえ端末管理を徹底し、法定の診療記録保存は院内電子カルテ側で担保すること（削除後は音声を聞き直せないため記憶・手元メモ等と照合すること）。</td>
+                <td>異常終了・ファイルロック時の残存可能性と物理抹消非保証を踏まえ端末管理を徹底し、法定の診療記録保存は院内電子カルテ側で担保すること（削除後は音声を聞き直せないため記憶・手元メモ等と照合すること）。<br>※なお、<strong>端末内の元 WAV を削除しても Google 側へ送信済みのデータは削除されません</strong>。Vertex AI の標準オンライン契約では不正利用監視（Abuse Monitoring）により選択リージョン内で一時保管（公開資料系統により最大 30 日または 90 日の記載、インライン音声バイナリの保持範囲細部は未確認）および海外含む担当者による人手確認の対象となり得る点や、暗黙キャッシュ（最大 24 時間）が残り得る点も含めて確認すること。</td>
               </tr>
               <tr>
                 <td><strong>3. 認証・アクセス制御と離席時保護</strong></td>
@@ -241,17 +243,17 @@
               </tr>
               <tr>
                 <td><strong>5. サイバー対策・脆弱性管理・端末保全・配布物</strong></td>
-                <td>中継サーバーを持たず単体端末で動作。依存 OSS ライセンス表示（<code>THIRD_PARTY_NOTICES.md</code>・<code>licenses/</code>）を同梱し、<a href="./download.html">ダウンロードページ</a>に配布 ZIP の SHA-256 を掲載しています。一方、<strong>コード署名・製品全体の統合 SBOM・自動更新機能は未対応</strong>です。</td>
+                <td>中継サーバーを持たず単体端末で動作。依存 OSS ライセンス表示（<code>THIRD_PARTY_NOTICES.md</code>・<code>licenses/</code>）を同梱し、<a href="./download.html">ダウンロードページ</a>に配布 ZIP の SHA-256 および CycloneDX v1.6 形式の SBOM（<code>.cdx.json</code>）を掲載しています。一方、<strong>コード署名・自動更新機能は未対応</strong>です。</td>
                 <td>
-                  <span class="badge badge-ok" style="white-space:nowrap;margin-bottom:0.15rem;">実装済み</span><br><small style="display:inline-block;margin-bottom:0.25rem;">（OSS表示/ハッシュ検証想定）</small><br>
-                  <span class="badge badge-prod" style="white-space:nowrap;margin-bottom:0.15rem;">未対応</span><br><small style="display:inline-block;margin-bottom:0.25rem;">（コード署名/SBOM/自動更新）</small><br>
+                  <span class="badge badge-ok" style="white-space:nowrap;margin-bottom:0.15rem;">実装済み</span><br><small style="display:inline-block;margin-bottom:0.25rem;">（OSS表示/ハッシュ/SBOM）</small><br>
+                  <span class="badge badge-prod" style="white-space:nowrap;margin-bottom:0.15rem;">未対応</span><br><small style="display:inline-block;margin-bottom:0.25rem;">（コード署名/自動更新）</small><br>
                   <span class="badge" style="white-space:nowrap;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;">医療機関・利用者側対応</span>
                 </td>
                 <td>配布 ZIP の SHA-256 確認、OS・アプリの更新確認、Defender/SmartScreen を無効化しないマルウェア対策、BitLocker 等のディスク暗号化を実施すること。</td>
               </tr>
               <tr>
                 <td><strong>6. 組織体制・責任分界・規程と BCP</strong></td>
-                <td>Open Beta 配布として同梱規約（第15版）および初回起動時の強制同意画面にて、機能範囲・非提供範囲・安全利用 6 条件・責任分界を明示しています（中継サーバーや保守契約は未提供）。</td>
+                <td>Open Beta 配布として同梱規約（第16版）および初回起動時の強制同意画面にて、機能範囲・非提供範囲・Open Beta 非臨床原則・安全利用 6 条件・責任分界を明示しています（中継サーバーや保守契約は未提供）。</td>
                 <td>
                   <span class="badge badge-ok" style="white-space:nowrap;margin-bottom:0.25rem;">規約・同意UIで明示</span><br>
                   <span class="badge" style="white-space:nowrap;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;">医療機関・利用者側対応</span>
@@ -260,7 +262,7 @@
               </tr>
               <tr>
                 <td><strong>7. 記録の真正性・保存性と医師確認（医療機器該当性含む）</strong></td>
-                <td>初回起動時の利用規約全文同意画面、環境バナー（黄/緑）、赤字常設警告、および固定システムプロンプト（推測補完抑制・要確認注記・独自判断禁止等）を実装済み。ただし AI 出力の誤認・医学的表現混入を完全に防ぐ技術保証はありません。SaMD 承認・公的相談は未取得（未評価）。</td>
+                <td>初回起動時の利用規約全文同意画面、環境バナー（黄/緑）、赤字常設警告、不明瞭箇所のカラーハイライト＆件数表示、録音中 5 秒連続無音警告、および固定システムプロンプト（推測補完抑制・要確認注記・独自判断禁止等）を実装済み。ただし AI 出力の誤認・医学的表現混入を完全に防ぐ技術保証はありません。SaMD 承認・公的相談は未取得（未評価）。</td>
                 <td>
                   <span class="badge badge-test" style="white-space:nowrap;margin-bottom:0.15rem;">運用担保必須</span><br><small style="display:inline-block;margin-bottom:0.25rem;">（同意UI/警告/出力抑制）</small><br>
                   <span class="badge badge-prod" style="white-space:nowrap;margin-bottom:0.15rem;">未取得・未評価</span><br><small style="display:inline-block;margin-bottom:0.25rem;">（SaMD相談）</small><br>
@@ -288,7 +290,7 @@
         <h2>4. 詳細資料・公的ガイドラインへのリンク</h2>
         <p>関連するサイト内ページおよび参照した公式ガイドラインは以下のとおりです。</p>
         <ul>
-          <li><a href="./open-beta.html">Open Beta（v2.1.0-beta.1）について →</a>（利用条件・安全利用 6 条件・残余リスク）</li>
+          <li><a href="./open-beta.html">Open Beta（v2.1.1-beta.1）について →</a>（利用条件・ZDR 方針・安全利用 6 条件・残余リスク）</li>
           <li><a href="./environments.html">テスト環境と本番環境 →</a>・<a href="./cost-billing.html">料金・Billing →</a>（環境分離・料金構造）</li>
           <li><a href="./safety-privacy.html">データ保護と利用者の責任 →</a>（端末内4領域・Google 側保持条件・ADC 方針）</li>
         </ul>
@@ -308,7 +310,7 @@
       <div class="footer-grid">
         <div>
           <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
-          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.0-beta.1</code>）。</p>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.1-beta.1</code>）。</p>
         </div>
         <div>
           <h2 class="footer-heading">製品・安全性</h2>
@@ -340,7 +342,7 @@
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第15版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第18版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第16版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第19版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>

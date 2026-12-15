@@ -22,7 +22,7 @@
   <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
-  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.0-beta.1">
+  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.1-beta.1">
   <script src="./assets/js/nav.js" defer></script>
 </head>
 <body id="top">
@@ -31,7 +31,7 @@
   <header class="site-header">
     <div class="container nav-bar">
       <a class="brand-link" href="./index.html">
-        <img class="brand-logo" src="./assets/images/mesa-icon.png" alt="" width="38" height="38">
+        <img class="brand-logo" src="./assets/images/mesa-brand-mark.png" alt="" width="38" height="38">
         <span class="brand-text-group">
           <span class="brand-name">MeSA</span>
           <span class="brand-sub">Medical SOAP Assistant</span>
@@ -129,7 +129,7 @@
       <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ 安全性・責任 ／ データ保護と利用者の責任</div>
       <h1>データ保護と利用者の責任</h1>
       <p class="page-banner-lead">
-        スタンドアローン直接接続の利点・管理責任、データの流れ、端末内 4 領域の保存仕様、Google 側データ保持条件、API キー・ADC 管理、および音声削除仕様と限界を開示します（仕様書 第18版準拠）。
+        スタンドアローン直接接続の利点・管理責任、データの流れ、端末内 4 領域の保存仕様、Google 側データ保持・ZDR/Abuse Monitoring 条件、および音声削除仕様と限界を開示します（仕様書 第19版準拠）。
       </p>
     </div>
   </section>
@@ -278,8 +278,8 @@
               </tr>
               <tr>
                 <td><strong>安全監視・一時ログ（Abuse Monitoring）</strong></td>
-                <td>不正利用検知時の確認目的で選択リージョン内に暗号化保存され得る（公開資料系統により最大 30 日または 90 日の記載）。</td>
-                <td>標準アカウントでは原則有効。免除や厳密な ZDR（ゼロ保持）構成には Google Cloud との個別契約枠組み（GCMA 等）が必要です。</td>
+                <td>不正利用検知時の確認目的で一時保存され得ます（公開資料系統により選択リージョン内で最大 30 日または 90 日の記載、かつ海外含む担当者による人手確認対象となり得ます）。</td>
+                <td><strong>一般のオンライン契約（クレカ払い）では原則有効であり、海外拠点含む担当者による人手確認・保管対象となり得るため、Open Beta 現版では実臨床データの投入はお控えください。</strong>（必ずしも厳密な ZDR 自体が唯一の法的要件ではありませんが、標準環境では人手確認を確実に防ぐ手段が法人／Google Cloud 正規代理店経由の個別オプトアウト〔ZDR〕契約となるため例外と位置づけています。現在、標準利用者向けにも監視・保管リスクを回避できる次期接続方式を検証中です。）</td>
               </tr>
               <tr>
                 <td><strong>暗黙的キャッシュ（Implicit Cache）</strong></td>
@@ -333,7 +333,7 @@
       <div class="footer-grid">
         <div>
           <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
-          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.0-beta.1</code>）。</p>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.1-beta.1</code>）。</p>
         </div>
         <div>
           <h2 class="footer-heading">製品・安全性</h2>
@@ -365,7 +365,7 @@
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第15版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第18版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第16版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第19版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>

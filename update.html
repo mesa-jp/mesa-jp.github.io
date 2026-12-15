@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>更新履歴｜MeSA</title>
-  <meta name="description" content="MeSA（Medical SOAP Assistant）の改善履歴、Open Beta v2.1.0-beta.1 の更新内容、AI 指示・接続設計・利用規約同意 UI の改訂履歴を新しい順に掲載しています。">
+  <meta name="description" content="MeSA（Medical SOAP Assistant）の改善履歴、Open Beta v2.1.1-beta.1 の ZDR 方針見直し・安全機能追加・リリース履歴を新しい順に掲載しています。">
   <!-- Open Graph / Social Sharing -->
   <meta property="og:site_name" content="MeSA（Medical SOAP Assistant）">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:title" content="更新履歴｜MeSA">
-  <meta property="og:description" content="MeSA（Medical SOAP Assistant）の改善履歴、Open Beta v2.1.0-beta.1 の更新内容、AI 指示・接続設計・利用規約同意 UI の改訂履歴を新しい順に掲載しています。">
+  <meta property="og:description" content="MeSA（Medical SOAP Assistant）の改善履歴、Open Beta v2.1.1-beta.1 の ZDR 方針見直し・安全機能追加・リリース履歴を新しい順に掲載しています。">
   <meta property="og:url" content="https://mesa-jp.github.io/update.html">
   <meta property="og:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <meta property="og:image:width" content="1200">
@@ -18,11 +18,11 @@
   <meta property="og:image:alt" content="MeSA（Medical SOAP Assistant）Windows 用診療記録下書き支援アプリ">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="更新履歴｜MeSA">
-  <meta name="twitter:description" content="MeSA（Medical SOAP Assistant）の改善履歴、Open Beta v2.1.0-beta.1 の更新内容、AI 指示・接続設計・利用規約同意 UI の改訂履歴を新しい順に掲載しています。">
+  <meta name="twitter:description" content="MeSA（Medical SOAP Assistant）の改善履歴、Open Beta v2.1.1-beta.1 の ZDR 方針見直し・安全機能追加・リリース履歴を新しい順に掲載しています。">
   <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
-  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.0-beta.1">
+  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.1-beta.1">
   <script src="./assets/js/nav.js" defer></script>
   <style>
     .updates-intro {
@@ -115,7 +115,7 @@
   <header class="site-header">
     <div class="container nav-bar">
       <a class="brand-link" href="./index.html">
-        <img class="brand-logo" src="./assets/images/mesa-icon.png" alt="" width="38" height="38">
+        <img class="brand-logo" src="./assets/images/mesa-brand-mark.png" alt="" width="38" height="38">
         <span class="brand-text-group">
           <span class="brand-name">MeSA</span>
           <span class="brand-sub">Medical SOAP Assistant</span>
@@ -226,6 +226,58 @@
         </p>
       </section>
 
+      <article class="detail-card update-entry" id="update-2026-12-15">
+        <div class="update-meta">
+          <time class="update-date" datetime="2026-12-15">2026年12月15日</time>
+          <span class="badge badge-ok">Open Beta（<code>v2.1.1-beta.1</code>）</span>
+          <span class="badge badge-cat">ZDR方針転換・安全UX改善・SBOM対応</span>
+        </div>
+        <h2>Open Beta <code>v2.1.1-beta.1</code>：不正利用監視（人手確認・ZDR）リスクの再評価に伴う本番運用方針の見直し、不明瞭箇所ハイライト・5 秒無音警告、SBOM／自動ビルド・新アイコンを反映</h2>
+        <p>
+          Open Beta 公開後に外部 AI におけるデータ保管と人手監視の扱いを見直した結果、標準オンライン契約での本番利用を見直す方針転換を行うとともに、安全性・配布透明性を高める小改訂を実施しました。
+        </p>
+        <ul class="update-list">
+          <li>
+            <span class="update-item-title update-item-title--danger">
+              <span class="badge badge-prod" style="margin-right:0.35rem; vertical-align:0.08em;">重要・方針転換</span>Abuse Monitoring（人手確認）リスクの再評価と、ZDR 等新本番接続方式への刷新検証
+            </span>
+            <div class="update-item-body update-item-body--danger">
+              <p>
+                <strong>背景：</strong>Google Cloud Vertex AI は顧客データをモデル学習に使用しないものの、標準オンライン契約（クレジットカード払い）では不正利用監視（Abuse Monitoring）のための一時保管（最大 30〜90 日の記載）および海外拠点含む担当者による人手確認の対象となり得る点を重く見ました。
+              </p>
+              <p>
+                <strong>今回の変更：</strong>医療情報保護の本質的な問題は「厳密な非保持（ZDR）でないこと」そのものよりも「人手確認や海外アクセスが起き得る点」にありますが、Google Cloud の標準契約ではそれを止める手段が法人／代理店経由のオプトアウト（ZDR 枠組み）となるため、<mark class="hl-danger">一般オンライン契約向けに案内していた本番利用を一旦取り下げます。</mark><br>
+                人手確認や不要なデータ残存を確実に回避できる次期本番接続方式（国内ノーログ型音声認識＋国内リージョン ZDR 対応 LLM・閉鎖 LAN オンプレミス接続等）の検証・実装が完了するまで、<mark class="hl-danger">Open Beta 現版も原則「模擬音声等での機能検証専用（実臨床データ不可）」へ位置づけを改めます</mark>。
+              </p>
+              <p>
+                <strong>例外と関連改訂：</strong>法人・Google Cloud 正規代理店経由で個別に Abuse Monitoring オプトアウト（ZDR）契約を取得し、組織規程を満たして運用する場合は例外的に利用できます。あわせて利用規約を<strong>第16版</strong>、データ保護仕様書を<strong>第19版</strong>へ改訂し、<a href="./guidelines.html">3省2ガイドラインへの対応方針</a> へ「端末内の元 WAV を削除しても Google 側の一時保管・人手確認対象は消えない点」も追記しました。
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="update-item-title">SOAP 欄の不明瞭箇所カラーハイライト＆要確認件数バッジを追加</span>
+            <div class="update-item-body">
+              <p>固定システム指示が出力する <code>（不明瞭部分あり要確認）</code> 等の語句（<code>不明瞭</code> / <code>要確認</code> / <code>聞き取り困難</code>。※<code>詳細不明</code> は除外）を文字サイズを変えず背景色・文字色でハイライトし、見出し右上に <code>⚠️ 要確認箇所: N 件</code> を表示するようにしました（編集に自動追従し、コピー時はプレーンテキストのみ取得）。</p>
+            </div>
+          </li>
+          <li>
+            <span class="update-item-title">録音中の連続 5 秒無音・マイクミュート警告を追加</span>
+            <div class="update-item-body">
+              <p>録音中に音声入力（ピーク <code>0.003</code> 以上）が連続 5.0 秒間検出されない場合、録音自体は維持したまま音量バー下へ「音声が入力されていません（ミュート・マイク選択を確認）」警告を表示します。</p>
+            </div>
+          </li>
+          <li>
+            <span class="update-item-title">アプリアイコン刷新・自動ビルド＆SBOM・Python 直接起動整備</span>
+            <div class="update-item-body">
+              <p>文字なしシンボル単体版（v6）へのアイコン刷新、GitHub Actions による自動テスト／ビルドおよび CycloneDX v1.6 SBOM（<code>.cdx.json</code>）のリリース添付、Python 環境からの直接起動手順・<code>run_mesa.bat</code> 整備を実施しました。</p>
+            </div>
+          </li>
+        </ul>
+        <p class="update-note">
+          関連ページ：<a href="./open-beta.html">Open Beta について</a> ／ <a href="./environments.html">テスト環境と本番環境</a> ／ <a href="./download.html">ダウンロード・参加案内</a>
+        </p>
+      </article>
+
       <article class="detail-card update-entry" id="update-2026-12-12">
         <div class="update-meta">
           <time class="update-date" datetime="2026-12-12">2026年12月12日</time>
@@ -237,10 +289,30 @@
           Open Beta 版の公開に向けた機能整備と検証を踏まえ、モデル設定・システム指示・エラー案内・利用規約確認画面を統合しました。
         </p>
         <ul class="update-list">
-          <li><strong>新規プロファイル既定モデルを <code>gemini-3.8-flash</code> へ更新し、利用可能モデル候補を整理：</strong>テスト環境・本番環境とも新規作成時の初期モデルを <code>gemini-3.8-flash</code> に揃えました。AI 接続設定の候補一覧は利用可能なモデル（Google AI Studio：<code>3.6</code> / <code>3.8</code> / <code>4-hydrogen</code>、Vertex AI：<code>3.5</code> / <code>3.8</code>）へ整理し、設定画面左下に疎通確認済みモデルのメモを表示しています。</li>
-          <li><strong>一部不明瞭な音声箇所への要確認コメント付与：</strong>雑音や小声等で音声の一部が聞き取りにくい場合でも無理に推測で補完せず「詳細不明」または省略する原則を維持したうえで、一部不明瞭な状態で文字化された箇所には「<code>（不明瞭部分あり要確認）</code>」を付記するよう固定システム指示を改善しました。</li>
-          <li><strong>サーバー混雑（<code>503</code>）や未対応モデル（<code>404</code>）等の日本語エラー案内を強化：</strong>API 通信や接続テストで一時的な混雑（<code>503</code>）やモデル未検出（<code>404</code>）等が発生した際、先頭にエラー番号を明示したうえで別モデル選択や時間変更を促す日本語案内を表示するようにしました。</li>
-          <li><strong>初回起動時の利用規約（第15版）全文同意画面を追加：</strong>初回起動時および規約改訂時に利用規約全文を表示して同意確認を行い、同意しない場合はそのまま終了します。同意後はメイン画面左下の「利用規約・免責事項」リンクからいつでも再確認できます。また環境種別の画面表記も「テスト環境」「本番環境」へ統一しました。</li>
+          <li>
+            <span class="update-item-title">新規プロファイル既定モデルを <code>gemini-3.8-flash</code> へ更新し、利用可能モデル候補を整理</span>
+            <div class="update-item-body">
+              <p>テスト環境・本番環境とも新規作成時の初期モデルを <code>gemini-3.8-flash</code> に揃えました。AI 接続設定の候補一覧は利用可能なモデル（Google AI Studio：<code>3.6</code> / <code>3.8</code> / <code>4-hydrogen</code>、Vertex AI：<code>3.5</code> / <code>3.8</code>）へ整理し、設定画面左下に疎通確認済みモデルのメモを表示しています。</p>
+            </div>
+          </li>
+          <li>
+            <span class="update-item-title">一部不明瞭な音声箇所への要確認コメント付与</span>
+            <div class="update-item-body">
+              <p>雑音や小声等で音声の一部が聞き取りにくい場合でも無理に推測で補完せず「詳細不明」または省略する原則を維持したうえで、一部不明瞭な状態で文字化された箇所には「<code>（不明瞭部分あり要確認）</code>」を付記するよう固定システム指示を改善しました。</p>
+            </div>
+          </li>
+          <li>
+            <span class="update-item-title">サーバー混雑（<code>503</code>）や未対応モデル（<code>404</code>）等の日本語エラー案内を強化</span>
+            <div class="update-item-body">
+              <p>API 通信や接続テストで一時的な混雑（<code>503</code>）やモデル未検出（<code>404</code>）等が発生した際、先頭にエラー番号を明示したうえで別モデル選択や時間変更を促す日本語案内を表示するようにしました。</p>
+            </div>
+          </li>
+          <li>
+            <span class="update-item-title">初回起動時の利用規約（第15版）全文同意画面を追加</span>
+            <div class="update-item-body">
+              <p>初回起動時および規約改訂時に利用規約全文を表示して同意確認を行い、同意しない場合はそのまま終了します。同意後はメイン画面左下の「利用規約・免責事項」リンクからいつでも再確認できます。また環境種別の画面表記も「テスト環境」「本番環境」へ統一しました。</p>
+            </div>
+          </li>
         </ul>
         <p class="update-note">
           関連ページ：<a href="./open-beta.html">Open Beta について</a> ／ <a href="./test-connection-settings.html">AI接続設定ガイド</a> ／ <a href="./download.html">ダウンロード・参加案内</a>
@@ -258,9 +330,24 @@
           Gemini モデル世代間の仕様差および Google Cloud 認証（ADC）失効時への対応を実装し、Open Beta 版へ反映しました。
         </p>
         <ul class="update-list">
-          <li><strong>モデル選択 UI と実処理モデル不一致の検知・通知：</strong>AI 接続設定のモデル欄を候補選択と手入力（任意モデル名の指定）の両対応へ改善しました。API 応答の実処理モデル識別子（<code>model_version</code>）を確認し、設定モデルと異なるモデルで自動処理された場合も設定値を自動上書きせず、警告ダイアログとヘッダの紫色表示（「別モデル動作中」）で通知します。</li>
-          <li><strong>モデル定義に基づく <code>temperature</code> 送信出し分け：</strong>同梱モデル一覧（<code>model_catalog.json</code>）を参照し、<code>Gemini 3.5</code> 系以下には <code>temperature=0.0</code> を指定する一方、<code>Gemini 3.6</code> 以降や未記載モデルには <code>temperature</code> を指定せずに送信します。一覧欠損・破損時は送信前に確認ダイアログを表示し、監査ログへ実処理モデルと指定有無を記録します。</li>
-          <li><strong>Vertex AI（ADC 認証）失効時の検知・再認証案内：</strong>Google Cloud の ADC 認証が失効・未検出となった場合の検知を強化し、日本語のエラー案内から「AI接続設定」の再確認へ誘導します。エラー検知時は本番環境・テスト環境双方の Vertex AI 接続確認状態を未確認へ戻します。</li>
+          <li>
+            <span class="update-item-title">モデル選択 UI と実処理モデル不一致の検知・通知</span>
+            <div class="update-item-body">
+              <p>AI 接続設定のモデル欄を候補選択と手入力（任意モデル名の指定）の両対応へ改善しました。API 応答の実処理モデル識別子（<code>model_version</code>）を確認し、設定モデルと異なるモデルで自動処理された場合も設定値を自動上書きせず、警告ダイアログとヘッダの紫色表示（「別モデル動作中」）で通知します。</p>
+            </div>
+          </li>
+          <li>
+            <span class="update-item-title">モデル定義に基づく <code>temperature</code> 送信出し分け</span>
+            <div class="update-item-body">
+              <p>同梱モデル一覧（<code>model_catalog.json</code>）を参照し、<code>Gemini 3.5</code> 系以下には <code>temperature=0.0</code> を指定する一方、<code>Gemini 3.6</code> 以降や未記載モデルには <code>temperature</code> を指定せずに送信します。一覧欠損・破損時は送信前に確認ダイアログを表示し、監査ログへ実処理モデルと指定有無を記録します。</p>
+            </div>
+          </li>
+          <li>
+            <span class="update-item-title">Vertex AI（ADC 認証）失効時の検知・再認証案内</span>
+            <div class="update-item-body">
+              <p>Google Cloud の ADC 認証が失効・未検出となった場合の検知を強化し、日本語のエラー案内から「AI接続設定」の再確認へ誘導します。エラー検知時は本番環境・テスト環境双方の Vertex AI 接続確認状態を未確認へ戻します。</p>
+            </div>
+          </li>
         </ul>
         <p class="update-note">
           補足：実処理モデルの表示や <code>temperature</code> 制御は設定確認の透明性を高めるものであり、AI 出力の正確性や安全性を保証するものではありません。
@@ -335,7 +422,7 @@
       <div class="footer-grid">
         <div>
           <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
-          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.0-beta.1</code>）。</p>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.1-beta.1</code>）。</p>
         </div>
         <div>
           <h2 class="footer-heading">製品・安全性</h2>
@@ -367,7 +454,7 @@
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第15版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第18版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第16版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第19版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>

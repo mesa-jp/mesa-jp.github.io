@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>テスト環境と本番環境｜MeSA</title>
-  <meta name="description" content="Open Beta（v2.1.0-beta.1）におけるテスト環境（非臨床・架空データ限定）と本番環境（Vertex AI 東京・大阪限定）の役割分担、機能比較、画面バナーでの見分け方を解説します。">
+  <meta name="description" content="Open Beta（v2.1.1-beta.1）におけるテスト環境と本番環境（Vertex AI 東京・大阪限定）の機能比較、ZDR 要件に伴う実臨床データ制限、画面バナーでの見分け方を解説します。">
   <!-- Open Graph / Social Sharing -->
   <meta property="og:site_name" content="MeSA（Medical SOAP Assistant）">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:title" content="テスト環境と本番環境｜MeSA">
-  <meta property="og:description" content="Open Beta（v2.1.0-beta.1）におけるテスト環境（非臨床・架空データ限定）と本番環境（Vertex AI 東京・大阪限定）の役割分担、機能比較、画面バナーでの見分け方を解説します。">
+  <meta property="og:description" content="Open Beta（v2.1.1-beta.1）におけるテスト環境と本番環境（Vertex AI 東京・大阪限定）の機能比較、ZDR 要件に伴う実臨床データ制限、画面バナーでの見分け方を解説します。">
   <meta property="og:url" content="https://mesa-jp.github.io/environments.html">
   <meta property="og:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <meta property="og:image:width" content="1200">
@@ -18,11 +18,11 @@
   <meta property="og:image:alt" content="MeSA（Medical SOAP Assistant）Windows 用診療記録下書き支援アプリ">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="テスト環境と本番環境｜MeSA">
-  <meta name="twitter:description" content="Open Beta（v2.1.0-beta.1）におけるテスト環境（非臨床・架空データ限定）と本番環境（Vertex AI 東京・大阪限定）の役割分担、機能比較、画面バナーでの見分け方を解説します。">
+  <meta name="twitter:description" content="Open Beta（v2.1.1-beta.1）におけるテスト環境と本番環境（Vertex AI 東京・大阪限定）の機能比較、ZDR 要件に伴う実臨床データ制限、画面バナーでの見分け方を解説します。">
   <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
-  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.0-beta.1">
+  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.1-beta.1">
   <script src="./assets/js/nav.js" defer></script>
 </head>
 <body id="top">
@@ -31,7 +31,7 @@
   <header class="site-header">
     <div class="container nav-bar">
       <a class="brand-link" href="./index.html">
-        <img class="brand-logo" src="./assets/images/mesa-icon.png" alt="" width="38" height="38">
+        <img class="brand-logo" src="./assets/images/mesa-brand-mark.png" alt="" width="38" height="38">
         <span class="brand-text-group">
           <span class="brand-name">MeSA</span>
           <span class="brand-sub">Medical SOAP Assistant</span>
@@ -157,9 +157,9 @@
     </aside>
 
     <main id="main-content" class="detail-main">
-      <div class="callout callout-warn" style="margin:0;">
-        <strong class="callout-title">Open Beta（v2.1.0-beta.1）における環境選択の原則</strong>
-        MeSA では「テスト環境」と「本番環境」の両方を選択できますが、<strong>テスト環境には実患者情報・要配慮個人情報を絶対に入力しないでください</strong>。本番環境を利用する場合も、<a href="./open-beta.html#conditions">安全利用 6 条件</a>、所属機関の規程、および Google Cloud 側の契約・設定条件を満たしたうえで、医師による事務的補助（最終照合必須）の範囲内でご利用ください。
+      <div class="callout callout-danger" style="margin:0;">
+        <strong class="callout-title">Open Beta（v2.1.1-beta.1）における環境選択と実臨床データの制限</strong>
+        MeSA では「テスト環境」と「本番環境」の両方を選択できますが、<strong>テスト環境には実患者情報・要配慮個人情報を絶対に入力しないでください</strong>。また「本番環境（Vertex AI 国内限定）」についても、Google Cloud 標準オンライン契約では不正利用監視（Abuse Monitoring）による一時保管および海外含む人手確認の対象となり得るため、人手確認や国外アクセスを構造的に回避できる新本番接続方式への刷新検証が完了するまでは<mark class="hl-danger">原則として模擬音声等による検証専用（実患者・実臨床データは投入不可）</mark>とします（※法人・Google Cloud 正規代理店経由で個別に Abuse Monitoring オプトアウト〔ZDR〕契約を取得し、<a href="./open-beta.html#conditions">安全利用 6 条件</a>・所属機関規程を満たす組織の運用を除く）。
       </div>
 
       <section id="environments" class="detail-card">
@@ -183,10 +183,11 @@
 
           <article class="surface-card env-card-prod">
             <span class="badge badge-prod">国内 Vertex AI 限定（東京・大阪）</span>
-            <h3>本番環境（診察記録下書き作成の補助）</h3>
+            <h3>本番環境（ZDR 構成刷新検証中のため原則検証専用）</h3>
             <ul style="margin:0.25rem 0 0; padding-left:1.2rem; font-size:0.93rem; color:var(--text-muted);">
               <li><strong>利用できる接続先</strong>：<strong>Google Cloud Vertex AI（ADC 認証）のみ許可</strong>（Google AI Studio は本番環境では選択不可）</li>
               <li><strong>リージョン制約</strong>：アプリ側の安全制御により<strong>国内リージョン（東京 <code>asia-northeast1</code>・大阪 <code>asia-northeast2</code>）のみを許可</strong>し、<code>global</code> や海外リージョン指定は拒否します（※大阪リージョンは時期・モデルにより利用できない場合があります）。</li>
+              <li><strong>Abuse Monitoring・ZDR に関する運用制限</strong>：本質的な懸念は一時処理そのものよりも、標準オンライン契約で有効な Abuse Monitoring により一時保管・海外含む人手確認の対象となり得る点にあります。そのため実臨床データはお控えください（人手確認を確実に断つ手段として法人／代理店経由の個別オプトアウト〔ZDR〕契約取得時を除く）。現在、標準契約でもこうした監視・保管リスクを回避できる次期本番接続方式を検証中です。</li>
               <li><strong>音声管理仕様</strong>：検証用の音声保持送信・外部音声選択は使えません。通常送信で画面表示が成功した直後に元音声削除を試行し、アプリ終了時にも残存音声の有無を確認します。</li>
             </ul>
           </article>
@@ -224,7 +225,7 @@
               <tr>
                 <td><strong>入力できる音声・用途</strong></td>
                 <td><strong>100% 架空の模擬・合成音声のみ</strong><br>（実患者情報・要配慮個人情報は厳禁）</td>
-                <td>医師の業務としての診察関連音声・口述メモ<br>（安全利用 6 条件・所属機関規程遵守が前提）</td>
+                <td>標準オンライン契約では<strong>模擬会話・合成音声等による検証専用（実臨床データ不可）</strong><br>（※法人／代理店経由で個別に Abuse Monitoring オプトアウト〔ZDR〕契約を取得した組織の運用を除く）</td>
               </tr>
               <tr>
                 <td><strong>検証用音声保持・外部音声送信</strong></td>
@@ -273,7 +274,7 @@
       <div class="footer-grid">
         <div>
           <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
-          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.0-beta.1</code>）。</p>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.1-beta.1</code>）。</p>
         </div>
         <div>
           <h2 class="footer-heading">製品・安全性</h2>
@@ -305,7 +306,7 @@
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第15版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第18版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第16版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第19版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>
