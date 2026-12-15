@@ -22,7 +22,7 @@
   <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
-  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.0-beta.1">
+  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.1-beta.1">
   <script src="./assets/js/nav.js" defer></script>
 </head>
 <body id="top">
@@ -31,7 +31,7 @@
   <header class="site-header">
     <div class="container nav-bar">
       <a class="brand-link" href="./index.html">
-        <img class="brand-logo" src="./assets/images/mesa-icon.png" alt="" width="38" height="38">
+        <img class="brand-logo" src="./assets/images/mesa-brand-mark.png" alt="" width="38" height="38">
         <span class="brand-text-group">
           <span class="brand-name">MeSA</span>
           <span class="brand-sub">Medical SOAP Assistant</span>
@@ -161,8 +161,8 @@
 
     <main id="main-content" class="detail-main">
       <div class="callout callout-warn" style="margin:0;">
-        <strong class="callout-title">まず無料枠で試したい場合は Google AI Studio（API キー）をご利用ください</strong>
-        Vertex AI は Google Cloud Billing（請求先アカウント）の紐付けが必須であり、<code>gcloud</code> CLI の導入も必要です。完全架空データで画面操作やプロンプトをまず試したい段階では、より手軽な <a href="./api-key.html">APIキー取得手順（Google AI Studio）</a> から始めることをおすすめします。
+        <strong class="callout-title">まず無料枠で試したい場合は Google AI Studio（API キー）／実臨床利用の制限について</strong>
+        Vertex AI は Google Cloud Billing（請求先アカウント）の紐付けが必須であり、<code>gcloud</code> CLI の導入も必要です。また標準オンライン契約では不正利用監視（Abuse Monitoring）による一時保管・海外含む人手確認の対象となり得るため、<strong>Open Beta 現版では法人／正規代理店経由の個別オプトアウト（ZDR）契約取得組織を除き、Vertex AI 設定時も模擬音声等での検証専用（実臨床データ不可）</strong>としています。まずは手軽な <a href="./api-key.html">APIキー取得手順（Google AI Studio）</a> からお試しください。
       </div>
 
       <div class="callout" style="margin:1rem 0 0;">
@@ -176,7 +176,7 @@
           <li><strong>ADC（Application Default Credentials）とは</strong>：API キー文字列をアプリへ手貼りする代わりに、Google Cloud CLI（<code>gcloud</code>）を通じて利用者の Google アカウントでログインし、Windows 端末内に発行された標準の認証ファイル（<code>authorized_user</code> 形式）を使って Google Cloud へ接続する仕組みです。</li>
           <li><strong>MeSA の認証方針（サービスアカウント JSON キー非対応）</strong>：情報漏えい時のリスクを抑えるため、MeSA は <strong>対話ログイン由来の <code>authorized_user</code> 形式のみ</strong> を受け付けます。サービスアカウントの秘密鍵 JSON ファイル（<code>type: "service_account"</code>）は安全のため拒否する設計です。</li>
           <li><strong>アカウント認証とプロジェクト単位の違い</strong>：ADC は「Google アカウント自身」を認証する仕組みのため、同じアカウント権限内で別の新規プロジェクトを作成して API を有効化した場合は、MeSA の「プロジェクトID」欄を書き換えるだけで接続先を切り替えられます（別アカウントに切り替える場合のみ再度 ADC 認証が必要です）。</li>
-          <li><strong>テスト環境と本番環境の違い</strong>：テスト環境では <code>global</code> 等も選べますが、<strong>本番環境では国内リージョン（東京 <code>asia-northeast1</code> または大阪 <code>asia-northeast2</code>）のみ</strong> にアプリ側で限定されます（テスト環境では実患者情報入力禁止）。</li>
+          <li><strong>テスト環境と本番環境の違い</strong>：テスト環境では <code>global</code> 等も選べますが、<strong>本番環境では国内リージョン（東京 <code>asia-northeast1</code> または大阪 <code>asia-northeast2</code>）のみ</strong> にアプリ側で限定されます（なお ZDR 要件の再評価に伴い、Open Beta 現版では法人／代理店経由の個別 ZDR オプトアウト取得時を除き、両環境とも模擬音声での検証専用としています）。</li>
         </ul>
       </section>
 
@@ -454,7 +454,7 @@
       <div class="footer-grid">
         <div>
           <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
-          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.0-beta.1</code>）。</p>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.1-beta.1</code>）。</p>
         </div>
         <div>
           <h2 class="footer-heading">製品・安全性</h2>
@@ -486,7 +486,7 @@
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第15版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第18版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第16版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第19版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>

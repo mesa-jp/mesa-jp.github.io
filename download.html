@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ダウンロード・参加案内｜MeSA</title>
-  <meta name="description" content="MeSA Open Beta v2.1.0-beta.1（Windows 64bit / MIT License）のダウンロード方法、SHA-256 確認、配布パッケージ構成、初回起動時の同意手順を案内します。">
+  <meta name="description" content="MeSA Open Beta v2.1.1-beta.1（Windows 64bit / MIT License）のダウンロード方法、SHA-256・SBOM 確認、配布パッケージ構成、初回起動時の同意手順を案内します。">
   <!-- Open Graph / Social Sharing -->
   <meta property="og:site_name" content="MeSA（Medical SOAP Assistant）">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:title" content="ダウンロード・参加案内｜MeSA">
-  <meta property="og:description" content="MeSA Open Beta v2.1.0-beta.1（Windows 64bit / MIT License）のダウンロード方法、SHA-256 確認、配布パッケージ構成、初回起動時の同意手順を案内します。">
+  <meta property="og:description" content="MeSA Open Beta v2.1.1-beta.1（Windows 64bit / MIT License）のダウンロード方法、SHA-256・SBOM 確認、配布パッケージ構成、初回起動時の同意手順を案内します。">
   <meta property="og:url" content="https://mesa-jp.github.io/download.html">
   <meta property="og:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <meta property="og:image:width" content="1200">
@@ -18,11 +18,11 @@
   <meta property="og:image:alt" content="MeSA（Medical SOAP Assistant）Windows 用診療記録下書き支援アプリ">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ダウンロード・参加案内｜MeSA">
-  <meta name="twitter:description" content="MeSA Open Beta v2.1.0-beta.1（Windows 64bit / MIT License）のダウンロード方法、SHA-256 確認、配布パッケージ構成、初回起動時の同意手順を案内します。">
+  <meta name="twitter:description" content="MeSA Open Beta v2.1.1-beta.1（Windows 64bit / MIT License）のダウンロード方法、SHA-256・SBOM 確認、配布パッケージ構成、初回起動時の同意手順を案内します。">
   <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
-  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.0-beta.1">
+  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.1-beta.1">
   <script src="./assets/js/nav.js" defer></script>
 </head>
 <body id="top">
@@ -31,7 +31,7 @@
   <header class="site-header">
     <div class="container nav-bar">
       <a class="brand-link" href="./index.html">
-        <img class="brand-logo" src="./assets/images/mesa-icon.png" alt="" width="38" height="38">
+        <img class="brand-logo" src="./assets/images/mesa-brand-mark.png" alt="" width="38" height="38">
         <span class="brand-text-group">
           <span class="brand-name">MeSA</span>
           <span class="brand-sub">Medical SOAP Assistant</span>
@@ -127,23 +127,23 @@
   <section class="page-banner">
     <div class="container">
       <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ ダウンロード・参加案内</div>
-      <h1>ダウンロード・参加案内（Open Beta <code>v2.1.0-beta.1</code>）</h1>
-      <p class="page-banner-lead">Windows 64bit 版の配布パッケージ入手方法、チェックサム検証、展開および初回起動までの手順を案内します。</p>
+      <h1>ダウンロード・参加案内（Open Beta <code>v2.1.1-beta.1</code>）</h1>
+      <p class="page-banner-lead">Windows 64bit 版の配布パッケージ入手方法、チェックサム・SBOM 検証、展開および初回起動までの手順を案内します。</p>
     </div>
   </section>
 
   <div class="detail-shell">
     <main id="main-content" class="detail-main">
-      <div class="callout callout-warn" style="margin:0;">
-        <strong class="callout-title">ダウンロード前に Open Beta の条件をご確認ください</strong>
-        MeSA は診断・治療判断の代替には使用できない事務補助ツールです。利用環境（非臨床の「テスト環境」／国内 Vertex AI 限定の「本番環境」）の使い分けや安全利用 6 条件をご確認のうえご利用ください（詳細：<a href="./open-beta.html">Open Beta について →</a>）。
+      <div class="callout callout-danger" style="margin:0;">
+        <strong class="callout-title">ダウンロード前に Open Beta の条件（人手確認回避・ZDR 方針・非臨床検証原則）をご確認ください</strong>
+        MeSA は診断・治療判断の代替には使用できない事務補助ツールです。また標準オンライン契約の Vertex AI における不正利用監視（Abuse Monitoring：一時保管および海外含む人手確認可能性）リスクの再評価に伴い、<strong>Open Beta 現版（<code>v2.1.1-beta.1</code>）では標準契約の個人利用における実患者・実臨床データの送信をお控えいただき、<mark class="hl-danger">原則として模擬音声等による検証専用</mark></strong>としてご利用ください（※法人／正規代理店経由で個別に Abuse Monitoring オプトアウト〔ZDR〕契約を取得した組織による自己責任運用を除く。詳細：<a href="./open-beta.html">Open Beta について →</a>）。
       </div>
 
       <section id="download-box" class="detail-card">
-        <span class="badge badge-ok">Open Beta v2.1.0-beta.1｜MIT License（Windows 10 / 11 64-bit）</span>
+        <span class="badge badge-ok">Open Beta v2.1.1-beta.1｜MIT License（Windows 11 64-bit 推奨）</span>
         <h2 style="margin-top:0.65rem;">1. 配布 ZIP パッケージの入手（GitHub Releases）</h2>
         <p>
-          一般利用者の方は、ソースコードではなく実行ファイル一式を含む <strong>Windows 用ビルド済み ZIP（<code>MeSA-v2.1.0-beta.1-win64.zip</code>）</strong> をダウンロードしてください（GitHub Releases ページにある <code>Source code (zip)</code> は開発者向けであり、<code>MeSA.exe</code> は含まれません）。
+          一般利用者の方は、ソースコードではなく実行ファイル一式を含む <strong>Windows 用ビルド済み ZIP（<code>MeSA-v2.1.1-beta.1-win64.zip</code>）</strong> をダウンロードしてください（GitHub Releases ページにある <code>Source code (zip)</code> は開発者向けであり、<code>MeSA.exe</code> は含まれません）。組織内検証用に CycloneDX v1.6 形式の SBOM（<code>.cdx.json</code>）もあわせて公開しています。
         </p>
 
         <div class="surface-card" style="background:var(--bg-subtle); margin:1rem 0;">
@@ -152,19 +152,20 @@
             以下のボタンから Windows 64-bit 版のビルド済み ZIP を直接ダウンロードできます。確認用 <code>.sha256</code> ファイルまたは下記の <code>SHA-256</code> ハッシュ値で整合性をご確認のうえご利用ください（公開ソースリポジトリ：<a href="https://github.com/mesa-jp/mesa" target="_blank" rel="noopener noreferrer"><code>mesa-jp/mesa</code></a>）。
           </p>
           <div class="hero-actions" style="margin-bottom:0.65rem;">
-            <a class="btn btn-primary" href="https://github.com/mesa-jp/mesa/releases/download/v2.1.0-beta.1/MeSA-v2.1.0-beta.1-win64.zip" target="_blank" rel="noopener noreferrer">📦 MeSA-v2.1.0-beta.1-win64.zip（約 44.3 MB）</a>
-            <a class="btn btn-secondary" href="https://github.com/mesa-jp/mesa/releases/tag/v2.1.0-beta.1" target="_blank" rel="noopener noreferrer">GitHub Releases（v2.1.0-beta.1）</a>
-            <a class="btn btn-secondary" href="https://github.com/mesa-jp/mesa/releases/download/v2.1.0-beta.1/MeSA-v2.1.0-beta.1-win64.zip.sha256" target="_blank" rel="noopener noreferrer">.sha256 ファイル</a>
+            <a class="btn btn-primary" href="https://github.com/mesa-jp/mesa/releases/download/v2.1.1-beta.1/MeSA-v2.1.1-beta.1-win64.zip" target="_blank" rel="noopener noreferrer">📦 MeSA-v2.1.1-beta.1-win64.zip（約 39.2 MB）</a>
+            <a class="btn btn-secondary" href="https://github.com/mesa-jp/mesa/releases/tag/v2.1.1-beta.1" target="_blank" rel="noopener noreferrer">GitHub Releases（v2.1.1-beta.1）</a>
+            <a class="btn btn-secondary" href="https://github.com/mesa-jp/mesa/releases/download/v2.1.1-beta.1/MeSA-v2.1.1-beta.1-win64.zip.sha256" target="_blank" rel="noopener noreferrer">.sha256 ファイル</a>
+            <a class="btn btn-secondary" href="https://github.com/mesa-jp/mesa/releases/download/v2.1.1-beta.1/MeSA-v2.1.1-beta.1-win64.cdx.json" target="_blank" rel="noopener noreferrer">SBOM（.cdx.json）</a>
           </div>
           <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">
-            <strong>SHA-256（<code>MeSA-v2.1.0-beta.1-win64.zip</code>）：</strong><br>
-            <code style="word-break:break-all;">69a3e100ca5e0c5cd0de393fa68013bec2794714eea9ac8ff1d01b3924934639</code>
+            <strong>SHA-256（<code>MeSA-v2.1.1-beta.1-win64.zip</code>）：</strong><br>
+            <code style="word-break:break-all;">127e28365e59b5573a78fc64c94a59ee3bc3889e2f9396007c9f34202068d6fa</code>
           </p>
         </div>
 
         <h3>ダウンロード後の整合性確認（SHA-256）</h3>
         <p>ZIP を取得した後は、PowerShell で以下のコマンドを実行し、掲載値と一致することをご確認いただくことを推奨します。</p>
-        <pre><code>Get-FileHash .\MeSA-v2.1.0-beta.1-win64.zip -Algorithm SHA256</code></pre>
+        <pre><code>Get-FileHash .\MeSA-v2.1.1-beta.1-win64.zip -Algorithm SHA256</code></pre>
       </section>
 
       <section id="package-contents" class="detail-card">
@@ -174,8 +175,8 @@
           <li><code>MeSA.exe</code>・<code>_internal/</code>（アプリケーション本体・Python ランタイム・依存ライブラリ・Opus エンコーダー一式）</li>
           <li><code>README.md</code>・<code>SETUP_GUIDE.txt</code>（全体概要・接続設定手順書）</li>
           <li><code>LICENSE.txt</code>・<code>THIRD_PARTY_NOTICES.md</code>・<code>licenses/</code>（MIT License 原文およびサードパーティライセンス表示）</li>
-          <li><code>docs/USER_TERMS_AND_DISCLAIMER.md</code>（第15版：利用規約・免責事項）</li>
-          <li><code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code>（第18版：データ取扱い・セキュリティ仕様）</li>
+          <li><code>docs/USER_TERMS_AND_DISCLAIMER.md</code>（第16版：利用規約・免責事項）</li>
+          <li><code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code>（第19版：データ取扱い・セキュリティ仕様）</li>
           <li><code>docs/USER_MANUAL.md</code>（操作マニュアル）</li>
         </ul>
       </section>
@@ -185,7 +186,7 @@
         <ol class="checklist-steps">
           <li><strong>推奨フォルダへ展開</strong>：パス長や文字化けトラブルを避けるため、日本語・全角文字・スペースを含まない短いフォルダ（例：<code>C:\MeSA\</code>）に ZIP を展開してください。</li>
           <li><strong>初回起動と Windows の保護警告について</strong>：<code>MeSA.exe</code> はコード署名を行っていない個人・β配布バイナリのため、Windows Defender SmartScreen（「Windows によって PC が保護されました」）が表示される場合があります。ファイル名・SHA-256・取得元が公式ページであることを確認のうえ、自己判断で「詳細情報」→「実行」をご確認いただくか、実行前にお使いの環境での取扱方針をご確認ください。</li>
-          <li><strong>初回起動時の利用規約確認（第15版）</strong>：起動すると利用規約全文画面が表示されます。内容を確認して同意チェックを入れて利用開始してください（同意しない場合はそのまま終了します）。設定やプロファイル情報は起動フォルダ（またはローカル設定フォルダ）の <code>app_settings.json</code> / <code>profiles.dat</code> に保存されます。</li>
+          <li><strong>初回起動時の利用規約確認（第16版）</strong>：起動すると利用規約全文画面が表示されます（<code>v2.1.0-beta.1</code> からの更新時も再同意が表示されます）。内容を確認して同意チェックを入れて利用開始してください（同意しない場合はそのまま終了します）。設定やプロファイル情報はローカル設定フォルダの <code>app_settings.json</code> / <code>profiles.dat</code> に保存されます。</li>
           <li><strong>接続設定を実施</strong>：まずは架空音声等を使う <a href="./api-key.html">AI Studio APIキー設定</a>、または Vertex AI を使う <a href="./adc-guide.html">ADC認証設定</a> を行い、<a href="./test-connection-settings.html">AI接続設定ガイド</a> に沿って接続テストを実行します。</li>
         </ol>
         <p style="margin-bottom:0; font-size:0.9rem; color:var(--text-muted);">
@@ -200,7 +201,7 @@
       <div class="footer-grid">
         <div>
           <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
-          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.0-beta.1</code>）。</p>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.1-beta.1</code>）。</p>
         </div>
         <div>
           <h2 class="footer-heading">製品・安全性</h2>
@@ -232,7 +233,7 @@
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第15版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第18版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第16版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第19版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>

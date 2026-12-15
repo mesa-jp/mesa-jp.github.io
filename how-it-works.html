@@ -22,7 +22,7 @@
   <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
-  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.0-beta.1">
+  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.1-beta.1">
   <script src="./assets/js/nav.js" defer></script>
 </head>
 <body id="top">
@@ -31,7 +31,7 @@
   <header class="site-header">
     <div class="container nav-bar">
       <a class="brand-link" href="./index.html">
-        <img class="brand-logo" src="./assets/images/mesa-icon.png" alt="" width="38" height="38">
+        <img class="brand-logo" src="./assets/images/mesa-brand-mark.png" alt="" width="38" height="38">
         <span class="brand-text-group">
           <span class="brand-name">MeSA</span>
           <span class="brand-sub">Medical SOAP Assistant</span>
@@ -129,7 +129,7 @@
       <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ 仕組み</div>
       <h1>MeSA の仕組みと設計思想</h1>
       <p class="page-banner-lead">
-        MeSA の本質と基本設計（二層プロンプト・スタンドアローンの特徴と割り切り・MIT License）、訪問診療発想の一時保存・元音声削除仕様、Gemini 採用理由および Open Beta（<code>v2.1.0-beta.1</code>）のモデル・エラー制御を解説します。
+        MeSA の本質と基本設計（二層プロンプト・スタンドアローンの特徴と割り切り・MIT License）、訪問診療発想の一時保存・元音声削除仕様、Gemini 採用理由および Open Beta（<code>v2.1.1-beta.1</code>）のモデル・エラー制御を解説します。
       </p>
     </div>
   </section>
@@ -174,7 +174,7 @@
 
         <h3>固定システムプロンプト＋ユーザープロンプトの二層構造</h3>
         <p>
-          MeSA では、利用者が「プロンプト設定」から出力形式や記載ルールを編集できる <strong>ユーザープロンプト領域（追加指示）</strong> とは別に、アプリコード側で厳格に先頭へ結合され UI からは変更できない <strong>固定システムプロンプト領域</strong> を備えています。Open Beta（<code>v2.1.0-beta.1</code>）では、入力内容にない情報を推測で補わない制御をさらに明確化し、次の基本方針を組み込んでいます。
+          MeSA では、利用者が「プロンプト設定」から出力形式や記載ルールを編集できる <strong>ユーザープロンプト領域（追加指示）</strong> とは別に、アプリコード側で厳格に先頭へ結合され UI からは変更できない <strong>固定システムプロンプト領域</strong> を備えています。Open Beta（<code>v2.1.1-beta.1</code>）では、入力内容にない情報を推測で補わない制御を明確化し、次の基本方針を組み込んでいます。
         </p>
         <ul>
           <li>提供された音声などの入力内容を SOAP 形式にまとめることに専念し、前置きや説明文を付けないこと</li>
@@ -218,7 +218,7 @@
               </tr>
               <tr>
                 <td><strong>透明性とライセンス</strong></td>
-                <td>MeSA 本体（同梱される第三者製コンポーネントを除く）は <strong>MIT License</strong>（同梱 <code>LICENSE.txt</code>）のもとで提供しています。利用開始時には初回規約同意画面で <a href="./open-beta.html">Open Beta の安全利用条件（第15版）</a> を明示確認する仕組みを備えています。</td>
+                <td>MeSA 本体（同梱される第三者製コンポーネントを除く）は <strong>MIT License</strong>（同梱 <code>LICENSE.txt</code>）のもとで提供しています。利用開始時には初回規約同意画面で <a href="./open-beta.html">Open Beta の安全利用条件（第16版）</a> を明示確認する仕組みを備えています。</td>
                 <td>配布パッケージ同梱のサードパーティ製ライブラリ（Python ランタイム・依存パッケージ・Opus DLL 等）には <code>THIRD_PARTY_NOTICES.md</code> および <code>licenses/</code> の各ライセンスが適用されます。また β 版の現状有姿提供であり、公式サポートや保証はありません。</td>
               </tr>
             </tbody>
@@ -284,7 +284,7 @@
       <section id="model-routing" class="detail-card">
         <h2>6. モデル選択・<code>temperature</code> 制御・リダイレクト／混雑通知仕様</h2>
         <p>
-          Open Beta（<code>v2.1.0-beta.1</code>）では、新規プロファイル作成時の既定モデルを <code>gemini-3.8-flash</code> に統一しつつ、モデル世代変更や Google 側の自動ルーティング・一時混雑へ安全に対応できる仕組みを備えています（設定方法の詳細は <a href="./test-connection-settings.html">AI接続設定ガイド →</a>）。
+          Open Beta（<code>v2.1.1-beta.1</code>）では、新規プロファイル作成時の既定モデルを <code>gemini-3.8-flash</code> に統一しつつ、モデル世代変更や Google 側の自動ルーティング・一時混雑へ安全に対応できる仕組みを備えています（設定方法の詳細は <a href="./test-connection-settings.html">AI接続設定ガイド →</a>）。
         </p>
         <ul>
           <li><strong>2026年12月12日時点のモデル一覧（プルダウン候補・手入力も可）</strong>：
@@ -310,7 +310,7 @@
       <div class="footer-grid">
         <div>
           <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
-          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.0-beta.1</code>）。</p>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.1-beta.1</code>）。</p>
         </div>
         <div>
           <h2 class="footer-heading">製品・安全性</h2>
@@ -342,7 +342,7 @@
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第15版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第18版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第16版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第19版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>
