@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>更新履歴｜MeSA</title>
-  <meta name="description" content="MeSA（Medical SOAP Assistant）の改善履歴、Open Beta v2.3.0-beta.1 の miniGUI・グローバルショートカット・設定バックアップ追加・リリース履歴を新しい順に掲載しています。">
+  <meta name="description" content="MeSA（Medical SOAP Assistant）の改善履歴、Open Beta v2.3.1-beta.1 の包括セキュリティ・安全性ハードニングおよびリリース履歴を新しい順に掲載しています。">
   <!-- Open Graph / Social Sharing -->
   <meta property="og:site_name" content="MeSA（Medical SOAP Assistant）">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:title" content="更新履歴｜MeSA">
-  <meta property="og:description" content="MeSA（Medical SOAP Assistant）の改善履歴、Open Beta v2.3.0-beta.1 の miniGUI・グローバルショートカット・設定バックアップ追加・リリース履歴を新しい順に掲載しています。">
+  <meta property="og:description" content="MeSA（Medical SOAP Assistant）の改善履歴、Open Beta v2.3.1-beta.1 の包括セキュリティ・安全性ハードニングおよびリリース履歴を新しい順に掲載しています。">
   <meta property="og:url" content="https://mesa-jp.github.io/update.html">
   <meta property="og:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="MeSA（Medical SOAP Assistant）Windows 用診療記録下書き支援アプリ">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="更新履歴｜MeSA">
-  <meta name="twitter:description" content="MeSA（Medical SOAP Assistant）の改善履歴、Open Beta v2.3.0-beta.1 の miniGUI・グローバルショートカット・設定バックアップ追加・リリース履歴を新しい順に掲載しています。">
+  <meta name="twitter:description" content="MeSA（Medical SOAP Assistant）の改善履歴、Open Beta v2.3.1-beta.1 の包括セキュリティ・安全性ハードニングおよびリリース履歴を新しい順に掲載しています。">
   <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
@@ -229,6 +229,29 @@
           本ページでは、利用者にとって重要な機能追加・AI 指示の改善・利用条件およびエラー案内の更新を記録しています。Open Beta 版の入手方法や最新条件は <a href="./open-beta.html">Open Beta について</a> および <a href="./download.html">ダウンロード・参加案内</a> をご確認ください。
         </p>
       </section>
+
+      <article class="detail-card update-entry" id="update-2026-12-21-v231">
+        <div class="update-meta">
+          <time class="update-date" datetime="2026-12-21">2026年12月21日</time>
+          <span class="badge badge-ok">Open Beta（<code>v2.3.1-beta.1</code>）</span>
+          <span class="badge badge-cat">セキュリティ・安定性ハードニング</span>
+        </div>
+        <h2>Open Beta <code>v2.3.1-beta.1</code>：セキュリティ・録音・音声署名・ZDR 接続の包括ハードニング（第1弾〜第6弾）</h2>
+        <p>
+          全ソースコードの監査に基づき、メモリ安全性・Fail-Closed 制御・録音停止時の競合・Windows 環境での一時ファイル残留リスクなどを網羅的に修正・堅牢化しました。<code>profiles.dat</code> v2・利用規約（第17版）・データ保護仕様書（第20版）に変更はなく、<code>v2.3.0-beta.1</code> からの上書き更新時も再同意や再設定は不要です。
+        </p>
+        <ul class="update-list">
+          <li>
+            <span class="badge badge-dev" style="margin-right:0.35rem; vertical-align:0.08em;">安全・暗号</span><strong>Windows DPAPI メモリ安全性と暗号・権限境界の強化</strong>：DPAPI 暗号化／復号の一時バッファ寿命と 64-bit API 型定義を修正し、<code>PRODUCTION</code> 環境で許可プロバイダー（Vertex AI / AmiVoice + Bedrock）および国内推論モデル（<code>jp.*</code>）を保存・読込の両方で一貫検証するよう厳格化しました。また、本番ビルドでのテスト用環境変数（<code>MESA_RECORDS_DIR</code>）バイパスを遮断し、規約ファイル欠損時は同意操作を無効化する Fail-Closed 制御へ強化しました。
+          </li>
+          <li>
+            <span class="badge badge-dev" style="margin-right:0.35rem; vertical-align:0.08em;">録音・音声</span><strong>録音停止順序・音声署名・Opus 一時ファイル削除の修正</strong>：録音停止時のストリーム停止→状態確定→スレッド終了待機順序を修正し、<code>MESA v2</code> クラッシュ復旧署名のパック不整合修正、<code>opus_encoder</code> 失敗時のハンドル解放後削除（Windows での一時音声残留解消）、および日本語フォルダ名・ファイル名での正常変換確認を行いました。
+          </li>
+          <li>
+            <span class="badge badge-dev" style="margin-right:0.35rem; vertical-align:0.08em;">ZDR・UI</span><strong>ZDR プロバイダー・ログ秘匿・UI 安定性の改善</strong>：AmiVoice <code>/v1/nolog/recognize</code> URL 完全一致検証、Bedrock 停止理由／HTTP 400 分類・<code>temperature</code> 省略・リダイレクト禁止、Gemini 応答安全取得・ADC/API キー実行時秘匿登録、設定バックアップ検証強化、miniGUI の重複座標保存解消・破棄後保護、「⚙ その他設定」のコピー後タイマー解除と <code>.md</code> 未関連付け時のメモ帳フォールバックなどを反映しました（全 <strong>52 モジュール / 761 テスト</strong> パス）。
+          </li>
+        </ul>
+      </article>
 
       <article class="detail-card update-entry" id="update-2026-12-20-v230">
         <div class="update-meta">
@@ -512,7 +535,7 @@
       <div class="footer-grid">
         <div>
           <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
-          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.3.0-beta.1</code>）。</p>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.3.1-beta.1</code>）。</p>
         </div>
         <div>
           <h2 class="footer-heading">製品・安全性</h2>
