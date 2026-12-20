@@ -1,35 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 282" role="img" aria-labelledby="env-title env-desc">
-  <title id="env-title">MeSA テスト環境と本番環境の違い</title>
-  <desc id="env-desc">Google AI StudioとVertex AIの両方・検証用音声保持機能が使えるテスト環境と、AI Studioを禁止し国内限定Vertex AIと挿入後・終了時の音声削除試行設計を備えた本番環境との比較図</desc>
-  <rect width="960" height="282" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 318" role="img" aria-labelledby="env-title env-desc">
+  <title id="env-title">MeSA テスト環境と本番環境の違い（3経路対応）</title>
+  <desc id="env-desc">AI Studio・AmiVoice+Bedrock・Vertex AIのすべてと検証用音声保持機能が使えるテスト環境と、AI Studioを禁止し国内ZDR推奨のAmiVoice+Bedrockおよび法人ZDR向けVertex AI国内限定のみを許可する本番環境の比較図</desc>
+  <rect width="960" height="318" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
 
   <!-- Left: テスト環境 -->
-  <rect x="24" y="24" width="444" height="234" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
-  <rect x="24" y="24" width="444" height="46" rx="10" fill="#fef3c7"/>
-  <rect x="24" y="56" width="444" height="14" fill="#fef3c7"/>
-  <text x="44" y="53" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="14.5" font-weight="bold" fill="#78350f">テスト環境（Google AI Studio／Vertex AI）</text>
+  <rect x="24" y="22" width="444" height="274" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+  <rect x="24" y="22" width="444" height="46" rx="10" fill="#fef3c7"/>
+  <rect x="24" y="54" width="444" height="14" fill="#fef3c7"/>
+  <text x="44" y="51" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="14" font-weight="bold" fill="#78350f">テスト環境（AI Studio／AmiVoice+Bedrock／Vertex AI）</text>
 
-  <text x="44" y="96" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" font-weight="bold" fill="#0f2942">• AI Studio：数ステップ発行＋無料枠で試用・調整</text>
-  <text x="44" y="120" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" fill="#334155">• Vertex AI：海外・global 含む最新モデルの検証可</text>
-  <text x="44" y="144" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" fill="#334155">• 検証用：「音声を残して送信」「外部音声選択」に対応</text>
+  <text x="44" y="92" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" font-weight="bold" fill="#0f2942">• Google AI Studio：無料枠・最短で試用とプロンプト調整</text>
+  <text x="44" y="116" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" fill="#334155">• AmiVoice + Bedrock：本番同等の2段階経路を模擬音声で検証</text>
+  <text x="44" y="140" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" fill="#334155">• Vertex AI：海外・global 含む最新マルチモーダルモデル検証</text>
+  <text x="44" y="164" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" fill="#334155">• 検証専用：「音声を残して送信」「外部音声選択」に対応</text>
 
-  <rect x="44" y="168" width="404" height="72" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
-  <text x="56" y="190" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" font-weight="bold" fill="#991b1b">ご注意：要配慮個人情報・実患者データは送信不可</text>
-  <text x="56" y="210" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11" fill="#7f1d1d">AI Studio は無料枠で学習可・有料枠でも国内リージョン指定不可の</text>
-  <text x="56" y="227" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11" fill="#7f1d1d">ため、完全架空・非臨床データ限定での比較・試用に使います</text>
+  <rect x="44" y="186" width="404" height="90" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="56" y="209" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" font-weight="bold" fill="#991b1b">ご注意：要配慮個人情報・実患者データは送信厳禁</text>
+  <text x="56" y="230" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.2" fill="#7f1d1d">テスト環境は検証用音声の保持・外部音声送信が可能な設計であり、</text>
+  <text x="56" y="248" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.2" fill="#7f1d1d">AI Studio（無料枠は学習対象）等も選択できます。100% 架空の</text>
+  <text x="56" y="266" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.2" fill="#7f1d1d">模擬会話・合成音声による動作確認専用としてご使用ください。</text>
 
   <!-- Right: 本番環境 -->
-  <rect x="492" y="24" width="444" height="234" rx="10" fill="#ffffff" stroke="#047857" stroke-width="2.5"/>
-  <rect x="492" y="24" width="444" height="46" rx="10" fill="#dcfce7"/>
-  <rect x="492" y="56" width="444" height="14" fill="#dcfce7"/>
-  <text x="512" y="53" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="14.5" font-weight="bold" fill="#064e3b">本番環境（Vertex AI・国内リージョン限定）</text>
+  <rect x="492" y="22" width="444" height="274" rx="10" fill="#ffffff" stroke="#047857" stroke-width="2.5"/>
+  <rect x="492" y="22" width="444" height="46" rx="10" fill="#dcfce7"/>
+  <rect x="492" y="54" width="444" height="14" fill="#dcfce7"/>
+  <text x="512" y="51" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="14" font-weight="bold" fill="#064e3b">本番環境（国内限定：AmiVoice+Bedrock 推奨／Vertex AI）</text>
 
-  <text x="512" y="96" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" font-weight="bold" fill="#0f2942">• AI Studio は使用禁止（Vertex AI のみ許可）</text>
-  <text x="512" y="120" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" fill="#334155">• 非学習契約前提＋東京・大阪リージョン限定</text>
-  <text x="512" y="144" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" fill="#334155">• 音声保持機能なし（挿入後・終了時に削除試行）</text>
+  <text x="512" y="92" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" font-weight="bold" fill="#065f46">• 推奨：AmiVoice (nolog) ＋ Amazon Bedrock (東京/JP)</text>
+  <text x="512" y="116" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" fill="#334155">• 法人 ZDR 向け：Vertex AI（東京・大阪限定／個別ZDR要）</text>
+  <text x="512" y="140" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" fill="#334155">• Google AI Studio・国外リージョン・global 指定は自動拒否</text>
+  <text x="512" y="164" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12.5" fill="#334155">• 音声保持機能なし（画面表示直後・終了時に元WAV削除試行）</text>
 
-  <rect x="512" y="168" width="404" height="72" rx="6" fill="#fffbeb" stroke="#f59e0b"/>
-  <text x="524" y="190" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.2" font-weight="bold" fill="#92400e">ご注意：本番環境のみで適合を保証するものではありません</text>
-  <text x="524" y="210" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11" fill="#78350f">3省2ガイドラインの要件、Google 側の契約・設定、および</text>
-  <text x="524" y="227" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11" fill="#78350f">院内の運用ルールをご自身で確認のうえご利用ください</text>
+  <rect x="512" y="186" width="404" height="90" rx="6" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="524" y="209" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.5" font-weight="bold" fill="#92400e">ご注意：AWS 側 ZDR 設定および院内規程の確認が必要です</text>
+  <text x="524" y="230" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.2" fill="#78350f">AmiVoice+Bedrock は AWS コンソールで「データ保持なし」を</text>
+  <text x="524" y="248" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.2" fill="#78350f">有効化して運用します。Vertex AI は標準契約で人手確認対象と</text>
+  <text x="524" y="266" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.2" fill="#78350f">なるため、法人／代理店経由の個別 ZDR 承認取得組織限定です。</text>
 </svg>

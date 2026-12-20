@@ -22,8 +22,8 @@
   <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
-  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.1-beta.1">
-  <script src="./assets/js/nav.js" defer></script>
+  <link rel="stylesheet" href="./assets/css/site.css?v=2.2.0-beta.1">
+  <script src="./assets/js/nav.js?v=2.2.0-beta.1" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -70,13 +70,15 @@
               ガイド <span class="nav-caret" aria-hidden="true">▼</span>
             </button>
             <div id="menu-guide" class="dropdown-panel" role="region" aria-label="ガイドサブメニュー">
-                            <ul class="dropdown-list">
-                <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
-                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順（AI Studio）</span></a></li>
-                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証ガイド（Vertex AI）</span></a></li>
-                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">AI接続設定ガイド</span></a></li>
-                <li><a class="dropdown-link" href="./update.html"><span class="dropdown-title">更新履歴</span></a></li>
-                <li><a class="dropdown-link" href="./faq.html"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
+                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順（AI Studio・テスト用）</span></a></li>
+                <li><a class="dropdown-link" href="./amivoice-guide.html"><span class="dropdown-title">AmiVoice 準備ガイド（本番・国内ZDR）</span></a></li>
+                <li><a class="dropdown-link" href="./bedrock-guide.html"><span class="dropdown-title">Amazon Bedrock 準備ガイド（本番・国内ZDR）</span></a></li>
+                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証ガイド（Vertex AI・法人ZDR向け）</span></a></li>
+                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">AI接続設定ガイド（MeSAアプリ側）</span></a></li>
+                <li><a class="dropdown-link" href="./update.html"><span class="dropdown-title">更新履歴</span></a></li>
+                <li><a class="dropdown-link" href="./faq.html"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
               </ul>
             </div>
           </li>
@@ -109,14 +111,16 @@
           </ul>
         </li>
         <li>
-          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
-                    <ul id="mob-guide" class="mobile-sub-list">
-            <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
-            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
-            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
-            <li><a href="./update.html">更新履歴</a></li>
-            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
+          <ul id="mob-guide" class="mobile-sub-list">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./api-key.html">APIキー取得手順（AI Studio・テスト用）</a></li>
+            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド（本番・国内ZDR）</a></li>
+            <li><a href="./bedrock-guide.html">Amazon Bedrock 準備ガイド（本番・国内ZDR）</a></li>
+            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI・法人ZDR向け）</a></li>
+            <li><a href="./test-connection-settings.html">AI接続設定ガイド（MeSAアプリ側）</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
           </ul>
         </li>
         <li><a class="mobile-nav-link" href="./download.html">ダウンロード・参加案内</a></li>
@@ -127,7 +131,7 @@
   <section class="page-banner">
     <div class="container">
       <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ 環境・費用 ／ Open Beta について</div>
-      <h1>MeSA Open Beta（v2.1.1-beta.1）のご案内</h1>
+      <h1>MeSA Open Beta（v2.2.0-beta.1）のご案内</h1>
       <p class="page-banner-lead">
         診察会話等の音声から SOAP 形式の診療記録下書き作成を支援する Windows デスクトップアプリ「MeSA」の Open Beta 版について、位置づけ、動作モードの使い分け、安全利用条件、およびご利用開始までの流れをまとめています。
       </p>
@@ -158,13 +162,13 @@
     </aside>
 
     <main id="main-content" class="detail-main">
-      <div class="callout callout-danger" style="margin:0;">
-        <strong class="callout-title">【重要・方針更新】現 Open Beta では原則「実臨床データの送信不可」とします（不正利用監視による人手確認リスクの再評価）</strong>
+      <div class="callout callout-ok" style="margin:0;">
+        <strong class="callout-title"><code>v2.2.0-beta.1</code> 新設：本番推奨ルート「AmiVoice (nolog) ＋ Amazon Bedrock (東京/JP)」</strong>
         <p style="margin:0.35rem 0;">
-          医療情報保護における本質的な問題は、一時キャッシュそのものよりも、Google Cloud Vertex AI の標準オンライン契約（クレジットカード払い）において<strong>不正利用監視（Abuse Monitoring）のための一時保管（最大 30〜90 日の記載）および海外拠点含む担当者による人手確認の対象となり得る点</strong>にあります。厳密な ZDR（非保持）自体が必ずしも唯一の法的要件ではないものの、Google 側の標準枠組みでは人手確認・越境アクセスリスクを確実に遮断する手段がオプトアウト／ZDR 契約枠組みとなるため、人手確認や不要な保存が生じない次期本番接続方式（国内ノーログ型音声認識＋国内リージョン ZDR 対応 LLM・閉鎖 LAN オンプレミス等）への刷新検証が完了するまで、<mark class="hl-danger">現 Open Beta（<code>v2.1.1-beta.1</code>）は原則として模擬音声等による機能検証専用とし、実患者・実臨床データの送信はお控えください</mark>。
+          個人・一般クリニックでもアカウント作成当日から国内 ZDR 設定を行える <strong>AmiVoice（ログ保存なし・医療系エンジン）＋ Amazon Bedrock（東京リージョン・アカウント設定「データ保持なし」・<code>jp.*</code> 限定）</strong> の 2 段階経路を追加しました。各サービス側の ZDR 設定と安全利用 6 条件・所属機関規程を満たしたうえで、診療記録下書き作成の事務的補助としてご利用いただけます（→ <a href="./amivoice-guide.html">導入ロードマップを見る →</a>）。
         </p>
         <p style="margin:0;">
-          ※法人・医療機関として Google Cloud の正規代理店等と契約し、<strong>個別に不正利用監視（Abuse Monitoring）のオプトアウト／ZDR 適用</strong>を取得できている組織が、安全利用 6 条件・所属機関規定を満たしたうえで自己責任で利用する場合を除きます。
+          ※一方、<strong>Google Cloud Vertex AI</strong> の標準オンライン契約（クレジットカード払い）では Abuse Monitoring（一時保管・海外含む人手確認対象）を解除できないため、法人／正規代理店経由で個別に ZDR オプトアウト契約を取得済みの組織を除き、Vertex AI および Google AI Studio は模擬音声での検証専用（実患者・実臨床データ不可）となります。
         </p>
       </div>
 
@@ -176,7 +180,7 @@
       <section id="overview" class="detail-card">
         <h2>1. Open Beta 版の位置づけと対象利用者</h2>
         <ul>
-          <li><strong>対象バージョン</strong>：MeSA Open Beta <code>v2.1.1-beta.1</code>（MIT License / <code>Copyright (c) 2026 MZCMYK</code>、現状有姿提供）</li>
+          <li><strong>対象バージョン</strong>：MeSA Open Beta <code>v2.2.0-beta.1</code>（MIT License / <code>Copyright (c) 2026 MZCMYK</code>、現状有姿提供）</li>
           <li><strong>MIT License の趣旨と透明性</strong>：著作権表示・許諾表示を残すことで、商用・非商用を問わず無償利用、<a href="https://github.com/mesa-jp/mesa" target="_blank" rel="noopener noreferrer">GitHub（mesa-jp/mesa）</a> 上のソースコード検証（中継サーバー非経由の確認等）、院内事情に合わせた改変・再配布が可能である一方、動作や利用結果について開発元は無保証・保守義務なしとなります（同梱の第三者製ライブラリ等は <code>THIRD_PARTY_NOTICES.md</code>・<code>licenses/</code> に従います）。</li>
           <li><strong>想定利用者</strong>：日本の医師免許を有する成人（満 18 歳以上）の医師による、業務および技術検証での利用を想定しています（※Google 側規約上の年齢・業務目的要件を自動的に満たすとは断定しないため、ご自身でもご確認ください）。</li>
           <li><strong>β版としての前提</strong>：Open Beta 段階のプレリリース版であり、モデル更新や外部 API 仕様変更・想定外の不具合により挙動が変わる場合があります。不具合や違和感があった場合は使用を控え、必要に応じてフィードバックをお寄せください。</li>
@@ -201,15 +205,21 @@
             <tbody>
               <tr>
                 <td><span class="badge badge-test">テスト環境</span><br>（実験・プロンプト検証）</td>
-                <td><strong>Google AI Studio</strong>（API キー）<br>または <strong>Vertex AI</strong>（ADC 認証 / <code>global</code> 等も可）</td>
+                <td><strong>Google AI Studio</strong>（無料枠あり・API キー）<br>AmiVoice＋Bedrock ／ Vertex AI も選択可</td>
                 <td><strong>100% 架空のシナリオ・模擬会話・合成音声等のみ</strong><br>（※実患者情報・要配慮個人情報・無承諾の第三者肉声は厳禁）</td>
                 <td><strong>不可（非臨床検証専用）</strong></td>
               </tr>
               <tr>
-                <td><span class="badge badge-prod">本番環境</span><br>（Vertex AI 国内限定）</td>
-                <td><strong>Google Cloud Vertex AI のみ</strong><br>（※<strong>東京 <code>asia-northeast1</code> ／ 大阪 <code>asia-northeast2</code></strong> にアプリ側で限定）</td>
-                <td>標準オンライン契約では<strong>模擬会話・合成音声等による検証専用</strong><br>（※実患者・実臨床データは投入不可。法人／代理店経由で個別に Abuse Monitoring オプトアウト〔ZDR〕契約を取得した組織による運用を除く）</td>
-                <td><mark class="hl-danger">原則不可（標準契約では非臨床限定）</mark><br>（※法人 ZDR 契約取得済み組織が自己責任で下書き作成の事務的補助として用いる場合を除く）</td>
+                <td><span class="badge badge-ok">本番環境（推奨）</span><br>（AmiVoice＋Bedrock 国内ZDR）</td>
+                <td><strong>AmiVoice（<code>/v1/nolog/recognize</code>）＋ Amazon Bedrock（東京 <code>ap-northeast-1</code> / <code>jp.*</code> 限定）</strong></td>
+                <td>AWS 側で「データ保持なし」を有効化し、安全利用 6 条件・所属機関規程を満たした診療会話等</td>
+                <td><strong>利用可（事務的補助・医師確認必須）</strong></td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-prod">本番環境（法人向け）</span><br>（Vertex AI 東京・大阪限定）</td>
+                <td><strong>Google Cloud Vertex AI（ADC 認証）</strong><br>（※東京 <code>asia-northeast1</code> ／ 大阪 <code>asia-northeast2</code> 限定）</td>
+                <td>法人／代理店経由で個別に Abuse Monitoring オプトアウト（ZDR）契約を取得済みの場合のみ実臨床可（標準契約は模擬音声検証専用）</td>
+                <td><strong>法人 ZDR 契約時のみ可</strong><br>（標準契約は非臨床限定）</td>
               </tr>
             </tbody>
           </table>
@@ -221,7 +231,7 @@
 
       <section id="conditions" class="detail-card">
         <h2>3. 安全利用 6 条件と元音声削除仕様</h2>
-        <p>同梱の利用規約（第16版）では、安全な運用のため次の <strong>6 条件</strong> を定めています。</p>
+        <p>同梱の利用規約（第17版）では、安全な運用のため次の <strong>6 条件</strong> を定めています。</p>
         <ol class="checklist-steps">
           <li>実患者情報・要配慮個人情報の不適切な入力を行わないこと（Open Beta 現版の非臨床原則・テスト環境への実データ入力禁止・国内リージョン外送信禁止・法人 ZDR 契約有無の厳守）。</li>
           <li>診断・治療方針の決定・処方・医療判断の代替には使用しないこと。</li>
@@ -241,15 +251,15 @@
         <h2>4. 初回起動時の規約同意と利用開始の流れ</h2>
         <ol class="checklist-steps">
           <li><strong>ダウンロードと展開</strong>：<a href="./download.html">ダウンロード・参加案内</a> から ZIP を取得して SHA-256 を確認し、日本語や空白を含まないフォルダ（例：<code>C:\MeSA\</code>）に展開します。</li>
-          <li><strong>初回起動時の利用規約確認（第16版）</strong>：<code>MeSA.exe</code> を起動すると利用規約全文画面が表示されます。内容を確認して同意チェックを入れて利用開始してください（同意しない場合はそのまま安全に終了し、個人情報等は外部へ送信されません）。同意後はメイン画面左下のリンクからいつでも再確認できます。</li>
-          <li><strong>マイク設定・AI 接続設定</strong>：テスト環境で試す場合は <a href="./api-key.html">APIキー取得手順</a>、本番環境や Vertex AI を使う場合は <a href="./adc-guide.html">ADC認証ガイド</a> を参考に <a href="./test-connection-settings.html">AI接続設定ガイド</a> で接続テストを実施します。</li>
-          <li><strong>模擬音声での動作確認</strong>：完全架空・合成音声等を使ってプロンプト形式や動作感を確認してください（人手確認・国外アクセス等を確実に防げる次期本番接続方式の公開まで、標準契約での実臨床音声の投入はお控えください）。</li>
+          <li><strong>初回起動時の利用規約確認（第17版）</strong>：<code>MeSA.exe</code> を起動すると利用規約全文画面が表示されます。内容を確認して同意チェックを入れて利用開始してください（同意しない場合はそのまま安全に終了し、個人情報等は外部へ送信されません）。同意後はメイン画面左下のリンクからいつでも再確認できます。</li>
+          <li><strong>マイク設定・AI 接続設定</strong>：テスト環境で試す場合は <a href="./api-key.html">AI Studio APIキー取得手順</a>、個人・一般クリニックの本番運用には <a href="./amivoice-guide.html">AmiVoice＋Amazon Bedrock 準備ガイド</a>、法人 ZDR 契約ありの組織は <a href="./adc-guide.html">Vertex AI ADC認証ガイド</a> を参考に <a href="./test-connection-settings.html">AI接続設定ガイド</a> で接続テストを実施します。</li>
+          <li><strong>模擬音声での動作確認から開始</strong>：まずは完全架空・合成音声等を使ってプロンプト形式や補助辞書の動作感を確認してください（本番運用を行う場合は、AWS コンソール側の「データ保持なし」設定や安全利用 6 条件・所属機関規程を必ずご確認ください）。</li>
         </ol>
         <figure class="visual-card" style="margin:0.85rem 0 0; max-width:680px;">
           <a class="figure-zoom" href="./assets/images/mesa-terms-consent.jpg" target="_blank" rel="noopener noreferrer">
             <img src="./assets/images/mesa-terms-consent.jpg" alt="MeSA 初回起動時の利用規約および免責事項確認・同意画面">
           </a>
-          <figcaption>初回起動時の利用規約確認画面（第15版時の画面例・現行は第16版）：全文を確認のうえ同意チェックを入れ、「同意して利用を開始する」をクリックします。<span class="zoom-note">（<a href="./assets/images/mesa-terms-consent.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
+          <figcaption>初回起動時の利用規約確認画面（第15版時の画面例・現行は第17版）：全文を確認のうえ同意チェックを入れ、「同意して利用を開始する」をクリックします。<span class="zoom-note">（<a href="./assets/images/mesa-terms-consent.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
         </figure>
       </section>
 
@@ -272,7 +282,7 @@
       <div class="footer-grid">
         <div>
           <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
-          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.1-beta.1</code>）。</p>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.2.0-beta.1</code>）。</p>
         </div>
         <div>
           <h2 class="footer-heading">製品・安全性</h2>
@@ -294,17 +304,19 @@
         </div>
         <div>
           <h2 class="footer-heading">ガイド・記録</h2>
-                    <ul class="footer-links">
-            <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
-            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
-            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
-            <li><a href="./update.html">更新履歴</a></li>
-            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          <ul class="footer-links">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド</a></li>
+            <li><a href="./bedrock-guide.html">Amazon Bedrock 準備ガイド</a></li>
+            <li><a href="./api-key.html">APIキー取得（AI Studio）</a></li>
+            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
+            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第16版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第19版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第17版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第20版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>

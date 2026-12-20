@@ -22,8 +22,8 @@
   <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
-  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.1-beta.1">
-  <script src="./assets/js/nav.js" defer></script>
+  <link rel="stylesheet" href="./assets/css/site.css?v=2.2.0-beta.1">
+  <script src="./assets/js/nav.js?v=2.2.0-beta.1" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -70,13 +70,15 @@
               ガイド <span class="nav-caret" aria-hidden="true">▼</span>
             </button>
             <div id="menu-guide" class="dropdown-panel" role="region" aria-label="ガイドサブメニュー">
-                            <ul class="dropdown-list">
-                <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
-                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順（AI Studio）</span></a></li>
-                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証ガイド（Vertex AI）</span></a></li>
-                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">AI接続設定ガイド</span></a></li>
-                <li><a class="dropdown-link" href="./update.html"><span class="dropdown-title">更新履歴</span></a></li>
-                <li><a class="dropdown-link" href="./faq.html" aria-current="page"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
+                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順（AI Studio・テスト用）</span></a></li>
+                <li><a class="dropdown-link" href="./amivoice-guide.html"><span class="dropdown-title">AmiVoice 準備ガイド（本番・国内ZDR）</span></a></li>
+                <li><a class="dropdown-link" href="./bedrock-guide.html"><span class="dropdown-title">Amazon Bedrock 準備ガイド（本番・国内ZDR）</span></a></li>
+                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証ガイド（Vertex AI・法人ZDR向け）</span></a></li>
+                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">AI接続設定ガイド（MeSAアプリ側）</span></a></li>
+                <li><a class="dropdown-link" href="./update.html"><span class="dropdown-title">更新履歴</span></a></li>
+                <li><a class="dropdown-link" href="./faq.html" aria-current="page"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
               </ul>
             </div>
           </li>
@@ -109,14 +111,16 @@
           </ul>
         </li>
         <li>
-          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
-                    <ul id="mob-guide" class="mobile-sub-list">
-            <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
-            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
-            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
-            <li><a href="./update.html">更新履歴</a></li>
-            <li><a href="./faq.html" aria-current="page">よくある質問（FAQ）</a></li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
+          <ul id="mob-guide" class="mobile-sub-list">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./api-key.html">APIキー取得手順（AI Studio・テスト用）</a></li>
+            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド（本番・国内ZDR）</a></li>
+            <li><a href="./bedrock-guide.html">Amazon Bedrock 準備ガイド（本番・国内ZDR）</a></li>
+            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI・法人ZDR向け）</a></li>
+            <li><a href="./test-connection-settings.html">AI接続設定ガイド（MeSAアプリ側）</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
+            <li><a href="./faq.html" aria-current="page">よくある質問（FAQ）</a></li>
           </ul>
         </li>
         <li><a class="mobile-nav-link" href="./download.html">ダウンロード・参加案内</a></li>
@@ -136,7 +140,7 @@
     <main id="main-content" class="detail-main">
       <section class="detail-card">
         <h2>Q1. スタンドアローンなら外部へデータは送信されませんか？</h2>
-        <p><strong>いいえ、送信操作時は Google へ直接送信されます。</strong> 録音中や待機中は PC 内で完結し外部通信しませんが、「接続テスト」や「送信」を押したときは圧縮音声や指示文等がご自身の Google API / Vertex AI へ直接送信されます（詳細は <a href="./safety-privacy.html#data-flow">データ保護と利用者の責任 →</a>）。</p>
+        <p><strong>いいえ、送信操作時は選択中の外部 AI クラウドへ直接送信されます。</strong> 録音中や待機中は PC 内で完結し外部通信しませんが、「接続テスト」や「送信」を押したときは圧縮音声や指示文等がご自身の AmiVoice＋Amazon Bedrock（本番推奨）または Google AI Studio / Vertex AI へ直接送信されます（詳細は <a href="./safety-privacy.html#data-flow">データ保護と利用者の責任 →</a>）。</p>
       </section>
 
       <section class="detail-card">
@@ -151,15 +155,15 @@
 
       <section class="detail-card">
         <h2>Q4. 送信後に元の音声を聞き直して照合することはできますか？</h2>
-        <p>通常送信では、Gemini から正常な SOAP 応答を受信して画面（GUI）へ表示した直後に、プライバシー保護のため端末内の元録音 WAV ファイルの論理削除（<code>os.remove</code>）を試行します（削除後はアプリから聞き直せません）。そのため確認は<strong>「診察時のご自身の認識・記憶・手元メモ等と照合する」</strong>前提となります。架空音声でのプロンプト比較など聞き直しが必要な検証時のみ、テスト環境専用の <strong><code>⚡ 音声を残して送信 (SOAP検証用)</code></strong> または <code>📁 外部音声ファイルを選択して送信 (TEST限定)</code> をご使用ください。</p>
+        <p>通常送信では、外部 AI から正常な SOAP 応答を受信して画面（GUI）へ表示した直後に、プライバシー保護のため端末内の元録音 WAV ファイルの論理削除（<code>os.remove</code>）を試行します（削除後はアプリから聞き直せません）。そのため確認は<strong>「診察時のご自身の認識・記憶・手元メモ等と照合する」</strong>前提となります。架空音声でのプロンプト比較など聞き直しが必要な検証時のみ、テスト環境専用の <strong><code>⚡ 音声を残して送信 (SOAP検証用)</code></strong> または <code>📁 外部音声ファイルを選択して送信 (TEST限定)</code> をご使用ください。</p>
       </section>
 
       <section class="detail-card">
-        <h2>Q5. 「エラー：503（混雑）」や実処理モデルの自動変更通知、ADC 認証切れエラーが出ました。</h2>
+        <h2>Q5. 接続テスト・送信時に認証エラー（401 / 403 / 404 / 503）が出ました。</h2>
         <p>
-          <strong>HTTP 503（混雑）</strong>は Google サーバー側の一時的な高負荷によるものです。時間を置いて再試行するか、設定画面のモデル欄から別のモデルへ切り替えてください。<br>
-          <strong>実処理モデルの自動変更通知</strong>は、指定モデルから Google 側で別モデルへルーティングされたことをお知らせするものです（設定は自動上書きされないため、必要に応じて設定を見直してください）。<br>
-          <strong>ADC 認証切れエラー</strong>は Google Workspace 等のセッション期限切れで発生することがあります。<a href="./adc-guide.html">ADC認証ガイド →</a> に沿って再ログインのうえ接続テストを行ってください。
+          <strong>AmiVoice 認証エラー（<code>code=-</code>）</strong>：APIキー誤入力のほか、初回アカウント登録直後は有効化まで最大 10 分かかる場合があります。<br>
+          <strong>Amazon Bedrock 403 / 404</strong>：東京（<code>ap-northeast-1</code>）以外で発行したキーや長期キー期限切れ（403）、または Anthropic 初回ユースケースフォーム未提出（404）が主な原因です（手順：<a href="./bedrock-guide.html">Bedrock 準備ガイド →</a>）。<br>
+          <strong>Google HTTP 503（混雑）・自動モデル変更・ADC 認証切れ</strong>：時間を置いて再試行するか別モデルへ切替、ADC 失効時は <a href="./adc-cli-guide.html#expiry-revoke">CLI導入・ADC認証ガイド →</a> に沿って再認証のうえ接続テストを行ってください。
         </p>
       </section>
 
@@ -187,7 +191,7 @@
       <div class="footer-grid">
         <div>
           <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
-          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.1-beta.1</code>）。</p>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.2.0-beta.1</code>）。</p>
         </div>
         <div>
           <h2 class="footer-heading">製品・安全性</h2>
@@ -209,17 +213,19 @@
         </div>
         <div>
           <h2 class="footer-heading">ガイド・記録</h2>
-                    <ul class="footer-links">
-            <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
-            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
-            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
-            <li><a href="./update.html">更新履歴</a></li>
-            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          <ul class="footer-links">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド</a></li>
+            <li><a href="./bedrock-guide.html">Amazon Bedrock 準備ガイド</a></li>
+            <li><a href="./api-key.html">APIキー取得（AI Studio）</a></li>
+            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
+            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第16版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第19版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第17版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第20版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>

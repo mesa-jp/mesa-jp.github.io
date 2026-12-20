@@ -167,6 +167,8 @@
   }
 
   function extractCaption(link) {
+    var explicit = link.getAttribute("data-lightbox-caption");
+    if (explicit) return explicit;
     var figure = link.closest("figure");
     if (figure) {
       var figcaption = figure.querySelector("figcaption");
@@ -286,11 +288,224 @@
     });
   }
 
+  var ROADMAP_ROUTES = [
+    {
+      id: "amivoice-bedrock",
+      label: "本番推奨：AmiVoice＋Bedrock",
+      steps: [
+        { id: "amivoice", num: "1", title: "AmiVoiceでキー取得", href: "./amivoice-guide.html" },
+        { id: "aws-account", num: "2", title: "AWSアカウント作成", href: "./aws-account-guide.html" },
+        { id: "bedrock", num: "3", title: "Bedrock設定・キー取得", href: "./bedrock-guide.html" },
+        { id: "mesa-settings", num: "4", title: "MeSAで設定", href: "./test-connection-settings.html?route=amivoice-bedrock#amivoice-bedrock-steps" }
+      ],
+      extra: {
+        id: "aws-security",
+        title: "🛡 推奨安全設定（予算・MFA）",
+        href: "./aws-security-guide.html"
+      }
+    },
+    {
+      id: "aistudio",
+      label: "テスト用：AI Studio",
+      steps: [
+        { id: "aistudio-key", num: "1", title: "AI Studioでキー取得", href: "./api-key.html" },
+        { id: "mesa-settings", num: "2", title: "MeSAで設定", href: "./test-connection-settings.html?route=aistudio#register-steps" }
+      ],
+      extra: null
+    },
+    {
+      id: "vertex",
+      label: "法人ZDR：Vertex AI",
+      steps: [
+        { id: "vertex-gcp", num: "1", title: "GCP準備・API有効化", href: "./adc-guide.html" },
+        { id: "vertex-cli", num: "2", title: "CLI導入・ADC認証", href: "./adc-cli-guide.html" },
+        { id: "mesa-settings", num: "3", title: "MeSAで設定", href: "./test-connection-settings.html?route=vertex#register-steps" }
+      ],
+      extra: null
+    }
+  ];
+
+  function redirectLegacyAdcAnchors() {
+    var path = (window.location.pathname || "").toLowerCase();
+    if (!/\/adc-guide\.html$/.test(path) && path !== "adc-guide.html") return;
+    var hash = window.location.hash || "";
+    var moved = {
+      "#gcloud-install": true,
+      "#mesa-adc": true,
+      "#expiry-revoke": true,
+      "#security-notes": true
+    };
+    if (moved[hash]) {
+      window.location.replace("./adc-cli-guide.html" + hash);
+    }
+  }
+
+  function initSetupRoadmap() {
+    var host = document.querySelector(".setup-roadmap[data-roadmap-page]");
+    if (!host) return;
+
+    document.documentElement.classList.add("has-setup-roadmap");
+
+    var currentPage = host.getAttribute("data-roadmap-page") || "";
+    var defaultRoute = host.getAttribute("data-roadmap-route") || "amivoice-bedrock";
+    var mobileExpanded = false;
+
+    function syncStickyOffset() {
+      var header = document.querySelector(".site-header");
+      var hHeader = header ? header.offsetHeight : 68;
+      host.style.top = hHeader + "px";
+      var hBar = host.offsetHeight || 84;
+      document.documentElement.style.setProperty("--roadmap-sticky-offset", (hHeader + hBar + 16) + "px");
+    }
+
+    function findRoute(routeId) {
+      for (var i = 0; i < ROADMAP_ROUTES.length; i++) {
+        if (ROADMAP_ROUTES[i].id === routeId) return ROADMAP_ROUTES[i];
+      }
+      return ROADMAP_ROUTES[0];
+    }
+
+    var activeRouteId = defaultRoute;
+    if (currentPage === "mesa-settings") {
+      try {
+        var params = new URLSearchParams(window.location.search || "");
+        var qRoute = params.get("route");
+        if (qRoute && findRoute(qRoute).id === qRoute) {
+          activeRouteId = qRoute;
+        } else {
+          var saved = window.sessionStorage.getItem("mesa_setup_route");
+          if (saved && findRoute(saved).id === saved) {
+            activeRouteId = saved;
+          }
+        }
+      } catch (e) {
+        // ignore storage/URL errors
+      }
+    }
+
+    try {
+      window.sessionStorage.setItem("mesa_setup_route", activeRouteId);
+    } catch (e) {
+      // ignore storage errors
+    }
+
+    function render(routeId) {
+      var route = findRoute(routeId);
+      var currentIdx = -1;
+      var summaryBadge = "ロードマップ";
+      var summaryTitle = route.label;
+
+      for (var i = 0; i < route.steps.length; i++) {
+        if (route.steps[i].id === currentPage) {
+          currentIdx = i;
+          summaryBadge = "Step " + route.steps[i].num + "/" + route.steps.length;
+          summaryTitle = route.steps[i].title;
+          break;
+        }
+      }
+      if (route.extra && route.extra.id === currentPage) {
+        summaryBadge = "推奨設定";
+        summaryTitle = "AWS 安全設定（予算・MFA）";
+      }
+
+      var tabsHtml = ROADMAP_ROUTES.map(function (r) {
+        var isActive = r.id === route.id;
+        return (
+          '<button type="button" class="roadmap-tab' + (isActive ? " is-active" : "") + '"' +
+          ' data-route="' + r.id + '"' +
+          ' aria-pressed="' + (isActive ? "true" : "false") + '">' +
+          r.label +
+          "</button>"
+        );
+      }).join("");
+
+      var stepsHtml = route.steps.map(function (st, idx) {
+        var isCurrent = st.id === currentPage;
+        var isDone = currentIdx > -1 && idx < currentIdx;
+        var cls = "roadmap-step-link" + (isCurrent ? " is-current" : isDone ? " is-done" : "");
+        var aria = isCurrent ? ' aria-current="step"' : "";
+        var arrow = idx > 0 ? '<span class="roadmap-arrow" aria-hidden="true">→</span>' : "";
+        return (
+          '<li class="roadmap-step-item">' +
+          arrow +
+          '<a class="' + cls + '" href="' + st.href + '"' + aria + ">" +
+          '<span class="roadmap-step-num" aria-hidden="true">' + st.num + "</span>" +
+          "<span>" + st.title + "</span>" +
+          "</a>" +
+          "</li>"
+        );
+      }).join("");
+
+      var extraHtml = "";
+      if (route.extra) {
+        var isExtraCurrent = route.extra.id === currentPage;
+        extraHtml =
+          '<div class="roadmap-extra">' +
+          '<a class="roadmap-extra-link' + (isExtraCurrent ? " is-current" : "") + '"' +
+          ' href="' + route.extra.href + '"' + (isExtraCurrent ? ' aria-current="page"' : "") + ">" +
+          route.extra.title +
+          "</a>" +
+          "</div>";
+      }
+
+      host.innerHTML =
+        '<div class="container">' +
+        '<div class="roadmap-mobile-bar">' +
+        '<span class="roadmap-mobile-summary">' +
+        '<span class="roadmap-mobile-badge">' + summaryBadge + "</span>" +
+        "<span>" + summaryTitle + "</span>" +
+        "</span>" +
+        '<button type="button" class="roadmap-mobile-toggle" aria-expanded="' + (mobileExpanded ? "true" : "false") + '" aria-controls="roadmap-panel">' +
+        (mobileExpanded ? "閉じる ▲" : "手順一覧 ▼") +
+        "</button>" +
+        "</div>" +
+        '<div id="roadmap-panel" class="setup-roadmap-panel' + (mobileExpanded ? " is-open" : "") + '">' +
+        '<div class="roadmap-routes" role="group" aria-label="接続経路の切替">' +
+        '<span class="roadmap-label">接続設定ロードマップ：</span>' +
+        tabsHtml +
+        "</div>" +
+        '<div class="roadmap-steps-row">' +
+        '<ol class="roadmap-steps" aria-label="' + route.label + ' の手順">' +
+        stepsHtml +
+        "</ol>" +
+        extraHtml +
+        "</div>" +
+        "</div>" +
+        "</div>";
+
+      var mobToggle = host.querySelector(".roadmap-mobile-toggle");
+      if (mobToggle) {
+        mobToggle.addEventListener("click", function () {
+          mobileExpanded = !mobileExpanded;
+          render(route.id);
+        });
+      }
+
+      host.querySelectorAll(".roadmap-tab").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var nextId = btn.getAttribute("data-route");
+          if (!nextId) return;
+          try {
+            window.sessionStorage.setItem("mesa_setup_route", nextId);
+          } catch (e) {}
+          render(nextId);
+        });
+      });
+
+      syncStickyOffset();
+    }
+
+    render(activeRouteId);
+    window.addEventListener("resize", syncStickyOffset);
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    redirectLegacyAdcAnchors();
     document.documentElement.setAttribute("data-nav-mode", "c");
     markCurrentParents();
     initDropdowns();
     initMobileNav();
+    initSetupRoadmap();
     initImageLightbox();
   });
 })();

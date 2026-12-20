@@ -22,8 +22,8 @@
   <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
-  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.1-beta.1">
-  <script src="./assets/js/nav.js" defer></script>
+  <link rel="stylesheet" href="./assets/css/site.css?v=2.2.0-beta.1">
+  <script src="./assets/js/nav.js?v=2.2.0-beta.1" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -70,13 +70,15 @@
               ガイド <span class="nav-caret" aria-hidden="true">▼</span>
             </button>
             <div id="menu-guide" class="dropdown-panel" role="region" aria-label="ガイドサブメニュー">
-                            <ul class="dropdown-list">
-                <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
-                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順（AI Studio）</span></a></li>
-                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証ガイド（Vertex AI）</span></a></li>
-                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">AI接続設定ガイド</span></a></li>
-                <li><a class="dropdown-link" href="./update.html"><span class="dropdown-title">更新履歴</span></a></li>
-                <li><a class="dropdown-link" href="./faq.html"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
+                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順（AI Studio・テスト用）</span></a></li>
+                <li><a class="dropdown-link" href="./amivoice-guide.html"><span class="dropdown-title">AmiVoice 準備ガイド（本番・国内ZDR）</span></a></li>
+                <li><a class="dropdown-link" href="./bedrock-guide.html"><span class="dropdown-title">Amazon Bedrock 準備ガイド（本番・国内ZDR）</span></a></li>
+                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証ガイド（Vertex AI・法人ZDR向け）</span></a></li>
+                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">AI接続設定ガイド（MeSAアプリ側）</span></a></li>
+                <li><a class="dropdown-link" href="./update.html"><span class="dropdown-title">更新履歴</span></a></li>
+                <li><a class="dropdown-link" href="./faq.html"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
               </ul>
             </div>
           </li>
@@ -109,14 +111,16 @@
           </ul>
         </li>
         <li>
-          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
-                    <ul id="mob-guide" class="mobile-sub-list">
-            <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
-            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
-            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
-            <li><a href="./update.html">更新履歴</a></li>
-            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
+          <ul id="mob-guide" class="mobile-sub-list">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./api-key.html">APIキー取得手順（AI Studio・テスト用）</a></li>
+            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド（本番・国内ZDR）</a></li>
+            <li><a href="./bedrock-guide.html">Amazon Bedrock 準備ガイド（本番・国内ZDR）</a></li>
+            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI・法人ZDR向け）</a></li>
+            <li><a href="./test-connection-settings.html">AI接続設定ガイド（MeSAアプリ側）</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
           </ul>
         </li>
         <li><a class="mobile-nav-link" href="./download.html">ダウンロード・参加案内</a></li>
@@ -129,7 +133,7 @@
       <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ 環境・費用 ／ 料金・Billing</div>
       <h1>料金・Billing と利用コストの目安</h1>
       <p class="page-banner-lead">
-        MeSA 本体は無料（MIT License）で利用でき、開発元への月額利用料や中継料はありません。<br>一方で、Google の AI サービス（AI Studio / Vertex AI）側で発生する従量課金と、2026年12月12日確認時点のモデル単価・推定コストをまとめています。
+        MeSA 本体は無料（MIT License）で利用でき、開発元への月額利用料や中継料はありません。<br>ご自身が契約する <strong>AmiVoice・Amazon Bedrock（AWS）・Google（AI Studio / Vertex AI）</strong> 側で発生する従量課金と、2026年12月確認時点のコスト目安をまとめています。
       </p>
     </div>
   </section>
@@ -159,10 +163,14 @@
 
     <main id="main-content" class="detail-main">
       <section id="cost-structure" class="detail-card">
-        <h2>1. MeSA 自体の費用と Google 実費のみが掛かる仕組み</h2>
+        <h2>1. MeSA 自体の費用と各クラウド実費のみが掛かる仕組み</h2>
         <ul>
           <li><strong>MeSA ソフトウェア本体</strong>：無料（MIT License）。初期費用・月額ライセンス料・1回あたりの中継手数料を MeSA 開発元へ支払う必要はありません。</li>
-          <li><strong>Google AI サービス利用料</strong>：MeSA は利用者の PC からご自身の Google アカウント／Google Cloud プロジェクト経由で Google の AI サービスへ直接送信するため、発生した API 従量課金のみを Google 社へ直接お支払いいただきます。</li>
+          <li><strong>本番推奨（AmiVoice＋Amazon Bedrock）の実費</strong>：
+            <br>・<strong>AmiVoice（医療系エンジン・ログ保存なし）</strong>：<strong>毎月 60 分（3,600 秒）まで無料利用枠あり</strong>（超過分は発話区間 1 秒単位の従量課金。最新単価は AmiVoice 公式料金表をご確認ください）。
+            <br>・<strong>Amazon Bedrock（東京 / <code>jp.anthropic.claude-sonnet-4-6</code>）</strong>：文字起こしテキストの入出力トークンに応じた従量課金（標準的な 3〜5 分診察の SOAP 生成で <strong>1 回あたり約 3〜5 円前後</strong> の実測目安・1 USD = 160 円換算。新規 AWS アカウントには最大 $100〜$200 相当のクレジット特典が付与される場合あり。予算アラート設定手順：<a href="./aws-security-guide.html">AWS 推奨安全設定 →</a>）。
+          </li>
+          <li><strong>Google AI サービス利用料（AI Studio / Vertex AI）</strong>：利用者の PC からご自身の Google アカウント／Google Cloud プロジェクト経由で直接送信するため、発生した API 従量課金のみを Google 社へ直接お支払いいただきます。</li>
         </ul>
       </section>
 
@@ -206,9 +214,42 @@
       </section>
 
       <section id="model-pricing" class="detail-card">
-        <h2>3. 確認対象モデルの公式単価比較（2026年12月12日時点）</h2>
+        <h2>3. 確認対象モデルの公式単価比較（2026年12月時点）</h2>
         <p>
-          MeSA Open Beta（<code>v2.1.1-beta.1</code>）の既定モデル <code>gemini-3.8-flash</code> および接続画面で選択候補としているモデルの公開単価（100万トークンあたり・米ドル建）は次のとおりです。なお、<code>gemini-3.6-flash</code> / <code>gemini-3.8-flash</code> は <strong>2026年12月31日まで導入価格（Introductory）が適用され、2027年1月1日から通常価格（Standard）へ移行予定</strong> と案内されています。
+          MeSA Open Beta（<code>v2.2.0-beta.1</code>）で対応している <strong>AmiVoice＋Amazon Bedrock（本番推奨・国内 ZDR）</strong> および <strong>Google（AI Studio / Vertex AI）</strong> の公開単価は次のとおりです。
+        </p>
+
+        <h3>3.1 本番推奨：AmiVoice (nolog) ＋ Amazon Bedrock（東京 / <code>jp.*</code>）</h3>
+        <div class="table-wrap" style="margin-bottom:1.1rem;">
+          <table>
+            <thead>
+              <tr>
+                <th>サービス区分</th>
+                <th>エンジン／モデル</th>
+                <th>課金単位・単価</th>
+                <th>無料枠・特典の目安</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>AmiVoice Cloud Platform</strong><br>（ログ保存なし）</td>
+                <td>医療系エンジン<br>（<code>-a-medical</code>）</td>
+                <td>発話区間 1 秒単位：<strong>0.061875 円/秒（税込）</strong><br>（1 時間あたり 222.75 円・無音区間は課金なし）</td>
+                <td><strong>毎月 60 分（3,600 秒）まで無料</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Amazon Bedrock</strong><br>（東京 <code>ap-northeast-1</code>）</td>
+                <td><code>jp.anthropic.claude-sonnet-4-6</code><br>（日本クロスリージョン推論）</td>
+                <td>入力：<strong><code>$3.30</code> / 100万トークン</strong><br>出力：<strong><code>$16.50</code> / 100万トークン</strong><br>（※国内限定 <code>jp.*</code> 推論プロファイル +10% 込み）</td>
+                <td>新規 AWS アカウントでクレジット特典（$100〜最大 $200 相当）が付与される場合あり</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3.2 Google Gemini（AI Studio / Vertex AI・2026年12月12日確認）</h3>
+        <p>
+          <code>gemini-3.6-flash</code> / <code>gemini-3.8-flash</code> は <strong>2026年12月31日まで導入価格（Introductory）が適用され、2027年1月1日から通常価格（Standard）へ移行予定</strong> と案内されています。
         </p>
 
         <div class="table-wrap">
@@ -279,15 +320,15 @@
       <section id="per-visit-estimate" class="detail-card">
         <h2>4. 1回あたりの推定料金シミュレーション（参考試算）</h2>
         <p>
-          MeSA で 10分・20分・30分の音声を送信した場合の、<strong>1回あたりの概算コスト</strong>（<code>1 USD = 160 円</code> 換算）です。公式料金改定前後を比較しやすいよう、導入価格（〜2026年末）と通常価格（2027年1月〜）の双方を併記しています。
+          MeSA で 10分・20分・30分の音声を送信した場合の、<strong>1回あたりの概算コスト</strong>（<code>1 USD = 160 円</code> 換算）です。本番推奨の <strong>AmiVoice＋Amazon Bedrock</strong> と、Google（AI Studio / Vertex AI）を同じ条件で比較しています。
         </p>
 
         <div class="callout" style="margin:0.85rem 0 1rem;">
-          <strong class="callout-title">試算の前提条件（v2.1.0-beta.1 実測に基づく概算モデル）</strong>
+          <strong class="callout-title">試算の前提条件（v2.2.0-beta.1 実測に基づく概算モデル）</strong>
           <ul style="margin:0.4rem 0 0; padding-left:1.25rem;">
-            <li><strong>固定システムプロンプト＋既定追加指示（計 約 1,756〜1,932 文字 ※辞書設定を含む）</strong>：日本語トークン換算の目安として <strong>約 1,400 トークン（テキスト入力）</strong></li>
-            <li><strong>音声入力</strong>：Gemini 公式仕様の <strong>32 トークン / 秒（＝ 1 分あたり 1,920 トークン）</strong>（10分で 19,200 / 20分で 38,400 / 30分で 57,600 トークン）</li>
-            <li><strong>出力＋Thinking（推論）トークン</strong>：会話の密度やモデル挙動による振れ幅を含め <strong>1,500〜3,000 トークン</strong> として下限〜上限を算出（実際の消費量は会話内容や追加プロンプトにより増減します）</li>
+            <li><strong>AmiVoice（医療・ログ保存なし）</strong>：録音全体のうち実発話区間を <strong>70%〜100%</strong> として <code>0.061875 円/秒（税込）</code> で算出（無音部分は課金なし。月 60 分の無料枠内であれば AmiVoice 側は 0 円）。</li>
+            <li><strong>Amazon Bedrock（<code>jp.anthropic.claude-sonnet-4-6</code>）</strong>：固定システム＋ユーザープロンプト約 1,900 トークンに、文字起こしテキスト（10分約 3,500 / 20分約 7,000 / 30分約 10,500 トークン想定）および出力（600〜1,800 トークン）を加算して算出。</li>
+            <li><strong>Google Gemini（AI Studio / Vertex AI）</strong>：固定システム＋既定追加指示（約 1,400 トークン）＋音声入力（<code>32 トークン/秒</code>＝10分で 19,200 / 20分で 38,400 / 30分で 57,600 トークン）＋出力・Thinking（1,500〜3,000 トークン）で算出。</li>
           </ul>
         </div>
 
@@ -302,6 +343,18 @@
               </tr>
             </thead>
             <tbody>
+              <tr>
+                <td><strong>【本番推奨】AmiVoice (nolog) ＋ Bedrock (東京/JP)</strong><br><span class="text-muted">月 60 分無料枠 超過後（合計）</span></td>
+                <td><strong>約 30.4 〜 43.1 円</strong><br><span class="text-muted">（AmiVoice 26〜37円＋Bedrock 4.4〜6.0円）</span></td>
+                <td><strong>約 58.8 〜 83.0 円</strong><br><span class="text-muted">（AmiVoice 52〜74円＋Bedrock 6.8〜8.7円）</span></td>
+                <td><strong>約 87.2 〜 122.7 円</strong><br><span class="text-muted">（AmiVoice 78〜111円＋Bedrock 9.2〜11.3円）</span></td>
+              </tr>
+              <tr>
+                <td><strong>【本番推奨】AmiVoice＋Bedrock（AmiVoice 無料枠内）</strong><br><span class="text-muted">毎月最初の 60 分まで（Bedrock 分のみ）</span></td>
+                <td>$0.028 〜 $0.038<br>（<strong>約 4.4 〜 6.0 円</strong>）</td>
+                <td>$0.043 〜 $0.054<br>（<strong>約 6.8 〜 8.7 円</strong>）</td>
+                <td>$0.057 〜 $0.071<br>（<strong>約 9.2 〜 11.3 円</strong>）</td>
+              </tr>
               <tr>
                 <td><strong>AI Studio 有料（3.6 / 3.8）</strong><br><span class="text-muted">導入価格（〜2026/12/31）</span></td>
                 <td>$0.0211 〜 $0.0267<br>（<strong>約 3.4 〜 4.3 円</strong>）</td>
@@ -343,8 +396,9 @@
       <section id="billing-notes" class="detail-card">
         <h2>5. 課金管理と想定外コストを防ぐ注意点</h2>
         <ul>
-          <li><strong>予算アラートの設定</strong>：Google Cloud Billing を有効化する場合は、意図しない連打やテスト送信による高額請求を防ぐため、Google Cloud コンソールの「お支払い」→「予算と上限」で月額の通知ライン（アラートのみ）を事前に設定することを強く推奨します（画像付き手順：<a href="./adc-guide.html#budget-alerts">ADC認証ガイド：予算とアラートの設定 →</a>）。</li>
-          <li><strong>API キーの漏えい対策</strong>：AI Studio の API キーや Google 認証情報が第三者に流出すると、他者の API 利用料金がご自身の請求先に課金されるおそれがあります（不要になったキーのローテーションや、MeSA 画面以外への貼り付け・ログ共有時の注意を徹底してください）。</li>
+          <li><strong>AWS 予算アラートと AmiVoice 使用量確認</strong>：Amazon Bedrock を使う場合は、AWS Budgets で月額予算アラート（例：<code>$10</code>・新規特典 $20 対象）を設定することを強く推奨します（手順：<a href="./aws-security-guide.html#budgets">AWS 推奨安全設定：予算アラート →</a>）。AmiVoice 側の無料枠残量・従量実績はマイページ「今月の使用量」からいつでも確認できます。</li>
+          <li><strong>Google Cloud の予算アラート設定</strong>：Google Cloud Billing を有効化する場合は、意図しない連打やテスト送信による高額請求を防ぐため、Google Cloud コンソールの「お支払い」→「予算と上限」で月額の通知ライン（アラートのみ）を事前に設定することを強く推奨します（画像付き手順：<a href="./adc-guide.html#budget-alerts">ADC認証ガイド：予算とアラートの設定 →</a>）。</li>
+          <li><strong>API キーの漏えい対策</strong>：AmiVoice・Bedrock・AI Studio の API キーや Google 認証情報が第三者に流出すると、他者の API 利用料金がご自身の請求先に課金されるおそれがあります（Bedrock 長期キーは 30〜90 日の期限設定と定期ローテーションを徹底してください）。</li>
           <li><strong>Vertex AI（本番環境）は課金有効プロジェクトが必須</strong>：ADC 認証を使って Vertex AI を利用するには、請求先アカウント（Cloud Billing）が紐付いた Google Cloud プロジェクトで Agent Platform API（<code>aiplatform.googleapis.com</code>）を有効化する必要があります（手順は <a href="./adc-guide.html">ADC認証ガイド →</a>）。</li>
         </ul>
       </section>
@@ -356,7 +410,7 @@
       <div class="footer-grid">
         <div>
           <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
-          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.1-beta.1</code>）。</p>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.2.0-beta.1</code>）。</p>
         </div>
         <div>
           <h2 class="footer-heading">製品・安全性</h2>
@@ -378,17 +432,19 @@
         </div>
         <div>
           <h2 class="footer-heading">ガイド・記録</h2>
-                    <ul class="footer-links">
-            <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
-            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
-            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
-            <li><a href="./update.html">更新履歴</a></li>
-            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          <ul class="footer-links">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド</a></li>
+            <li><a href="./bedrock-guide.html">Amazon Bedrock 準備ガイド</a></li>
+            <li><a href="./api-key.html">APIキー取得（AI Studio）</a></li>
+            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
+            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第16版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第19版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第17版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第20版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>

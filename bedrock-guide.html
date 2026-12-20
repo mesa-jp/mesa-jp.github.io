@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja" data-nav-mode="c">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon Bedrock 準備ガイド（東京・ZDR・APIキー取得）｜MeSA</title>
+  <meta name="description" content="Amazon Bedrock で東京リージョン（ap-northeast-1）を固定し、アカウントデータ保持モードを「データ保持なし（ZDR）」に設定、Anthropic 初回ユースケース提出と APIキー（短期12時間／長期30〜90日推奨）を発行する手順を実画面5枚で解説します。">
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:site_name" content="MeSA（Medical SOAP Assistant）">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="Amazon Bedrock 準備ガイド（東京・ZDR・APIキー取得）｜MeSA">
+  <meta property="og:description" content="Amazon Bedrock の東京リージョン固定、データ保持なし（ZDR）設定、Anthropic 初回申請、APIキー発行手順を実画面5枚で解説します。">
+  <meta property="og:url" content="https://mesa-jp.github.io/bedrock-guide.html">
+  <meta property="og:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MeSA（Medical SOAP Assistant）Windows 用診療記録下書き支援アプリ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Amazon Bedrock 準備ガイド（東京・ZDR・APIキー取得）｜MeSA">
+  <meta name="twitter:description" content="Amazon Bedrock の東京リージョン・データ保持なし・APIキー取得手順。">
+  <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
+  <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
+  <link rel="stylesheet" href="./assets/css/site.css?v=2.2.0-beta.1">
+  <script src="./assets/js/nav.js?v=2.2.0-beta.1" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="./index.html">
+        <img class="brand-logo" src="./assets/images/mesa-brand-mark.png" alt="" width="38" height="38">
+        <span class="brand-text-group">
+          <span class="brand-name">MeSA</span>
+          <span class="brand-sub">Medical SOAP Assistant</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="メインナビゲーション">
+        <ul class="nav-list">
+          <li class="nav-item"><a class="nav-link" href="./index.html">製品紹介</a></li>
+          <li class="nav-item"><a class="nav-link" href="./how-it-works.html">仕組み</a></li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-env-cost">
+              環境・費用 <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-env-cost" class="dropdown-panel" role="region" aria-label="環境・費用サブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./environments.html"><span class="dropdown-title">テスト環境と本番環境</span></a></li>
+                <li><a class="dropdown-link" href="./cost-billing.html"><span class="dropdown-title">料金・Billing</span></a></li>
+                <li><a class="dropdown-link" href="./open-beta.html"><span class="dropdown-title">Open Beta について</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-safety">
+              安全性・責任 <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-safety" class="dropdown-panel" role="region" aria-label="安全性・責任サブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./safety-privacy.html"><span class="dropdown-title">データ保護と利用者の責任</span></a></li>
+                <li><a class="dropdown-link" href="./guidelines.html"><span class="dropdown-title">3省2ガイドラインへの対応方針</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-guide">
+              ガイド <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-guide" class="dropdown-panel" role="region" aria-label="ガイドサブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
+                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順（AI Studio・テスト用）</span></a></li>
+                <li><a class="dropdown-link" href="./amivoice-guide.html"><span class="dropdown-title">AmiVoice 準備ガイド（本番・国内ZDR）</span></a></li>
+                <li><a class="dropdown-link" href="./bedrock-guide.html" aria-current="page"><span class="dropdown-title">Amazon Bedrock 準備ガイド（本番・国内ZDR）</span></a></li>
+                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証ガイド（Vertex AI・法人ZDR向け）</span></a></li>
+                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">AI接続設定ガイド（MeSAアプリ側）</span></a></li>
+                <li><a class="dropdown-link" href="./update.html"><span class="dropdown-title">更新履歴</span></a></li>
+                <li><a class="dropdown-link" href="./faq.html"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+        <a class="nav-cta" href="./download.html">ダウンロード・参加案内</a>
+      </nav>
+
+      <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">
+        メニュー ☰
+      </button>
+    </div>
+
+    <div id="mobile-nav-drawer" class="nav-mobile-drawer" role="region" aria-label="モバイルメニュー">
+      <ul class="mobile-nav-list">
+        <li><a class="mobile-nav-link" href="./index.html">製品紹介</a></li>
+        <li><a class="mobile-nav-link" href="./how-it-works.html">仕組み</a></li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-env">環境・費用 <span>＋</span></button>
+          <ul id="mob-env" class="mobile-sub-list">
+            <li><a href="./environments.html">テスト環境と本番環境</a></li>
+            <li><a href="./cost-billing.html">料金・Billing</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-safety">安全性・責任 <span>＋</span></button>
+          <ul id="mob-safety" class="mobile-sub-list">
+            <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
+            <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
+          <ul id="mob-guide" class="mobile-sub-list">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./api-key.html">APIキー取得手順（AI Studio・テスト用）</a></li>
+            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド（本番・国内ZDR）</a></li>
+            <li><a href="./bedrock-guide.html" aria-current="page">Amazon Bedrock 準備ガイド（本番・国内ZDR）</a></li>
+            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI・法人ZDR向け）</a></li>
+            <li><a href="./test-connection-settings.html">AI接続設定ガイド（MeSAアプリ側）</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          </ul>
+        </li>
+        <li><a class="mobile-nav-link" href="./download.html">ダウンロード・参加案内</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="setup-roadmap" data-roadmap-page="bedrock" data-roadmap-route="amivoice-bedrock">
+    <div class="container setup-roadmap-inner">
+      <div class="roadmap-steps-row">
+        <span class="roadmap-label">AmiVoice＋Bedrock 手順：</span>
+        <ol class="roadmap-steps">
+          <li class="roadmap-step-item"><a class="roadmap-step-link is-done" href="./amivoice-guide.html"><span class="roadmap-step-num">1</span>AmiVoiceでキー取得</a></li>
+          <li class="roadmap-step-item"><span class="roadmap-arrow">→</span><a class="roadmap-step-link is-done" href="./aws-account-guide.html"><span class="roadmap-step-num">2</span>AWSアカウント作成</a></li>
+          <li class="roadmap-step-item"><span class="roadmap-arrow">→</span><a class="roadmap-step-link is-current" href="./bedrock-guide.html" aria-current="step"><span class="roadmap-step-num">3</span>Bedrock設定・キー取得</a></li>
+          <li class="roadmap-step-item"><span class="roadmap-arrow">→</span><a class="roadmap-step-link" href="./test-connection-settings.html?route=amivoice-bedrock#amivoice-bedrock-steps"><span class="roadmap-step-num">4</span>MeSAで設定</a></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ ガイド ／ Amazon Bedrock 準備ガイド</div>
+      <h1>Step 3：Bedrock の東京固定・データ保持なし・APIキー取得</h1>
+      <p class="page-banner-lead">
+        AWS コンソールで <strong>Amazon Bedrock（東京 <code>ap-northeast-1</code>）</strong> を開き、<strong>データ保持なし（ZDR）</strong> の有効化、Anthropic 初回利用申請、および APIキーの発行までを実画面 5 枚で解説します（長期キーの再発行時にもこのページだけ見返せます）。
+      </p>
+    </div>
+  </section>
+
+  <div class="detail-shell has-sidebar">
+    <aside class="detail-sidebar" aria-label="ページ内セクション">
+      <button type="button" id="sidebar-mobile-toggle" class="sidebar-mobile-toggle" aria-expanded="false" aria-controls="sidebar-body">
+        このページの目次 <span>▼</span>
+      </button>
+      <div id="sidebar-body" class="sidebar-body">
+        <p class="sidebar-heading">Bedrock 設定の目次</p>
+        <ul class="sidebar-nav-list">
+          <li><a href="#before-start">はじめに（利用モデルの目安）</a></li>
+          <li><a href="#step-1">1. リージョンを「東京」に固定</a></li>
+          <li><a href="#step-2">2.「データ保持なし」を保存</a></li>
+          <li><a href="#step-3">3. Anthropic 初回ユースケース提出</a></li>
+          <li><a href="#step-4">4. APIキー発行（短期／長期）</a></li>
+          <li><a href="#next-step">次のステップ・推奨安全設定</a></li>
+        </ul>
+        <p class="sidebar-heading" style="margin-top: 1.1rem;">関連ページ</p>
+        <ul class="sidebar-nav-list">
+          <li><a href="./aws-account-guide.html">Step 2：AWSアカウント作成</a></li>
+          <li><a href="./test-connection-settings.html?route=amivoice-bedrock#amivoice-bedrock-steps">Step 4：MeSAで接続設定</a></li>
+          <li><a href="./aws-security-guide.html">🛡 AWS安全設定（予算・MFA）</a></li>
+          <li><a href="./cost-billing.html">概算料金（1診察あたり）</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main id="main-content" class="detail-main">
+
+      <section id="before-start" class="detail-card">
+        <h2>はじめに（MeSA が接続するリージョンとモデル）</h2>
+        <p>
+          MeSA の本番環境（<code>AmiVoice + Amazon Bedrock</code>）では、日本国内完結の推論を担保するため、接続先を <strong>東京リージョン（<code>ap-northeast-1</code>）</strong>・<strong>日本国内推論プロファイル（<code>jp.*</code>）</strong> のみに限定しています。
+        </p>
+        <ul>
+          <li><strong>疎通確認済みモデル（2026年12月時点）</strong>：<code>jp.anthropic.claude-sonnet-4-6</code>（既定値・標準アカウント＋ZDR で利用確認済み）</li>
+          <li><strong>まだ AWS アカウントをお持ちでない方</strong>：先に <a href="./aws-account-guide.html">Step 2：AWS アカウント作成 →</a> を完了してください。</li>
+        </ul>
+      </section>
+
+      <section id="step-1" class="detail-card">
+        <h2>1. Amazon Bedrock を開き、右上のリージョンを「東京」にする</h2>
+        <ol class="checklist-steps">
+          <li>AWS マネジメントコンソール上部の検索バーに <strong><code>Bedrock</code></strong> と入力し、「Amazon Bedrock」を開きます。</li>
+          <li><strong>【最重要】</strong> 初回は「米国東部（バージニア北部）」や「シドニー」が開くことがあります。画面右上のリージョン欄をクリックし、必ず <strong>「アジアパシフィック（東京）<code>ap-northeast-1</code>」</strong> へ切り替えてください。</li>
+        </ol>
+        <div class="callout callout-warn" style="margin:0.75rem 0;">
+          <strong class="callout-title">東京以外のリージョンで発行した APIキーは MeSA で 403 エラーになります</strong>
+          この後の「データ保持設定」も「APIキー発行」も、すべて右上が <strong>アジアパシフィック（東京）</strong> になっている状態で操作してください。
+        </div>
+        <figure class="visual-card" style="margin:0.85rem 0 0;">
+          <a class="figure-zoom" href="./assets/images/bedrock-01-region-tokyo.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/images/bedrock-01-region-tokyo.jpg" alt="Amazon Bedrock コンソール右上のリージョン切替メニューで 東京 ap-northeast-1 を選択する画面">
+          </a>
+          <figcaption>画像 1：Bedrock 画面右上のリージョン欄から「東京（<code>ap-northeast-1</code>）」を選択します。<span class="zoom-note">（<a href="./assets/images/bedrock-01-region-tokyo.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
+        </figure>
+      </section>
+
+      <section id="step-2" class="detail-card">
+        <h2>2.「設定」でアカウントデータ保持モードを「データ保持なし」にする</h2>
+        <ol class="checklist-steps">
+          <li>Bedrock 左メニュー最下部の <strong>「設定」</strong> をクリックします。</li>
+          <li>「呼び出しログ記録」の「モデル呼び出しのログ記録」が <strong>無効（OFF）</strong> であることを確認します。</li>
+          <li>下部の <strong>「データ保持」</strong> →「アカウントデータ保持モード」のプルダウンから <strong>「データ保持なし（推論リクエストのデータは保持されません。）」</strong> を選び、右側の <span class="ui-btn">保存</span> をクリックします。</li>
+          <li>画面上部に緑色のバナー <strong>「データ保持設定が更新されました。」</strong> と表示されれば完了です。</li>
+        </ol>
+        <figure class="visual-card" style="margin:0.85rem 0 0;">
+          <a class="figure-zoom" href="./assets/images/bedrock-02-zdr-no-retention.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/images/bedrock-02-zdr-no-retention.jpg" alt="Amazon Bedrock 設定画面で アカウントデータ保持モードを データ保持なし にして保存した状態">
+          </a>
+          <figcaption>画像 2：左メニュー「設定」から「データ保持なし」を選択して保存します（モデル呼び出しログ記録も「無効」のままにします）。<span class="zoom-note">（<a href="./assets/images/bedrock-02-zdr-no-retention.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
+        </figure>
+      </section>
+
+      <section id="step-3" class="detail-card">
+        <h2>3. Anthropic 初回ユースケース詳細を提出する（アカウント初回のみ）</h2>
+        <p>
+          AWS アカウントで初めて Claude モデルを呼び出す場合、Anthropic 社向けの初回利用目的フォーム（Use case details）の提出が 1 回だけ必要です（未提出のまま実行すると MeSA で HTTP 404 案内が表示されます）。
+        </p>
+        <ol class="checklist-steps">
+          <li>Bedrock 左メニュー下部の <strong>「従来のコンソール」</strong> を開き、左メニューの <strong>「モデルカタログ」</strong> を開きます。</li>
+          <li>画面上部の黄色い枠内にある <span class="ui-btn">Submit use case details</span> ボタンをクリックします。</li>
+          <li>フォームへ <strong>会社名・クリニック名</strong>（個人開業医・個人検証の場合はクリニック名や個人名）、<strong>Webサイト</strong>（クリニック HP 等、なければ省略可能な範囲または所属情報）、<strong>利用業界（Healthcare / Medical）</strong>、<strong>利用目的</strong>（例：医師の診療録下書き支援）を入力して送信します。</li>
+          <li>提出後、数分〜最大 15 分ほどで Claude モデルが利用可能になります。</li>
+        </ol>
+        <figure class="visual-card" style="margin:0.85rem 0 0;">
+          <a class="figure-zoom" href="./assets/images/bedrock-03-anthropic-usecase.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/images/bedrock-03-anthropic-usecase.jpg" alt="Amazon Bedrock 従来のコンソール モデルカタログ上部の Submit use case details バナー">
+          </a>
+          <figcaption>画像 3：従来のコンソール →「モデルカタログ」上部に表示される「Submit use case details」から初回申請を行います（東京リージョン表示を確認）。<span class="zoom-note">（<a href="./assets/images/bedrock-03-anthropic-usecase.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
+        </figure>
+      </section>
+
+      <section id="step-4" class="detail-card">
+        <h2>4. Amazon Bedrock APIキーを発行する（短期 12 時間 ／ 長期 30〜90 日）</h2>
+        <p>
+          通常の Bedrock コンソールへ戻り（右上が <strong>東京 <code>ap-northeast-1</code></strong> であることを再確認）、左メニューの <strong>「API キー」</strong> を開きます。用途に合わせて 2 種類のキーから選びます。
+        </p>
+        <div class="table-wrap" style="margin:0.75rem 0;">
+          <table>
+            <thead>
+              <tr>
+                <th>キー種別</th>
+                <th>向いている用途</th>
+                <th>有効期限・運用の目安</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>短期キー</strong></td>
+                <td>初回テスト・一時的な検証</td>
+                <td><strong>12 時間で自動失効</strong>。消し忘れリスクが低く、まずは試したい時に最適です。</td>
+              </tr>
+              <tr>
+                <td><strong>長期キー（推奨）</strong></td>
+                <td>日々の診療での継続利用</td>
+                <td><strong>有効期限を「30日間」または「90日間」に設定</strong>し、期限前に再発行（ローテーション）する運用を強く推奨します。<strong>「無期限」は選択しないでください。</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="visual-card" style="margin:0.85rem 0;">
+          <a class="figure-zoom" href="./assets/images/bedrock-04-api-keys-list.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/images/bedrock-04-api-keys-list.jpg" alt="Amazon Bedrock API keys 一覧画面（短期キーを生成 と 長期キーの キーを作成する ボタン）">
+          </a>
+          <figcaption>画像 4：API keys 画面。検証のみなら「短期キーを生成」、継続利用なら「長期キー」の「キーを作成する」をクリックします。<span class="zoom-note">（<a href="./assets/images/bedrock-04-api-keys-list.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
+        </figure>
+
+        <ol class="checklist-steps">
+          <li>長期キーを作成する場合は、右側に開く「API キーを作成する」パネルで <strong>有効期限を「30 日間」（または 60〜90 日間）</strong> に選び、AWS の注意事項を確認のうえ <span class="ui-btn">キーを作成する</span> をクリックします。</li>
+          <li>生成直後に表示される <strong>APIキー文字列（<code>ABSK...</code> で始まる文字列）</strong> をコピーします（※この画面を閉じると再表示できないため、そのまま Step 4 で MeSA へ貼り付けて保存してください）。</li>
+        </ol>
+        <figure class="visual-card" style="margin:0.85rem 0 0;">
+          <a class="figure-zoom" href="./assets/images/bedrock-05-longterm-key-form.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/images/bedrock-05-longterm-key-form.jpg" alt="Amazon Bedrock 長期 APIキー作成画面（有効期限 30日間 選択・セキュリティリスク注意枠・キーを作成するボタン）">
+          </a>
+          <figcaption>画像 5：長期 APIキーの作成パネル。有効期限に 30〜90 日を選び、「キーを作成する」を押して表示された文字列をコピーします。<span class="zoom-note">（<a href="./assets/images/bedrock-05-longterm-key-form.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
+        </figure>
+      </section>
+
+      <section id="next-step" class="detail-card">
+        <h2>2 つの APIキーが揃いました！次は MeSA へ登録します</h2>
+        <p>
+          Step 1 の <strong>AmiVoice APIキー</strong> と Step 3 の <strong>Amazon Bedrock APIキー</strong> が揃ったら、最後の Step 4 で MeSA アプリへ登録して接続テストを行います。
+        </p>
+        <div class="callout callout-warn" style="margin:0.85rem 0 0;">
+          <strong class="callout-title">🛡 運用開始前に「AWS 推奨安全設定（予算アラート・MFA）」もぜひ設定してください</strong>
+          想定外の課金通知（月 $10 予算アラート ※$20 クレジット特典付き）と、ルートアカウント乗っ取り防止（MFA 2段階認証）の手順を別ページにまとめています。<br>
+          → <a href="./aws-security-guide.html"><strong>AWS 安全運用の推奨追加設定（予算アラート・MFA）を見る →</strong></a>
+        </div>
+
+        <div class="callout" style="margin:1rem 0 0; background:#f8fafc; border-left-color:#94a3b8; color:#334155;">
+          <strong class="callout-title" style="color:var(--navy);">AWS および Anthropic に関する表示について</strong>
+          <p style="margin:0 0 0.45rem;">
+            本ページに掲載している Amazon Bedrock コンソール等の画面画像は操作手順を説明する目的で掲載しています。Amazon Web Services、AWS、Amazon Bedrock および関連する名称・商標は Amazon.com, Inc. またはその関連会社に、Anthropic および Claude は Anthropic, PBC に帰属します。
+          </p>
+          <p style="margin:0;">
+            本サイトはこれらの企業とは無関係の個人によって運営されており、公式サイト・公式ガイドではなく、公式な提供・推奨・承認・提携を受けたものではありません。
+          </p>
+        </div>
+
+        <nav class="step-pager" aria-label="前後ステップ移動">
+          <a class="step-pager-card" href="./aws-account-guide.html">
+            <span class="step-pager-kicker">← 前のステップ</span>
+            <span class="step-pager-title">Step 2：AWS アカウント作成</span>
+            <span class="step-pager-sub">新規アカウント登録の手順へ戻る</span>
+          </a>
+          <a class="step-pager-card step-pager-card--next" href="./test-connection-settings.html?route=amivoice-bedrock#amivoice-bedrock-steps">
+            <span class="step-pager-kicker">次のステップ →</span>
+            <span class="step-pager-title">Step 4：MeSA で接続設定</span>
+            <span class="step-pager-sub">2つのAPIキーを登録して接続テスト</span>
+          </a>
+        </nav>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.2.0-beta.1</code>）。</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">製品・安全性</h2>
+          <ul class="footer-links">
+            <li><a href="./index.html">製品紹介</a></li>
+            <li><a href="./how-it-works.html">仕組み</a></li>
+            <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
+            <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">環境・費用・提供</h2>
+          <ul class="footer-links">
+            <li><a href="./environments.html">テスト環境と本番環境</a></li>
+            <li><a href="./cost-billing.html">料金・Billing</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
+            <li><a href="./download.html">ダウンロード・参加案内</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">ガイド・記録</h2>
+          <ul class="footer-links">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド</a></li>
+            <li><a href="./bedrock-guide.html">Amazon Bedrock 準備ガイド</a></li>
+            <li><a href="./api-key.html">APIキー取得（AI Studio）</a></li>
+            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
+            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第17版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第20版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -22,8 +22,8 @@
   <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
-  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.1-beta.1">
-  <script src="./assets/js/nav.js" defer></script>
+  <link rel="stylesheet" href="./assets/css/site.css?v=2.2.0-beta.1">
+  <script src="./assets/js/nav.js?v=2.2.0-beta.1" defer></script>
   <style>
     .updates-intro {
       margin: 0;
@@ -154,13 +154,15 @@
               ガイド <span class="nav-caret" aria-hidden="true">▼</span>
             </button>
             <div id="menu-guide" class="dropdown-panel" role="region" aria-label="ガイドサブメニュー">
-                            <ul class="dropdown-list">
-                <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
-                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順（AI Studio）</span></a></li>
-                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証ガイド（Vertex AI）</span></a></li>
-                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">AI接続設定ガイド</span></a></li>
-                <li><a class="dropdown-link" href="./update.html" aria-current="page"><span class="dropdown-title">更新履歴</span></a></li>
-                <li><a class="dropdown-link" href="./faq.html"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
+                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順（AI Studio・テスト用）</span></a></li>
+                <li><a class="dropdown-link" href="./amivoice-guide.html"><span class="dropdown-title">AmiVoice 準備ガイド（本番・国内ZDR）</span></a></li>
+                <li><a class="dropdown-link" href="./bedrock-guide.html"><span class="dropdown-title">Amazon Bedrock 準備ガイド（本番・国内ZDR）</span></a></li>
+                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証ガイド（Vertex AI・法人ZDR向け）</span></a></li>
+                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">AI接続設定ガイド（MeSAアプリ側）</span></a></li>
+                <li><a class="dropdown-link" href="./update.html" aria-current="page"><span class="dropdown-title">更新履歴</span></a></li>
+                <li><a class="dropdown-link" href="./faq.html"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
               </ul>
             </div>
           </li>
@@ -193,14 +195,16 @@
           </ul>
         </li>
         <li>
-          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
-                    <ul id="mob-guide" class="mobile-sub-list">
-            <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
-            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
-            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
-            <li><a href="./update.html" aria-current="page">更新履歴</a></li>
-            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
+          <ul id="mob-guide" class="mobile-sub-list">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./api-key.html">APIキー取得手順（AI Studio・テスト用）</a></li>
+            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド（本番・国内ZDR）</a></li>
+            <li><a href="./bedrock-guide.html">Amazon Bedrock 準備ガイド（本番・国内ZDR）</a></li>
+            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI・法人ZDR向け）</a></li>
+            <li><a href="./test-connection-settings.html">AI接続設定ガイド（MeSAアプリ側）</a></li>
+            <li><a href="./update.html" aria-current="page">更新履歴</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
           </ul>
         </li>
         <li><a class="mobile-nav-link" href="./download.html">ダウンロード・参加案内</a></li>
@@ -225,6 +229,66 @@
           本ページでは、利用者にとって重要な機能追加・AI 指示の改善・利用条件およびエラー案内の更新を記録しています。Open Beta 版の入手方法や最新条件は <a href="./open-beta.html">Open Beta について</a> および <a href="./download.html">ダウンロード・参加案内</a> をご確認ください。
         </p>
       </section>
+
+      <article class="detail-card update-entry" id="update-2026-12-20">
+        <div class="update-meta">
+          <time class="update-date" datetime="2026-12-20">2026年12月20日</time>
+          <span class="badge badge-ok">Open Beta（<code>v2.2.0-beta.1</code>）</span>
+          <span class="badge badge-cat">国内 ZDR 2段階経路新設・設定ロードマップ</span>
+        </div>
+        <h2>Open Beta <code>v2.2.0-beta.1</code>：本番推奨の国内 ZDR 2段階経路「AmiVoice (nolog) ＋ Amazon Bedrock (東京/JP)」を新設、<code>profiles.dat</code> v2 化・接続ガイド大幅拡充</h2>
+        <p>
+          <code>v2.1.1-beta.1</code> で方針転換した「個人・一般クリニックでも人手確認や不要なデータ保持を回避できる本番接続方式」の第一弾として、国内ノーログ型音声認識（AmiVoice）と国内リージョン ZDR 対応 LLM（Amazon Bedrock 東京）を組み合わせた 2 段階経路を実装しました。
+        </p>
+        <ul class="update-list">
+          <li>
+            <span class="update-item-title">
+              <span class="badge badge-ok" style="margin-right:0.35rem; vertical-align:0.08em;">新機能</span>本番推奨ルート「AmiVoice (nolog / 医療系エンジン) ＋ Amazon Bedrock (東京/JP)」を追加
+            </span>
+            <div class="update-item-body">
+              <p>
+                <strong>2段階国内 ZDR 構成：</strong>第 1 段階で AmiVoice Cloud Platform のログ保存なし専用エンドポイント（<code>/v1/nolog/recognize</code>・医療系エンジン <code>-a-medical</code>・話者分離無料 ON/OFF・補助辞書の <code>profileWords</code> 自動転送）で文字起こしし、第 2 段階で Amazon Bedrock 東京リージョン（<code>ap-northeast-1</code>・日本国内推論プロファイル <code>jp.anthropic.claude-sonnet-4-6</code>）により SOAP 下書きを生成します。
+              </p>
+              <p>
+                <strong>2鍵暗号保存と一括接続テスト：</strong>AmiVoice APIキーと Amazon Bedrock APIキー（短期 12 時間／長期 30〜90 日推奨）の 2 鍵を Windows 資格情報マネージャーへ分割暗号保存します。接続テストでは AmiVoice（無音 0.2 秒疎通＝無料枠消費ゼロ）と Bedrock の両方を一括検証し、どちら側の認証・設定ミスかを日本語で切り分け案内します。
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="update-item-title update-item-title--danger">
+              <span class="badge badge-prod" style="margin-right:0.35rem; vertical-align:0.08em;">重要・互換性</span>接続設定ファイル（<code>profiles.dat</code>）の v2 形式への更新（旧版への後方互換なし）
+            </span>
+            <div class="update-item-body update-item-body--danger">
+              <p>
+                2 段階プロバイダー設定および話者分離設定の保存に対応するため、暗号化接続設定ファイル <code>profiles.dat</code> の内部フォーマットを <strong>v1 → v2</strong> へ更新しました。
+              </p>
+              <p>
+                <strong>移行と注意点：</strong>旧版（<code>v2.1.1-beta.1</code> 以前の v1 形式）の設定ファイルは <code>v2.2.0-beta.1</code> 起動時に自動で正常に読み込まれ、設定を保存したタイミングで v2 形式へ安全に移行します。一方、<mark class="hl-danger">v2 形式で保存された設定ファイルには旧バージョンへの後方互換性がなく、保存後に <code>v2.1.1-beta.1</code> 以前の旧版 MeSA へ戻して起動しても読み込めません</mark>（安全のため設定ファイルの上書きは抑止されエラー表示となります）。更新後は最新版をご利用ください。
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="update-item-title">
+              <span class="badge badge-cat" style="margin-right:0.35rem; vertical-align:0.08em;">安全設計</span>Claude 向け XML 階層プロンプト制御の強化
+            </span>
+            <div class="update-item-body">
+              <p>
+                Amazon Bedrock（Claude）向けにシステム原則とユーザー書式指定・文字起こし本文を XML タグで構造分離し、推測補完や未発話事項の創作を抑止する安全制御を強化しました。
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="update-item-title">
+              <span class="badge badge-cat" style="margin-right:0.35rem; vertical-align:0.08em;">規約・サイト</span>利用規約（第17版）・データ保護仕様書（第20版）改訂および接続設定ロードマップ新設
+            </span>
+            <div class="update-item-body">
+              <p>
+                3経路（AI Studio テスト用／AmiVoice＋Bedrock 国内 ZDR 推奨／Vertex AI 法人 ZDR 向け）の境界を反映し、利用規約を<strong>第17版</strong>、データ保護・セキュリティ仕様書を<strong>第20版</strong>へ改訂しました。製品サイトには <a href="./amivoice-guide.html">AmiVoice 準備ガイド</a>・<a href="./aws-account-guide.html">AWS アカウント作成</a>・<a href="./bedrock-guide.html">Amazon Bedrock 準備ガイド</a>・<a href="./aws-security-guide.html">AWS 推奨安全設定（予算・MFA）</a>・<a href="./adc-cli-guide.html">Vertex AI CLI導入編</a> を新設し、各ガイド上部に「接続設定ロードマップ」を配置しています。
+              </p>
+            </div>
+          </li>
+        </ul>
+      </article>
 
       <article class="detail-card update-entry" id="update-2026-12-15">
         <div class="update-meta">
@@ -422,7 +486,7 @@
       <div class="footer-grid">
         <div>
           <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
-          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.1-beta.1</code>）。</p>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.2.0-beta.1</code>）。</p>
         </div>
         <div>
           <h2 class="footer-heading">製品・安全性</h2>
@@ -444,17 +508,19 @@
         </div>
         <div>
           <h2 class="footer-heading">ガイド・記録</h2>
-                    <ul class="footer-links">
-            <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
-            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
-            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
-            <li><a href="./update.html">更新履歴</a></li>
-            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          <ul class="footer-links">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド</a></li>
+            <li><a href="./bedrock-guide.html">Amazon Bedrock 準備ガイド</a></li>
+            <li><a href="./api-key.html">APIキー取得（AI Studio）</a></li>
+            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
+            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第16版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第19版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第17版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第20版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>
