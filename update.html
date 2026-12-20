@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>更新履歴｜MeSA</title>
-  <meta name="description" content="MeSA（Medical SOAP Assistant）の改善履歴、Open Beta v2.1.1-beta.1 の ZDR 方針見直し・安全機能追加・リリース履歴を新しい順に掲載しています。">
+  <meta name="description" content="MeSA（Medical SOAP Assistant）の改善履歴、Open Beta v2.3.0-beta.1 の miniGUI・グローバルショートカット・設定バックアップ追加・リリース履歴を新しい順に掲載しています。">
   <!-- Open Graph / Social Sharing -->
   <meta property="og:site_name" content="MeSA（Medical SOAP Assistant）">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:title" content="更新履歴｜MeSA">
-  <meta property="og:description" content="MeSA（Medical SOAP Assistant）の改善履歴、Open Beta v2.1.1-beta.1 の ZDR 方針見直し・安全機能追加・リリース履歴を新しい順に掲載しています。">
+  <meta property="og:description" content="MeSA（Medical SOAP Assistant）の改善履歴、Open Beta v2.3.0-beta.1 の miniGUI・グローバルショートカット・設定バックアップ追加・リリース履歴を新しい順に掲載しています。">
   <meta property="og:url" content="https://mesa-jp.github.io/update.html">
   <meta property="og:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="MeSA（Medical SOAP Assistant）Windows 用診療記録下書き支援アプリ">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="更新履歴｜MeSA">
-  <meta name="twitter:description" content="MeSA（Medical SOAP Assistant）の改善履歴、Open Beta v2.1.1-beta.1 の ZDR 方針見直し・安全機能追加・リリース履歴を新しい順に掲載しています。">
+  <meta name="twitter:description" content="MeSA（Medical SOAP Assistant）の改善履歴、Open Beta v2.3.0-beta.1 の miniGUI・グローバルショートカット・設定バックアップ追加・リリース履歴を新しい順に掲載しています。">
   <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
@@ -229,6 +229,32 @@
           本ページでは、利用者にとって重要な機能追加・AI 指示の改善・利用条件およびエラー案内の更新を記録しています。Open Beta 版の入手方法や最新条件は <a href="./open-beta.html">Open Beta について</a> および <a href="./download.html">ダウンロード・参加案内</a> をご確認ください。
         </p>
       </section>
+
+      <article class="detail-card update-entry" id="update-2026-12-20-v230">
+        <div class="update-meta">
+          <time class="update-date" datetime="2026-12-20">2026年12月20日</time>
+          <span class="badge badge-ok">Open Beta（<code>v2.3.0-beta.1</code>）</span>
+          <span class="badge badge-cat">miniGUI・ショートカット・設定バックアップ</span>
+        </div>
+        <h2>Open Beta <code>v2.3.0-beta.1</code>：診察中・訪問診療向けの miniGUI（縦長／横長）、グローバルショートカット（<code>Ctrl+Alt+R/M</code>）、「⚙ その他設定」を追加</h2>
+        <p>
+          電子カルテ操作中や訪問診療での連続録音を快適にサポートする使い勝手アップデート（Phase 2B）を行いました。<code>profiles.dat</code> v2・利用規約（第17版）・データ保護仕様書（第20版）に変更はなく、<code>v2.2.0-beta.1</code> からの上書き移行時も再同意や再設定は不要です。
+        </p>
+        <ul class="update-list">
+          <li>
+            <span class="badge badge-ok" style="margin-right:0.35rem; vertical-align:0.08em;">新機能</span><strong>miniGUI（ミニ表示）モード（縦長コンパクト／横長バー）</strong>：左列「【録音コントロール】」右端の <code>ミニ表示</code> ボタンから小型ウィンドウへ切替可能。環境色帯（本番＝緑／テスト＝黄）・保存済み音声件数（本番／テスト）・経過時間・音量バー（無音＝橙／過大＝赤）・<code>● 録音</code> / <code>■ 停止</code> / <code>↗ 戻す</code> を表示し、最前面固定（既定 ON）・前回座標記憶に対応。誤終了防止のため右上 <code>×</code> は通常画面復帰とし、録音停止時の自動復帰は行いません。
+          </li>
+          <li>
+            <span class="badge badge-ok" style="margin-right:0.35rem; vertical-align:0.08em;">新機能</span><strong>グローバルショートカット（Windows 標準 <code>RegisterHotKey</code>）</strong>：<code>Ctrl+Alt+R</code>（録音開始／終了トグル・既定 ON）と <code>Ctrl+Alt+M</code>（miniGUI 切替・既定 ON）に対応。外部フックライブラリは不使用で、他アプリと競合時も起動を妨げず状態表示・通知します。
+          </li>
+          <li>
+            <span class="badge badge-ok" style="margin-right:0.35rem; vertical-align:0.08em;">新機能</span><strong>「⚙ その他設定」と API キー除外バックアップ</strong>：左列「【各種設定】」の 5 個目ボタンとして新設。ショートカット個別 ON/OFF・登録状態表示、miniGUI レイアウト（縦長／横長）・最前面固定、プロンプト・補助辞書・一般設定のみの安全なエクスポート／インポート（API キー・プロファイル・録音データ・同意履歴は除外、インポート前確認ダイアログ付き）、ログフォルダ・公式サイト・ライセンス通知（<code>THIRD_PARTY_NOTICES.md</code>）への導線、<code>© MZCMYK</code>・連絡先コピーボタンを集約しました。
+          </li>
+          <li>
+            <span class="badge badge-dev" style="margin-right:0.35rem; vertical-align:0.08em;">安全・CI</span><strong>CI 常設シークレット検査ゲート（<code>tools/check_secrets.py</code>）</strong>：Google・Amazon Bedrock（<code>ABSK...</code>）・AWS・AmiVoice（プレフィックスなし hex キー含む）の混入を自動検査し、マスク出力するゲートを GitHub Actions へ常設しました。またメイン画面左下に <code>公式サイト</code> リンクを追加しました。
+          </li>
+        </ul>
+      </article>
 
       <article class="detail-card update-entry" id="update-2026-12-20">
         <div class="update-meta">
