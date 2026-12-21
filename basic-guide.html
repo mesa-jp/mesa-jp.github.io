@@ -290,14 +290,15 @@
       </section>
 
       <section id="other-settings" class="detail-card">
-        <h2>7. その他設定・miniGUI・ショートカット（<code>⚙ その他設定</code>）</h2>
+        <h2>7. その他設定・外観テーマ・miniGUI・ショートカット（<code>⚙ その他設定</code>）</h2>
         <p>
-          <code>v2.3.0-beta.1</code> では、電子カルテ操作中や訪問診療での連続録音を快適に行うための便利機能を追加しました。
+          <code>v2.3.0</code>〜<code>v2.4.0-beta.1</code> では、電子カルテ操作中や暗所・訪問診療でも快適に使える機能を追加しました。
         </p>
         <ul>
+          <li><strong>外観テーマ（<code>v2.4.0-beta.1</code>）</strong>：<strong>システムに合わせる（Windows 連動・既定）</strong>／<strong>ライト</strong>／<strong>ダーク</strong> を即時切替できます。ダーク時は本番（深緑）／テスト（深アンバー）／主ボタン（深色塗り＋明枠）で眩しさを抑え、送信中・録音中など押せないボタンは統一グレーアウトで区別しやすくなっています。</li>
           <li><strong>miniGUI（<code>ミニ表示</code> ボタン）</strong>：「【録音コントロール】」右端のボタンまたは <code>Ctrl+Alt+M</code> で小型ウィンドウへ切り替えます。<strong>縦長コンパクト（3段・既定）</strong>／<strong>横長バー（1列）</strong> を設定で切替でき、環境色帯・本番／テスト保存件数・経過時間・音量バー（無音＝橙／過大＝赤）を表示します。最前面固定（既定 ON）・位置自動記憶に対応し、録音停止時の自動復帰はありません（右上 <code>×</code> は通常画面へ戻ります）。</li>
-          <li><strong>グローバルショートカット</strong>：Windows 標準 API（<code>RegisterHotKey</code>）で <code>Ctrl+Alt+R</code>（録音開始／終了トグル）と <code>Ctrl+Alt+M</code>（miniGUI 切替）に対応（既定 ON、個別 ON/OFF 可）。</li>
-          <li><strong>設定のエクスポート／インポート（API キー除外）</strong>：プロンプト・補助辞書・一般設定（診察時間追記・ショートカット・miniGUI）のみを JSON でバックアップ／復元できます（API キー・接続プロファイル・録音データ・同意履歴は除外、インポート前に確認ダイアログを表示）。</li>
+          <li><strong>グローバルショートカット</strong>：Windows 標準 API（<code>RegisterHotKey</code>・専用スレッド監視）で <code>Ctrl+Alt+R</code>（録音開始／終了トグル）と <code>Ctrl+Alt+M</code>（miniGUI 切替）に対応（既定 ON、個別 ON/OFF 可）。</li>
+          <li><strong>設定のエクスポート／インポート（API キー除外）</strong>：プロンプト・補助辞書・一般設定（外観テーマ・診察時間追記・ショートカット・miniGUI）のみを JSON でバックアップ／復元できます（API キー・接続プロファイル・録音データ・同意履歴は除外、インポート前に確認ダイアログを表示）。</li>
           <li><strong>サポート・情報</strong>：「ログフォルダを開く」「公式サイトを開く」「ライセンス通知を開く」（<code>THIRD_PARTY_NOTICES.md</code>）、および <code>© MZCMYK</code>・連絡先メール（ワンクリックコピー）を利用できます。</li>
         </ul>
       </section>

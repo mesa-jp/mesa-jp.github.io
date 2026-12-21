@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>更新履歴｜MeSA</title>
-  <meta name="description" content="MeSA（Medical SOAP Assistant）の改善履歴、Open Beta v2.3.1-beta.1 の包括セキュリティ・安全性ハードニングおよびリリース履歴を新しい順に掲載しています。">
+  <meta name="description" content="MeSA（Medical SOAP Assistant）の改善履歴、Open Beta v2.4.0-beta.1 のダークモード対応・GUI最終ハードニング・ホットキー改善およびリリース履歴を新しい順に掲載しています。">
   <!-- Open Graph / Social Sharing -->
   <meta property="og:site_name" content="MeSA（Medical SOAP Assistant）">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:title" content="更新履歴｜MeSA">
-  <meta property="og:description" content="MeSA（Medical SOAP Assistant）の改善履歴、Open Beta v2.3.1-beta.1 の包括セキュリティ・安全性ハードニングおよびリリース履歴を新しい順に掲載しています。">
+  <meta property="og:description" content="MeSA（Medical SOAP Assistant）の改善履歴、Open Beta v2.4.0-beta.1 のダークモード対応・GUI最終ハードニング・ホットキー改善およびリリース履歴を新しい順に掲載しています。">
   <meta property="og:url" content="https://mesa-jp.github.io/update.html">
   <meta property="og:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="MeSA（Medical SOAP Assistant）Windows 用診療記録下書き支援アプリ">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="更新履歴｜MeSA">
-  <meta name="twitter:description" content="MeSA（Medical SOAP Assistant）の改善履歴、Open Beta v2.3.1-beta.1 の包括セキュリティ・安全性ハードニングおよびリリース履歴を新しい順に掲載しています。">
+  <meta name="twitter:description" content="MeSA（Medical SOAP Assistant）の改善履歴、Open Beta v2.4.0-beta.1 のダークモード対応・GUI最終ハードニング・ホットキー改善およびリリース履歴を新しい順に掲載しています。">
   <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
@@ -229,6 +229,29 @@
           本ページでは、利用者にとって重要な機能追加・AI 指示の改善・利用条件およびエラー案内の更新を記録しています。Open Beta 版の入手方法や最新条件は <a href="./open-beta.html">Open Beta について</a> および <a href="./download.html">ダウンロード・参加案内</a> をご確認ください。
         </p>
       </section>
+
+      <article class="detail-card update-entry" id="update-2026-12-22-v240">
+        <div class="update-meta">
+          <time class="update-date" datetime="2026-12-22">2026年12月22日</time>
+          <span class="badge badge-ok">Open Beta（<code>v2.4.0-beta.1</code>）</span>
+          <span class="badge badge-cat">ダークモード・GUI ハードニング・ホットキー改善</span>
+        </div>
+        <h2>Open Beta <code>v2.4.0-beta.1</code>：ダークモード／システム連動対応、無効ボタン統一表示、GUI 最終ハードニングおよびホットキー安定化</h2>
+        <p>
+          暗い診察室や訪問診療でも快適・安全に使えるよう、<strong>ダークモード／ライトモード／システム連動</strong> へ全面対応しました。あわせてダイアログ・メイン画面の最終安全精査、Windows グローバルホットキーの専用スレッド化、強制終了復旧音声の確定署名送信対応を行っています。<code>profiles.dat</code> v2・利用規約（第17版）・データ保護仕様書（第20版）に変更はなく、<code>v2.3.1-beta.1</code> からの上書き更新時も再同意・再設定は不要です。
+        </p>
+        <ul class="update-list">
+          <li>
+            <span class="badge badge-ok" style="margin-right:0.35rem; vertical-align:0.08em;">新機能</span><strong>ダークモード・システム連動対応（<code>ui_theme.py</code>）</strong>：「⚙ その他設定」から外観テーマ（<strong>システムに合わせる／ライト／ダーク</strong>・既定はシステム連動）を切替・保存・設定バックアップ連携可能。全 9 GUI 画面の色をトークン化し、本番（深緑）／テスト（深アンバー）バナー・<code>miniGUI</code> 録音中暗赤バッジ・要確認ハイライト・深色塗り＋明枠の主ボタン配色で暗所視認性を確保しました。OS の外観変更にも即時追従します。
+          </li>
+          <li>
+            <span class="badge badge-ok" style="margin-right:0.35rem; vertical-align:0.08em;">操作性</span><strong>操作不可ボタンの統一グレーアウト表示</strong>：送信中・録音中・再生中などで無効化されたボタン（<code>録音開始</code>・<code>再生</code>・<code>削除</code>・<code>音声を残して送信</code>・<code>外部音声送信</code>・<code>クリップボードへコピー</code>・各種設定・<code>ミニ表示</code>）を無彩色グレー＋細枠へ統一し、送信中は <code>⏹️ 送信を中止する</code> だけが際立つ分かりやすい見た目へ改善しました。
+          </li>
+          <li>
+            <span class="badge badge-dev" style="margin-right:0.35rem; vertical-align:0.08em;">安定・安全</span><strong>GUI 最終ハードニング・ホットキー専用スレッド化・復旧音声送信対応</strong>：全ダイアログ・メイン画面のモーダル復帰／タイマー破棄／Fail-Closed 保護／Keyring 旧スロット清掃を完了。グローバルショートカット（<code>Ctrl+Alt+R/M</code>）を専用監視スレッドへ移行して別アプリ操作時の不発を解消し、強制終了復旧音声（<code>RECOVERED_PROD</code> / <code>RECOVERED_TEST</code>）も厳格な署名・環境一致検証後に確定署名して送信できるよう改善しました（全 <strong>55 モジュール / 804 テスト</strong> パス）。
+          </li>
+        </ul>
+      </article>
 
       <article class="detail-card update-entry" id="update-2026-12-21-v231">
         <div class="update-meta">
