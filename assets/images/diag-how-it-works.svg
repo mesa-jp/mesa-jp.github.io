@@ -1,49 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 256" role="img" aria-labelledby="hiw-title hiw-desc">
-  <title id="hiw-title">MeSA 録音からSOAP下書き生成・元音声削除試行までの3段階フロー（2経路対応）</title>
-  <desc id="hiw-desc">1. 端末にWAV録音、2. 選択してOgg Opus圧縮し、本番推奨の2段階国内ZDR経路（AmiVoice nolog文字起こしからAmazon Bedrock東京へ）または1段階マルチモーダル経路（Google Gemini API）へ直接送信、3. SOAP下書きを画面へ挿入後に通常モードで元録音WAVの削除を試行する流れ</desc>
-  <rect width="960" height="256" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 206" role="img" aria-labelledby="hiw-title hiw-desc">
+  <title id="hiw-title">MeSA 基本フロー：録音、圧縮して直接送信、確認・削除</title>
+  <desc id="hiw-desc">1. 録音する：ネットが不安定でも録音可、あとから安定した環境で送信。2. 圧縮して直接送信：約1/5〜1/10に圧縮し、契約先の外部AIへ直接送信。3. 確認・削除：SOAP下書きを表示し、通常送信後は元音声を自動削除。</desc>
+  <rect width="960" height="206" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
 
   <!-- Step 1 -->
-  <rect x="22" y="22" width="256" height="212" rx="10" fill="#ffffff" stroke="#0d6e8a" stroke-width="2"/>
-  <rect x="22" y="22" width="256" height="42" rx="10" fill="#0f2942"/>
-  <rect x="22" y="50" width="256" height="14" fill="#0f2942"/>
-  <text x="40" y="49" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">1. 録音する（Record）</text>
-  <text x="40" y="90" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="13" font-weight="bold" fill="#0f2942">PC 内にオフライン録音</text>
-  <text x="40" y="118" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" fill="#475569">• マイク入力を PCM WAV で保存</text>
-  <text x="40" y="142" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" fill="#475569">• 録音中は外部通信ゼロ</text>
-  <text x="40" y="166" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" fill="#475569">• 5秒連続無音警告を搭載</text>
-  <text x="40" y="196" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" fill="#0d6e8a" font-weight="bold">• 安定した場所で選んで送信</text>
+  <rect x="24" y="24" width="276" height="158" rx="12" fill="#ffffff" stroke="#0d6e8a" stroke-width="2"/>
+  <rect x="24" y="24" width="276" height="50" rx="12" fill="#0f2942"/>
+  <rect x="24" y="60" width="276" height="14" fill="#0f2942"/>
+  <text x="162" y="57" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="21" font-weight="bold" fill="#ffffff">1. 録音する</text>
+  <text x="162" y="114" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="16.5" fill="#1e293b">ネットが不安定でも録音可</text>
+  <text x="162" y="146" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="16.5" fill="#0d6e8a" font-weight="bold">あとから安定した環境で送信</text>
 
-  <line x1="282" y1="128" x2="304" y2="128" stroke="#0d6e8a" stroke-width="3"/>
-  <polygon points="304,121 316,128 304,135" fill="#0d6e8a"/>
+  <line x1="306" y1="103" x2="328" y2="103" stroke="#0d6e8a" stroke-width="3.5"/>
+  <polygon points="326,94 342,103 326,112" fill="#0d6e8a"/>
 
   <!-- Step 2 -->
-  <rect x="318" y="22" width="340" height="212" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
-  <rect x="318" y="22" width="340" height="42" rx="10" fill="#1b4370"/>
-  <rect x="318" y="50" width="340" height="14" fill="#1b4370"/>
-  <text x="336" y="49" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">2. 圧縮・直接送信（Generate）</text>
-  <text x="336" y="84" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" font-weight="bold" fill="#0f2942">Ogg Opus 圧縮（上限14MB）し中継なしで送信</text>
+  <rect x="342" y="24" width="276" height="158" rx="12" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="342" y="24" width="276" height="50" rx="12" fill="#1b4370"/>
+  <rect x="342" y="60" width="276" height="14" fill="#1b4370"/>
+  <text x="480" y="57" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="21" font-weight="bold" fill="#ffffff">2. 圧縮して直接送信</text>
+  <text x="480" y="114" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="16.5" fill="#1e293b">約 1/5〜1/10 に圧縮</text>
+  <text x="480" y="146" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="16.5" fill="#1d4ed8" font-weight="bold">契約先の外部 AI へ直接送信</text>
 
-  <rect x="334" y="96" width="308" height="62" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/>
-  <text x="346" y="116" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" font-weight="bold" fill="#065f46">【本番推奨】2段階 国内 ZDR 経路</text>
-  <text x="346" y="135" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.2" fill="#047857">① AmiVoice (nolog/医療) で文字起こし・話者分離</text>
-  <text x="346" y="151" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.2" fill="#047857">② Amazon Bedrock (東京/JP) で SOAP 生成</text>
-
-  <rect x="334" y="166" width="308" height="56" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
-  <text x="346" y="186" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">【テスト / 法人ZDR】1段階 マルチモーダル</text>
-  <text x="346" y="205" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.2" fill="#1d4ed8">Google AI Studio（テスト） / Vertex AI（法人ZDR）</text>
-
-  <line x1="662" y1="128" x2="684" y2="128" stroke="#0d6e8a" stroke-width="3"/>
-  <polygon points="684,121 696,128 684,135" fill="#0d6e8a"/>
+  <line x1="624" y1="103" x2="646" y2="103" stroke="#0d6e8a" stroke-width="3.5"/>
+  <polygon points="644,94 660,103 644,112" fill="#0d6e8a"/>
 
   <!-- Step 3 -->
-  <rect x="698" y="22" width="240" height="212" rx="10" fill="#ffffff" stroke="#047857" stroke-width="2"/>
-  <rect x="698" y="22" width="240" height="42" rx="10" fill="#0f4c3a"/>
-  <rect x="698" y="50" width="240" height="14" fill="#0f4c3a"/>
-  <text x="716" y="49" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">3. 確認・削除（Review）</text>
-  <text x="716" y="90" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="13" font-weight="bold" fill="#0f2942">SOAP 下書きを画面表示</text>
-  <text x="716" y="118" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" fill="#475569">• 不明瞭箇所をハイライト</text>
-  <text x="716" y="142" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" fill="#475569">• 医師確認後にコピー転記</text>
-  <text x="716" y="172" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="11.8" fill="#b91c1c" font-weight="bold">• 通常モード：元WAV削除試行</text>
-  <text x="716" y="196" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="12" fill="#475569">• エラー時は元音声を保持</text>
+  <rect x="660" y="24" width="276" height="158" rx="12" fill="#ffffff" stroke="#047857" stroke-width="2"/>
+  <rect x="660" y="24" width="276" height="50" rx="12" fill="#0f4c3a"/>
+  <rect x="660" y="60" width="276" height="14" fill="#0f4c3a"/>
+  <text x="798" y="57" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="21" font-weight="bold" fill="#ffffff">3. 確認・削除</text>
+  <text x="798" y="114" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="16.5" fill="#1e293b">SOAP 下書きを表示</text>
+  <text x="798" y="146" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="16.5" fill="#b91c1c" font-weight="bold">通常送信後は元音声を自動削除</text>
 </svg>

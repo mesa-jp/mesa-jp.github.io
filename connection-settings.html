@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ja" data-nav-mode="c">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI接続設定ガイド（3経路共通：AmiVoice＋Bedrock・AI Studio・Vertex AI）｜MeSA</title>
+  <meta name="description" content="MeSA の「AI接続プロファイル設定」画面での AmiVoice＋Amazon Bedrock（日本国内処理・非保存設定）、Google AI Studio（テスト用）、Vertex AI（Google とのデータ非保存契約向け）の設定・接続テスト・モデル選択・主要エラー対処を解説します。">
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:site_name" content="MeSA（Medical SOAP Assistant）">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="AI接続設定ガイド（3経路共通：AmiVoice＋Bedrock・AI Studio・Vertex AI）｜MeSA">
+  <meta property="og:description" content="MeSA の「AI接続プロファイル設定」画面での 3 経路（AmiVoice＋Bedrock・AI Studio・Vertex AI）の登録・接続テスト・有効化・トラブル対処を解説します。">
+  <meta property="og:url" content="https://mesa-jp.github.io/connection-settings.html">
+  <meta property="og:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MeSA（Medical SOAP Assistant）Windows 用診療記録下書き支援アプリ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI接続設定ガイド（3経路共通）｜MeSA">
+  <meta name="twitter:description" content="MeSA の AI接続プロファイル設定（AmiVoice＋Bedrock・AI Studio・Vertex AI）ガイド。">
+  <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
+  <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
+  <link rel="stylesheet" href="./assets/css/site.css?v=20261227">
+  <script src="./assets/js/nav.js?v=20261227" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="./index.html">
+        <img class="brand-logo" src="./assets/images/mesa-brand-mark.png" alt="" width="38" height="38">
+        <span class="brand-text-group">
+          <span class="brand-name">MeSA</span>
+          <span class="brand-sub">Medical SOAP Assistant</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="メインナビゲーション">
+        <ul class="nav-list">
+          <li class="nav-item"><a class="nav-link" href="./index.html">製品紹介</a></li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-overview-cost">
+              仕組み・費用 <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-overview-cost" class="dropdown-panel" role="region" aria-label="仕組み・費用サブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./how-it-works.html"><span class="dropdown-title">仕組み</span></a></li>
+                <li><a class="dropdown-link" href="./environments.html"><span class="dropdown-title">テスト環境と本番環境</span></a></li>
+                <li><a class="dropdown-link" href="./cost-billing.html"><span class="dropdown-title">料金・Billing</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-safety">
+              安全性 <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-safety" class="dropdown-panel" role="region" aria-label="安全性サブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./safety-privacy.html"><span class="dropdown-title">データ保護と利用者の責任</span></a></li>
+                <li><a class="dropdown-link" href="./guidelines.html"><span class="dropdown-title">3省2ガイドラインへの対応方針</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-setup">
+              接続設定 <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-setup" class="dropdown-panel" role="region" aria-label="接続設定サブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./amivoice-guide.html"><span class="dropdown-title">AmiVoice 準備ガイド（本番推奨）</span></a></li>
+                <li><a class="dropdown-link" href="./aws-account-guide.html"><span class="dropdown-title">AWS・Bedrock 準備ガイド（本番推奨）</span></a></li>
+                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">API キー取得手順（AI Studio・テスト用）</span></a></li>
+                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC 認証ガイド（Vertex AI・データ非保存契約）</span></a></li>
+                <li><a class="dropdown-link" href="./connection-settings.html" aria-current="page"><span class="dropdown-title">AI 接続設定ガイド（MeSA アプリ側）</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-usage-faq">
+              使い方・FAQ <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-usage-faq" class="dropdown-panel" role="region" aria-label="使い方・FAQサブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
+                <li><a class="dropdown-link" href="./open-beta.html"><span class="dropdown-title">Open Beta について</span></a></li>
+                <li><a class="dropdown-link" href="./faq.html"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
+                <li><a class="dropdown-link" href="./update.html"><span class="dropdown-title">更新履歴</span></a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+        <a class="nav-cta" href="./download.html">ダウンロード</a>
+      </nav>
+
+      <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">
+        メニュー ☰
+      </button>
+    </div>
+
+    <div id="mobile-nav-drawer" class="nav-mobile-drawer" role="region" aria-label="モバイルメニュー">
+      <ul class="mobile-nav-list">
+        <li><a class="mobile-nav-link" href="./index.html">製品紹介</a></li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-overview-cost">仕組み・費用 <span>＋</span></button>
+          <ul id="mob-overview-cost" class="mobile-sub-list">
+            <li><a href="./how-it-works.html">仕組み</a></li>
+            <li><a href="./environments.html">テスト環境と本番環境</a></li>
+            <li><a href="./cost-billing.html">料金・Billing</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-safety">安全性 <span>＋</span></button>
+          <ul id="mob-safety" class="mobile-sub-list">
+            <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
+            <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-setup">接続設定 <span>＋</span></button>
+          <ul id="mob-setup" class="mobile-sub-list">
+            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド（本番推奨）</a></li>
+            <li><a href="./aws-account-guide.html">AWS・Bedrock 準備ガイド（本番推奨）</a></li>
+            <li><a href="./api-key.html">API キー取得手順（AI Studio・テスト用）</a></li>
+            <li><a href="./adc-guide.html">ADC 認証ガイド（Vertex AI・データ非保存契約）</a></li>
+            <li><a href="./connection-settings.html" aria-current="page">AI 接続設定ガイド（MeSA アプリ側）</a></li>
+          </ul>
+        </li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-usage-faq">使い方・FAQ <span>＋</span></button>
+          <ul id="mob-usage-faq" class="mobile-sub-list">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
+          </ul>
+        </li>
+        <li><a class="mobile-nav-link" href="./download.html">ダウンロード</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="setup-roadmap" data-roadmap-page="mesa-settings" data-roadmap-route="amivoice-bedrock">
+    <div class="container setup-roadmap-inner">
+      <div class="roadmap-steps-row">
+        <span class="roadmap-label">接続設定の最終ステップ：</span>
+        <ol class="roadmap-steps">
+          <li class="roadmap-step-item"><a class="roadmap-step-link is-done" href="./amivoice-guide.html"><span class="roadmap-step-num">1</span>AmiVoiceでキー取得</a></li>
+          <li class="roadmap-step-item"><span class="roadmap-arrow">→</span><a class="roadmap-step-link is-done" href="./aws-account-guide.html"><span class="roadmap-step-num">2</span>AWSアカウント作成</a></li>
+          <li class="roadmap-step-item"><span class="roadmap-arrow">→</span><a class="roadmap-step-link is-done" href="./bedrock-guide.html"><span class="roadmap-step-num">3</span>Bedrock設定・キー取得</a></li>
+          <li class="roadmap-step-item"><span class="roadmap-arrow">→</span><a class="roadmap-step-link is-current" href="./connection-settings.html" aria-current="step"><span class="roadmap-step-num">4</span>MeSAで設定</a></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ 接続設定 ／ AI 接続設定ガイド</div>
+      <h1>MeSA アプリ側の AI 接続設定ガイド（3経路共通）</h1>
+      <p class="page-banner-lead">
+        MeSA の「🌐 AI接続プロファイル設定」画面での <strong>AmiVoice ＋ Amazon Bedrock（本番・国内処理・非保存設定）</strong>・<strong>Google AI Studio（テスト用）</strong>・<strong>Vertex AI（Google とのデータ非保存契約向け）</strong> の登録・接続テスト・有効化・トラブル対処を解説します。
+      </p>
+    </div>
+  </section>
+
+  <div class="detail-shell has-sidebar">
+    <aside class="detail-sidebar" aria-label="ページ内セクション">
+      <button type="button" id="sidebar-mobile-toggle" class="sidebar-mobile-toggle" aria-expanded="false" aria-controls="sidebar-body">
+        このページの目次 <span>▼</span>
+      </button>
+      <div id="sidebar-body" class="sidebar-body">
+        <p class="sidebar-heading">AI接続設定ガイド</p>
+        <ul class="sidebar-nav-list">
+          <li><a href="#before-setup">はじめに（3経路の選択）</a></li>
+          <li><a href="#amivoice-bedrock-steps">1. AmiVoice＋Bedrock</a></li>
+          <li><a href="#aistudio-steps">2. Google AI Studio の設定</a></li>
+          <li><a href="#vertex-steps">3. Vertex AI の設定</a></li>
+          <li><a href="#profile-ops">4. 画面の使い方・モデル選択</a></li>
+          <li><a href="#troubleshooting">5. 主なエラー表示と対処</a></li>
+        </ul>
+        <p class="sidebar-heading" style="margin-top: 1.1rem;">事前準備ガイド</p>
+        <ul class="sidebar-nav-list">
+          <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド</a></li>
+          <li><a href="./bedrock-guide.html">Amazon Bedrock 準備ガイド</a></li>
+          <li><a href="./aws-security-guide.html">🛡 AWS 安全設定（予算・MFA）</a></li>
+          <li><a href="./api-key.html">API キー取得（AI Studio）</a></li>
+          <li><a href="./adc-guide.html">ADC 認証ガイド（Vertex AI）</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main id="main-content" class="detail-main">
+
+      <section id="before-setup" class="detail-card">
+        <h2>どの接続経路を設定しますか？</h2>
+        <p>
+          MeSA 内の「🌐 AI接続プロファイル設定」画面での登録・接続テスト手順です。利用する接続経路を選んで手順へお進みください。
+        </p>
+        <div class="card-grid-3" style="margin:0.85rem 0;">
+          <article class="surface-card" style="border-top: 3px solid var(--green-border); background:var(--bg-subtle);">
+            <span class="badge badge-ok" style="align-self:flex-start;">本番推奨</span>
+            <h3>AmiVoice＋Amazon Bedrock</h3>
+            <p style="font-size:0.9rem;">日本国内処理・非保存設定に対応した 2 鍵構成です。</p>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.65rem;">
+              事前準備：<a href="./amivoice-guide.html">AmiVoice →</a> ／ <a href="./aws-account-guide.html">AWS・Bedrock →</a>
+            </p>
+            <p style="margin:auto 0 0;"><a class="btn btn-secondary" style="width:100%;" href="#amivoice-bedrock-steps">設定手順へ ↓</a></p>
+          </article>
+          <article class="surface-card" style="border-top: 3px solid var(--amber-border); background:var(--bg-subtle);">
+            <span class="badge badge-test" style="align-self:flex-start;">テスト用</span>
+            <h3>Google AI Studio</h3>
+            <p style="font-size:0.9rem;">無料枠で試せる 1 鍵構成です（架空・模擬音声専用）。</p>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.65rem;">
+              事前準備：<a href="./api-key.html">API キー取得手順 →</a>
+            </p>
+            <p style="margin:auto 0 0;"><a class="btn btn-secondary" style="width:100%;" href="#aistudio-steps">設定手順へ ↓</a></p>
+          </article>
+          <article class="surface-card" style="border-top: 3px solid var(--teal); background:var(--bg-subtle);">
+            <span class="badge" style="align-self:flex-start; background:#e0f2fe; color:#075985; border:1px solid #7dd3fc;">データ非保存契約向け</span>
+            <h3>Vertex AI</h3>
+            <p style="font-size:0.9rem;">Google とのデータ非保存契約がある方向け（ADC 認証）。</p>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.65rem;">
+              事前準備：<a href="./adc-guide.html">GCP 準備 →</a> ／ <a href="./adc-cli-guide.html">CLI・ADC →</a>
+            </p>
+            <p style="margin:auto 0 0;"><a class="btn btn-secondary" style="width:100%;" href="#vertex-steps">設定手順へ ↓</a></p>
+          </article>
+        </div>
+        <div class="callout callout-danger" style="margin:0;">
+          <strong class="callout-title">3 経路共通の最重要ルール：「接続テスト」成功だけでは保存・有効化されません</strong>
+          どの経路でも、必ず <strong>「①接続テスト → ②<code style="white-space:nowrap;">★ この接続先を使用する</code> → ③<code style="white-space:nowrap;">保存して閉じる</code>」</strong> の順で確定してください。接続先の変更は個人情報の扱いや課金に直結するため、意図せず切り替わらないよう二段階で確認する設計にしています（※録音中・送信中は設定画面を開けません）。
+        </div>
+      </section>
+
+      <section id="amivoice-bedrock-steps" class="detail-card">
+        <h2>1. AmiVoice ＋ Amazon Bedrock の設定手順</h2>
+        <p>
+          日本国内処理・非保存設定に対応した本番推奨ルートです。1 つのプロファイルに <strong>AmiVoice API キー</strong> と <strong>Bedrock API キー</strong> の 2 鍵を登録し（Windows 資格情報マネージャーへ暗号保存）、接続テストでは <strong>AmiVoice（無音 0.2 秒疎通＝無料枠消費ゼロ）と Amazon Bedrock（東京・国内推論）の両方</strong> を一括検証します。
+        </p>
+        <ol class="checklist-steps">
+          <li>MeSA メイン画面左下の <span class="ui-btn">🌐 AI接続設定</span> を開き、左下の <span class="ui-btn">＋ 新規追加</span>（または既存プロファイル）を選びます。</li>
+          <li><strong>プロファイル名</strong>（例：<code>本番ZDR</code> 等任意）、<strong>環境種別</strong>（実運用なら <code>本番環境 (国内限定)</code>、検証なら <code>テスト環境</code>）、<strong>プロバイダー</strong>（<code>AmiVoice (nolog) + Amazon Bedrock（国内ZDR推奨）</code>）を選択します。</li>
+          <li><strong>モデル</strong>（既定：<code>jp.anthropic.claude-sonnet-4-6</code>）と <strong>リージョン</strong>（<code>ap-northeast-1 (東京) [国内ZDR・JP推論固定]</code>）を確認し、<strong>AmiVoice API キー</strong> と <strong>Bedrock API キー</strong> をそれぞれの欄へ貼り付けます（常時 <code>*</code> 伏字）。</li>
+          <li><strong>話者分離（無料）</strong> は原則チェック ON（推奨）のままにして、右下の <span class="ui-btn">接続テスト</span> をクリックします。</li>
+          <li>接続テスト成功を確認したら、必ず <strong><span class="ui-btn">★ この接続先を使用する</span> → <span class="ui-btn">保存して閉じる</span></strong> の順にクリックして確定します。</li>
+        </ol>
+
+        <div class="visual-pair">
+          <figure class="visual-card">
+            <a class="figure-zoom" href="./assets/images/mesa-zdr-01-profile-form.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/images/mesa-zdr-01-profile-form.jpg" alt="MeSA AI接続プロファイル設定画面で AmiVoice + Amazon Bedrock を選択し2つのAPI キー入力欄が表示された画面">
+            </a>
+            <figcaption><strong>① プロバイダー選択・2 鍵入力</strong>：AmiVoice＋Amazon Bedrock を選ぶと東京リージョン固定・2 鍵入力欄・話者分離チェックが表示されます。<span class="zoom-note">（<a href="./assets/images/mesa-zdr-01-profile-form.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+          </figure>
+          <figure class="visual-card">
+            <a class="figure-zoom" href="./assets/images/mesa-zdr-02-conn-success.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/images/mesa-zdr-02-conn-success.jpg" alt="MeSA 接続テスト成功（緑）と ★この接続先を使用する・保存して閉じるボタン">
+            </a>
+            <figcaption><strong>② 接続テスト成功 → 有効化・保存</strong>：緑の成功表示を確認後、必ず「★ この接続先を使用する」→「保存して閉じる」で確定します。<span class="zoom-note">（<a href="./assets/images/mesa-zdr-02-conn-success.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+          </figure>
+        </div>
+
+        <figure class="visual-card" style="margin:0.85rem auto 0; max-width:680px;">
+          <a class="figure-zoom" href="./assets/images/mesa-zdr-03-prod-main.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/images/mesa-zdr-03-prod-main.jpg" alt="MeSA メイン画面 緑色の本番環境バナー（AmiVoice + Bedrock / ap-northeast-1 / テスト済）">
+          </a>
+          <figcaption><strong>③ 設定完了後のメイン画面（本番環境）</strong>：緑バナーに <code>🟢 テスト済</code> が表示されれば準備完了です。<span class="zoom-note">（<a href="./assets/images/mesa-zdr-03-prod-main.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
+        </figure>
+      </section>
+
+      <section id="aistudio-steps" class="detail-card">
+        <span id="register-steps"></span>
+        <h2>2. Google AI Studio の設定手順（テスト環境・模擬音声専用）</h2>
+        <p>
+          初回起動直後はどのプロファイルも選択されておらず、メイン画面上部はグレーの <code>【接続先未設定】</code> バナーになっています（このままでは録音・送信できません）。<a href="./api-key.html">API キー取得手順</a> でコピーしたキーを登録し、有効化します。
+        </p>
+
+        <ol class="checklist-steps">
+          <li>メイン画面左下の <span class="ui-btn">🌐 AI接続設定</span> を開き、左一覧から <code>[テスト] TEST - AI Studio</code> を選択します。</li>
+          <li>右側の環境種別（テスト環境）・プロバイダー（Google AI Studio）・モデル（既定：<code>gemini-3.8-flash</code>）を確認します。</li>
+          <li><strong>「APIキー:」欄</strong>にコピーした API キーを貼り付けます（伏字 <code>*</code> で表示され、ステータスが琥珀色の <code>● 未検証</code> になります）。</li>
+          <li>右下の <span class="ui-btn">接続テスト</span> をクリックし、「接続テスト成功（HTTP 200 OK）」ダイアログが表示されたら <span class="ui-btn">閉じる</span> を押します。</li>
+          <li>認証ステータスが緑色の <code>● 接続テスト成功</code> に変わったことを確認し、中段右側の青いボタン <span class="ui-btn">★ この接続先を使用する</span> を<strong>必ずクリック</strong>します（一覧先頭に <code>★</code> が付き、ボタンが緑色になります）。</li>
+          <li>最後に最下段右下の <span class="ui-btn">保存して閉じる</span> を<strong>必ずクリック</strong>します。</li>
+        </ol>
+
+        <div class="visual-pair">
+          <figure class="visual-card">
+            <a class="figure-zoom" href="./assets/images/ai-conn-key-and-test.jpg?v=20261227" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/images/ai-conn-key-and-test.jpg?v=20261227" alt="API キー欄への貼り付け（伏字）と 接続テスト ボタンのクリック箇所">
+            </a>
+            <figcaption><strong>① キー貼り付け → 接続テスト</strong>：キーを貼り付けてステータスが「未検証」に変わったら、右下の「接続テスト」を押します。<span class="zoom-note">（<a href="./assets/images/ai-conn-key-and-test.jpg?v=20261227" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+          </figure>
+          <figure class="visual-card">
+            <a class="figure-zoom" href="./assets/images/ai-conn-activate-after.jpg?v=20261227" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/images/ai-conn-activate-after.jpg?v=20261227" alt="接続テスト成功（緑）の表示と、右下の ★ この接続先を使用する・保存して閉じる ボタン">
+            </a>
+            <figcaption><strong>② 接続テスト成功 → 有効化・保存</strong>：認証ステータスが緑の「接続テスト成功」に変わったら、必ず「★ この接続先を使用する」（押すと緑の「使用中」に変化）→「保存して閉じる」の順で確定します。<span class="zoom-note">（<a href="./assets/images/ai-conn-activate-after.jpg?v=20261227" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+          </figure>
+        </div>
+
+        <figure class="visual-card" style="margin:0.9rem auto 0; max-width:720px;">
+          <a class="figure-zoom" href="./assets/images/ai-conn-banner-after.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/images/ai-conn-banner-after.jpg" alt="設定完了後の MeSA メイン画面上部バナー（黄色の テスト環境 TEST - AI Studio 状態 テスト済 表示）">
+          </a>
+          <figcaption><strong>③ 設定完了後のメイン画面上部</strong>：テスト環境では<strong>黄色</strong>のバナーに <code>● テスト済</code> が表示されれば準備完了です。<span class="zoom-note">（<a href="./assets/images/ai-conn-banner-after.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
+        </figure>
+      </section>
+
+      <section id="vertex-steps" class="detail-card">
+        <h2>3. Vertex AI（ADC 認証）の設定手順</h2>
+        <p>
+          Google とのデータ非保存契約をお持ちの方向けの接続手順です（事前準備として <a href="./adc-guide.html">Step 1：GCP 準備</a> と <a href="./adc-cli-guide.html">Step 2：gcloud CLI インストール</a> が必要です）。
+        </p>
+        <ol class="checklist-steps">
+          <li>MeSA メイン画面左下の <span class="ui-btn">🌐 AI接続設定</span> を開き、左一覧から <code>[本番] 本番環境 - Vertex AI (東京)</code>（または <span class="ui-btn">＋ 新規追加</span> で Vertex AI）を選択します。</li>
+          <li><strong>リージョン</strong>（本番環境は東京または大阪）・<strong>モデル</strong>を確認し、Step 1 で控えた <strong>GCP プロジェクト ID</strong> を入力します。</li>
+          <li><span class="ui-btn">ADC認証を開始</span> をクリックしてブラウザで Google アカウントへログインします（アクセス許可画面では必ず <strong>「すべて選択」</strong> にチェックを入れて次へ進みます）。</li>
+          <li>認証完了後に MeSA 画面へ戻り、右下の <span class="ui-btn">接続テスト</span> をクリックして緑色の成功表示を確認します。</li>
+          <li>中段右側の <span class="ui-btn">★ この接続先を使用する</span> をクリックし、ボタンが緑色の「★ この接続先を使用中」に変わったことを確認します。</li>
+          <li>最後に最下段右下の <span class="ui-btn">保存して閉じる</span> をクリックして確定します。</li>
+        </ol>
+
+        <div class="visual-pair">
+          <figure class="visual-card">
+            <a class="figure-zoom" href="./assets/images/adc-mesa-01-prod-profile.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/images/adc-mesa-01-prod-profile.jpg" alt="MeSA 本番プロファイル設定画面（環境種別・東京リージョン・ADC認証開始・プロジェクトID入力）">
+            </a>
+            <figcaption><strong>① プロファイル設定・ADC 認証開始</strong>：環境種別・国内リージョン・プロジェクト ID を確認し、「ADC認証を開始」を押します。<span class="zoom-note">（<a href="./assets/images/adc-mesa-01-prod-profile.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+          </figure>
+          <figure class="visual-card">
+            <a class="figure-zoom" href="./assets/images/adc-mesa-07-cmd-done.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/images/adc-mesa-07-cmd-done.jpg" alt="ADC認証コマンド完了ダイアログと接続テストボタン">
+            </a>
+            <figcaption><strong>② 認証完了後の接続テスト・有効化</strong>：完了ダイアログで「OK」を押し、「接続テスト」→「★ この接続先を使用する」→「保存して閉じる」で確定します。<span class="zoom-note">（<a href="./assets/images/adc-mesa-07-cmd-done.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+          </figure>
+        </div>
+
+        <p style="margin:0.85rem 0 0;">
+          ブラウザログイン画面 7 枚付きの詳細手順や再認証・解除方法は <a href="./adc-cli-guide.html#mesa-adc"><strong>Step 2：ADC 認証の実画面手順 →</strong></a> をご覧ください。
+        </p>
+      </section>
+
+      <section id="profile-ops" class="detail-card">
+        <h2>4. 設定画面の使い方・モデル選択</h2>
+        <p>
+          設定画面は、左側の「接続プロファイル一覧」、右側の「設定入力フォーム」、下段の操作ボタンで構成されています。選択する「環境種別」や「プロバイダー」に応じて入力項目が自動切替されます。
+        </p>
+
+        <figure class="visual-card" style="margin:0.85rem auto 1rem; max-width:640px;">
+          <a class="figure-zoom" href="./assets/images/ai-conn-initial.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/images/ai-conn-initial.jpg" alt="MeSA AI接続プロファイル設定画面（TEST - AI Studio、既定モデル gemini-3.8-flash、左下確認済みモデル一覧）">
+          </a>
+          <figcaption>AI接続プロファイル設定画面の全体構成：左でプロファイルを選び、右で詳細設定・接続テストを行います。<span class="zoom-note">（<a href="./assets/images/ai-conn-initial.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
+        </figure>
+
+        <h3>左ペインの見方</h3>
+        <ul>
+          <li><strong>使用中マーク（<code>★</code>）</strong>：メイン画面で有効になっているプロファイルの先頭に <code>★</code> が付きます（初回は未選択）。</li>
+          <li><strong>行の文字色（検証状態）</strong>：未設定は<strong>灰色</strong>、未検証は<strong>茶系（琥珀色）</strong>、接続テスト済みは<strong>緑色</strong>、テスト失敗・認証失効時は<strong>赤色</strong>で表示されます。</li>
+          <li><strong>左下の確認済みモデル目安</strong>：プロファイル一覧の下部に、プロバイダーごとの確認済みモデル目安が表示されます。</li>
+        </ul>
+
+        <h3>プロファイルの追加・複製・変更・削除</h3>
+        <ul>
+          <li><strong><span class="ui-btn">＋ 新規追加</span></strong>：初期状態（テスト環境・Google AI Studio）の新しいプロファイルを一覧末尾に追加します。</li>
+          <li><strong><span class="ui-btn">📋 複製</span></strong>：選択中のプロファイルの設定と登録済み API キーを引き継いだコピーを作成します（同じキーでモデル違いを作り分ける際に便利です。複製後は再テストが必要）。</li>
+          <li><strong>登録済み API キーの上書き・維持</strong>：保存済みプロファイルでは <code>[登録済] 変更時のみ入力</code> と表示されます。差し替えるときだけ新しいキーを貼り付けてテスト・保存してください（空欄のまま保存すれば既存キーが維持されます）。</li>
+          <li><strong><span class="ui-btn">🗑️ 削除</span></strong>：選択中のプロファイルを削除し、保存確定時に OS 資格情報内の対応 API キーも破棄されます。なお、<strong>使用中（<code>★</code>）のプロファイルを削除すると、誤って別環境へ切り替わらない安全設計のため未選択状態（<code>【接続先未設定】</code>）へ戻ります</strong>。</li>
+          <li><strong><span class="ui-btn">💾 設定を保存</span> と <span class="ui-btn">保存せずに閉じる</span> の違い</strong>：「設定を保存」は画面を閉じずにその場で保存、「保存せずに閉じる」は開いてからの変更をすべて破棄します。</li>
+        </ul>
+
+        <h3>モデル選択の基本</h3>
+        <ul>
+          <li>プルダウンから確認済みモデルを選べるほか、テキスト欄へ新モデル名を直接手入力して検証することもできます。</li>
+          <li>モデル名・プロバイダー・リージョンを変更するとステータスが「未検証」に戻るため、変更後は必ず <span class="ui-btn">接続テスト</span> を実行してください。</li>
+        </ul>
+
+        <details id="screen-items" class="fold-panel">
+          <summary><span>右ペイン各設定項目の詳細一覧を表示</span></summary>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>項目名</th>
+                  <th>表示条件</th>
+                  <th>仕様・入力内容</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>プロファイル名</strong></td>
+                  <td>常時</td>
+                  <td>一覧やメイン画面バナーに表示する任意の識別名（例：<code>TEST - AI Studio</code>、<code>本番ZDR</code>、<code>本番環境 - Vertex AI (東京)</code> 等）。</td>
+                </tr>
+                <tr>
+                  <td><strong>環境種別</strong></td>
+                  <td>常時</td>
+                  <td><code>テスト環境 (実験・プロンプト検証)</code> または <code>本番環境 (国内限定)</code> を選択します。違いは <a href="./environments.html">テスト環境と本番環境 →</a> を参照してください。</td>
+                </tr>
+                <tr>
+                  <td><strong>プロバイダー</strong></td>
+                  <td>常時</td>
+                  <td>テスト環境では <code>Google AI Studio</code>・<code>Vertex AI</code>・<code>AmiVoice (nolog) + Amazon Bedrock</code> の 3 つを選択可能。本番環境では国内限定プロバイダー（<code>AmiVoice (nolog) + Amazon Bedrock</code> または <code>Vertex AI</code>）のみ選択できます。</td>
+                </tr>
+                <tr>
+                  <td><strong>モデル</strong></td>
+                  <td>常時</td>
+                  <td>コンボボックス形式（プルダウン候補選択＋手入力の両方に対応。既定値：Bedrock は <code>jp.anthropic.claude-sonnet-4-6</code>、AI Studio / Vertex AI は <code>gemini-3.8-flash</code>）。</td>
+                </tr>
+                <tr>
+                  <td><strong>認証方式 (自動)</strong></td>
+                  <td>常時（自動表示）</td>
+                  <td>プロバイダーに応じて <code>2鍵 APIキー認証（AmiVoice nolog + Bedrock Bearer）</code>・<code>APIキー認証</code>・<code>Google Cloud認証 (ADC)</code> が自動表示されます。</td>
+                </tr>
+                <tr>
+                  <td><strong>AmiVoice API キー／Bedrock API キー</strong></td>
+                  <td>AmiVoice＋Bedrock 選択時</td>
+                  <td>2 つの API キーを別欄へ貼り付けます（常時伏字 <code>*</code> 固定・Windows 資格情報マネージャーへ分割暗号保存）。Bedrock リージョンは東京・国内推論（<code>ap-northeast-1</code> / <code>jp.*</code>）に固定されます。</td>
+                </tr>
+                <tr>
+                  <td><strong>話者分離（無料）</strong></td>
+                  <td>AmiVoice＋Bedrock 選択時</td>
+                  <td>医師・患者の発話区別を補助する AmiVoice の無料話者分離機能の ON/OFF を切り替えます（原則 ON 推奨）。</td>
+                </tr>
+                <tr>
+                  <td><strong>API キー</strong></td>
+                  <td>Google AI Studio 時のみ</td>
+                  <td>API キーを貼り付けます（常時伏字 <code>*</code> 固定）。保存後は Windows 資格情報マネージャーへ保管され、次回は <code>[登録済] 変更時のみ入力</code> と表示されます。</td>
+                </tr>
+                <tr>
+                  <td><strong>リージョン／GCP プロジェクト ID／ADC 状態</strong></td>
+                  <td>Vertex AI 選択時のみ</td>
+                  <td>GCP プロジェクト ID とリージョンを指定します（本番環境は東京 <code>asia-northeast1</code> ／ 大阪 <code>asia-northeast2</code> のみ許可）。設定方法は <a href="./adc-guide.html">ADC 認証ガイド →</a> をご参照ください。</td>
+                </tr>
+                <tr>
+                  <td><strong>認証ステータス／接続テスト</strong></td>
+                  <td>常時（右下枠）</td>
+                  <td>設定画面を開いただけでは通信せず、<span class="ui-btn">接続テスト</span> を押したときのみ最小テキスト（<code>"hello"</code>）を送信して疎通確認を行います（応答時間やモデル一致状況も確認します）。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details id="model-input" class="fold-panel">
+          <summary><span>確認済みモデル候補・自動判定・リダイレクト通知の詳細を表示</span></summary>
+          <ul>
+            <li><strong>プルダウン候補一覧（2026年12月19日確認）</strong>：
+              <br>・<strong>AmiVoice ＋ Amazon Bedrock（東京・国内推論）選択時</strong>：<code>jp.anthropic.claude-sonnet-4-6</code>（既定値・<code>jp.*</code> 限定）
+              <br>・<strong>Google AI Studio 選択時</strong>：<code>gemini-3.6-flash</code> / <code>gemini-3.8-flash</code> / <code>gemini-4-hydrogen</code>（画面左下の略記は <code>4-hydro</code>）
+              <br>・<strong>Vertex AI 選択時</strong>：<code>gemini-3.5-flash</code> / <code>gemini-3.8-flash</code>（※大阪 <code>asia-northeast2</code> では時期により一部モデルが使えない場合があります）
+            </li>
+            <li><strong><code>temperature</code> の世代自動判定</strong>：<code>gemini-3.5</code> 以下では <code>temperature=0.0</code> を送信し、<code>gemini-3.6</code> 以上・手入力の新モデルでは <code>temperature</code> を指定せず送信します（一覧ファイル破損時は安全確認ダイアログを表示します）。</li>
+            <li><strong>指定モデルと異なるモデルが応答した場合（自動リダイレクト通知）</strong>：たとえば <code>gemini-3.5-flash</code> を指定して接続テストや送信を行った際、Google 側で <code>gemini-3.6-flash</code> 等へ自動リダイレクトされて応答が返った場合は、<strong>接続設定を勝手に書き換えず、1 回限りの確認ダイアログ表示と接続ステータス表示の色・状態変化によって通知</strong>します。内容を確認のうえ、必要に応じてご自身でモデル欄を見直してください。</li>
+          </ul>
+          <figure class="visual-card" style="margin:0.85rem auto 0; max-width:640px;">
+            <a class="figure-zoom" href="./assets/images/ai-conn-model-dropdown.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/images/ai-conn-model-dropdown.jpg" alt="モデル選択コンボボックス展開状態と左下の疎通確認済みモデル目安">
+            </a>
+            <figcaption>モデル選択コンボボックスと左下目安表：プロバイダーに応じた候補を一覧から選べるほか、直接モデル識別子を書き換えて検証することもできます。<span class="zoom-note">（<a href="./assets/images/ai-conn-model-dropdown.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
+          </figure>
+        </details>
+      </section>
+
+      <section id="troubleshooting" class="detail-card">
+        <h2>5. 主なエラー表示と対処</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>症状・エラー表示例</th>
+                <th>主な原因</th>
+                <th>対処方法</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>【共通】「接続テスト成功」が出たのにメイン画面が <code>【接続先未設定】</code> のまま／再起動すると消える</strong></td>
+                <td>テスト後に <code>★ この接続先を使用する</code> または <code>保存して閉じる</code> を押さずに閉じた。</td>
+                <td>再度「🌐 AI接続設定」を開き、対象プロファイルを選択 → <code>接続テスト</code> → <strong><code>★ この接続先を使用する</code></strong> → <strong><code>保存して閉じる</code></strong> の順で完了させてください。</td>
+              </tr>
+              <tr>
+                <td><strong>【共通】<code>Connection Error</code> ／ タイムアウト</strong></td>
+                <td>インターネット未接続、または院内・組織ネットワークのプロキシ／ファイアウォールによる通信遮断。</td>
+                <td>ネットワーク接続状態を確認し、組織内ネットワークの場合は管理者の方針に従ってください。</td>
+              </tr>
+              <tr>
+                <td><strong>【AmiVoice】認証エラー（<code>code=-</code>）</strong></td>
+                <td>AmiVoice API キーの誤入力・無効化、または新規アカウント登録直後（有効化待ち）。</td>
+                <td>AmiVoice マイページの「接続情報」からコピーし直してください。登録直後は有効化まで最大 10 分かかるため、時間をおいて再試行してください。</td>
+              </tr>
+              <tr>
+                <td><strong>【Bedrock】「AmiVoice は成功／Amazon Bedrock 側でエラー：403」</strong></td>
+                <td>Bedrock API キーの誤入力・期限切れ、または東京（<code>ap-northeast-1</code>）以外で発行したキーを指定。</td>
+                <td>AWS コンソール右上が <strong>東京（<code>ap-northeast-1</code>）</strong> であることを確認し、<a href="./bedrock-guide.html#step-4">API キーを発行し直して</a> Bedrock API キー欄だけ貼り替えてください（AmiVoice 欄は空欄のまま維持されます）。</td>
+              </tr>
+              <tr>
+                <td><strong>【Bedrock】HTTP 404（Anthropic 初回ユースケース申請が必要）</strong></td>
+                <td>AWS アカウントで初回のみ必要な Anthropic 利用目的フォームが未提出。</td>
+                <td><a href="./bedrock-guide.html#step-3">従来のコンソール → モデルカタログ → Submit use case details</a> を提出し、最大 15 分ほど待ってから再テストしてください。</td>
+              </tr>
+              <tr>
+                <td><strong>【AI Studio】<code>API_KEY_INVALID</code> 等</strong></td>
+                <td>貼り付け時の余分な空白・文字欠け、または AI Studio 側で削除・無効化されたキー。</td>
+                <td>API キー欄を全選択して削除し、AI Studio の「鍵をコピー」から貼り直してください。解消しない場合は新しいキーを発行します。</td>
+              </tr>
+              <tr>
+                <td><strong>【Vertex AI】ADC 認証エラー／再認証を促す表示が出る</strong></td>
+                <td>ADC 未ログイン、または Google Workspace 等のセッション有効期限切れ（既定 16 時間等）。</td>
+                <td><a href="./adc-cli-guide.html#expiry-revoke">CLI 導入・ADC 認証ガイド →</a> に沿って再認証を行い、MeSA 側で改めて接続テストを行ってください。</td>
+              </tr>
+              <tr>
+                <td><strong>【Google 共通】「エラー：503 / 504」／混雑・応答遅延エラー</strong></td>
+                <td>指定したモデルに対する Google サーバー側の一時的な高負荷・混雑または応答遅延。</td>
+                <td>しばらく時間を置いて再試行するか、モデルのプルダウン／手入力から別の確認済みモデル（例：AI Studio なら <code>gemini-3.6-flash</code>、Vertex AI なら <code>gemini-3.5-flash</code> 等）へ切り替えて接続テストを行ってください。</td>
+              </tr>
+              <tr>
+                <td><strong>【Google 共通】「エラー：404」／モデルが見つからないエラー</strong></td>
+                <td>指定したモデル名が、選んだプロバイダーまたはリージョン（例：大阪リージョン等）で未提供・綴り誤り。</td>
+                <td>スペルに余分な空白がないか確認し、左下目安やプロバイダー別のプルダウン候補から利用可能なモデル（Vertex AI はまず東京 <code>asia-northeast1</code> 等）を選んで再テストしてください。</td>
+              </tr>
+              <tr>
+                <td><strong>【Google 共通】<code>429 RESOURCE_EXHAUSTED</code> ／ <code>HTTP 402</code></strong></td>
+                <td>無料枠・現在 Tier のレート上限超過（<code>429</code>）、または Prepay クレジット残高不足（<code>402</code>）。</td>
+                <td>数分待って再試行するか、Google AI Studio / Google Cloud の Usage・Billing 画面で上限や請求状況をご確認ください（詳細：<a href="./cost-billing.html">料金・Billing →</a>）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-bottom:0;">
+          <a class="back-to-top" href="#top">↑ このページの先頭へ戻る</a> ／ <a class="back-to-top" href="./basic-guide.html">基本的な使い方（全体）へ戻る →</a>
+        </p>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta）。</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">仕組み・安全性</h2>
+          <ul class="footer-links">
+            <li><a href="./index.html">製品紹介</a></li>
+            <li><a href="./how-it-works.html">仕組み</a></li>
+            <li><a href="./environments.html">テスト環境と本番環境</a></li>
+            <li><a href="./cost-billing.html">料金・Billing</a></li>
+            <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
+            <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">接続設定</h2>
+          <ul class="footer-links">
+            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド</a></li>
+            <li><a href="./aws-account-guide.html">AWS・Bedrock 準備ガイド</a></li>
+            <li><a href="./api-key.html">API キー取得（AI Studio）</a></li>
+            <li><a href="./adc-guide.html">ADC 認証ガイド（Vertex AI）</a></li>
+            <li><a href="./connection-settings.html">AI 接続設定ガイド</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">使い方・案内</h2>
+          <ul class="footer-links">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
+            <li><a href="./download.html">ダウンロード</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第17版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第20版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（患者情報・機密情報の記載不可）：<code>mzcmyk@gmail.com</code></div>
+    </div>
+  </footer>
+</body>
+</html>

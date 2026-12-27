@@ -23,8 +23,8 @@
   <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
-  <link rel="stylesheet" href="./assets/css/site.css?v=2.1.1-beta.1">
-  <script src="./assets/js/nav.js" defer></script>
+  <link rel="stylesheet" href="./assets/css/site.css?v=20261227">
+  <script src="./assets/js/nav.js?v=20261227" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -38,27 +38,27 @@
           <span class="brand-sub">Medical SOAP Assistant</span>
         </span>
       </a>
+
       <nav class="nav-desktop" aria-label="メインナビゲーション">
         <ul class="nav-list">
           <li class="nav-item"><a class="nav-link" href="./index.html">製品紹介</a></li>
-          <li class="nav-item"><a class="nav-link" href="./how-it-works.html">仕組み</a></li>
           <li class="nav-item has-dropdown">
-            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-env-cost">
-              環境・費用 <span class="nav-caret" aria-hidden="true">▼</span>
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-overview-cost">
+              仕組み・費用 <span class="nav-caret" aria-hidden="true">▼</span>
             </button>
-            <div id="menu-env-cost" class="dropdown-panel" role="region" aria-label="環境・費用サブメニュー">
+            <div id="menu-overview-cost" class="dropdown-panel" role="region" aria-label="仕組み・費用サブメニュー">
               <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./how-it-works.html"><span class="dropdown-title">仕組み</span></a></li>
                 <li><a class="dropdown-link" href="./environments.html"><span class="dropdown-title">テスト環境と本番環境</span></a></li>
                 <li><a class="dropdown-link" href="./cost-billing.html"><span class="dropdown-title">料金・Billing</span></a></li>
-                <li><a class="dropdown-link" href="./open-beta.html"><span class="dropdown-title">Open Beta について</span></a></li>
               </ul>
             </div>
           </li>
           <li class="nav-item has-dropdown">
             <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-safety">
-              安全性・責任 <span class="nav-caret" aria-hidden="true">▼</span>
+              安全性 <span class="nav-caret" aria-hidden="true">▼</span>
             </button>
-            <div id="menu-safety" class="dropdown-panel" role="region" aria-label="安全性・責任サブメニュー">
+            <div id="menu-safety" class="dropdown-panel" role="region" aria-label="安全性サブメニュー">
               <ul class="dropdown-list">
                 <li><a class="dropdown-link" href="./safety-privacy.html"><span class="dropdown-title">データ保護と利用者の責任</span></a></li>
                 <li><a class="dropdown-link" href="./guidelines.html"><span class="dropdown-title">3省2ガイドラインへの対応方針</span></a></li>
@@ -66,56 +66,79 @@
             </div>
           </li>
           <li class="nav-item has-dropdown">
-            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-guide">
-              ガイド <span class="nav-caret" aria-hidden="true">▼</span>
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-setup">
+              接続設定 <span class="nav-caret" aria-hidden="true">▼</span>
             </button>
-            <div id="menu-guide" class="dropdown-panel" role="region" aria-label="ガイドサブメニュー">
-                            <ul class="dropdown-list">
+            <div id="menu-setup" class="dropdown-panel" role="region" aria-label="接続設定サブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./amivoice-guide.html"><span class="dropdown-title">AmiVoice 準備ガイド（本番推奨）</span></a></li>
+                <li><a class="dropdown-link" href="./aws-account-guide.html"><span class="dropdown-title">AWS・Bedrock 準備ガイド（本番推奨）</span></a></li>
+                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">API キー取得手順（AI Studio・テスト用）</span></a></li>
+                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC 認証ガイド（Vertex AI・データ非保存契約）</span></a></li>
+                <li><a class="dropdown-link" href="./connection-settings.html"><span class="dropdown-title">AI 接続設定ガイド（MeSA アプリ側）</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-usage-faq">
+              使い方・FAQ <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-usage-faq" class="dropdown-panel" role="region" aria-label="使い方・FAQサブメニュー">
+              <ul class="dropdown-list">
                 <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
-                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順（AI Studio）</span></a></li>
-                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証ガイド（Vertex AI）</span></a></li>
-                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">AI接続設定ガイド</span></a></li>
-                <li><a class="dropdown-link" href="./update.html"><span class="dropdown-title">更新履歴</span></a></li>
+                <li><a class="dropdown-link" href="./open-beta.html"><span class="dropdown-title">Open Beta について</span></a></li>
                 <li><a class="dropdown-link" href="./faq.html"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
+                <li><a class="dropdown-link" href="./update.html"><span class="dropdown-title">更新履歴</span></a></li>
               </ul>
             </div>
           </li>
         </ul>
-        <a class="nav-cta" href="./download.html">ダウンロード・参加案内</a>
+        <a class="nav-cta" href="./download.html">ダウンロード</a>
       </nav>
-      <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">メニュー ☰</button>
+
+      <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">
+        メニュー ☰
+      </button>
     </div>
+
     <div id="mobile-nav-drawer" class="nav-mobile-drawer" role="region" aria-label="モバイルメニュー">
       <ul class="mobile-nav-list">
         <li><a class="mobile-nav-link" href="./index.html">製品紹介</a></li>
-        <li><a class="mobile-nav-link" href="./how-it-works.html">仕組み</a></li>
         <li>
-          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-env">環境・費用 <span>＋</span></button>
-          <ul id="mob-env" class="mobile-sub-list">
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-overview-cost">仕組み・費用 <span>＋</span></button>
+          <ul id="mob-overview-cost" class="mobile-sub-list">
+            <li><a href="./how-it-works.html">仕組み</a></li>
             <li><a href="./environments.html">テスト環境と本番環境</a></li>
             <li><a href="./cost-billing.html">料金・Billing</a></li>
-            <li><a href="./open-beta.html">Open Beta について</a></li>
           </ul>
         </li>
         <li>
-          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-safety">安全性・責任 <span>＋</span></button>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-safety">安全性 <span>＋</span></button>
           <ul id="mob-safety" class="mobile-sub-list">
             <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
             <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
           </ul>
         </li>
         <li>
-          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
-                    <ul id="mob-guide" class="mobile-sub-list">
-            <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
-            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
-            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
-            <li><a href="./update.html">更新履歴</a></li>
-            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-setup">接続設定 <span>＋</span></button>
+          <ul id="mob-setup" class="mobile-sub-list">
+            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド（本番推奨）</a></li>
+            <li><a href="./aws-account-guide.html">AWS・Bedrock 準備ガイド（本番推奨）</a></li>
+            <li><a href="./api-key.html">API キー取得手順（AI Studio・テスト用）</a></li>
+            <li><a href="./adc-guide.html">ADC 認証ガイド（Vertex AI・データ非保存契約）</a></li>
+            <li><a href="./connection-settings.html">AI 接続設定ガイド（MeSA アプリ側）</a></li>
           </ul>
         </li>
-        <li><a class="mobile-nav-link" href="./download.html">ダウンロード・参加案内</a></li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-usage-faq">使い方・FAQ <span>＋</span></button>
+          <ul id="mob-usage-faq" class="mobile-sub-list">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
+          </ul>
+        </li>
+        <li><a class="mobile-nav-link" href="./download.html">ダウンロード</a></li>
       </ul>
     </div>
   </header>
@@ -150,7 +173,7 @@
     <main id="main-content" class="detail-main">
       <div class="callout callout-warn" style="margin:0;">
         <strong class="callout-title">このページは過去の Closed Beta（v2.0.0-beta.1）の履歴記録です</strong>
-        Closed Beta の案内は終了しています。最新の Open Beta（<code>v2.1.1-beta.1</code>）における参加条件・環境区分・ダウンロード方法は、以下の現行ページをご参照ください。<br>
+        Closed Beta の案内は終了しています。最新の Open Beta（<code>v2.4.0-beta.1</code>）における参加条件・環境区分・ダウンロード方法は、以下の現行ページをご参照ください。<br>
         → <a href="./open-beta.html"><strong>Open Beta について（現行）</strong></a> ／ <a href="./download.html"><strong>ダウンロード・参加案内（現行）</strong></a>
       </div>
 
@@ -159,7 +182,7 @@
         <ul>
           <li><strong>対象者・年齢条件</strong>：運営元から個別に招待された <strong>満18歳以上の成人医師本人</strong> に限定（18歳未満による利用および再配布は禁止）。</li>
           <li><strong>利用可能な接続環境</strong>：当時の位置づけとして <strong><code>TEST - AI Studio</code>（Google AI Studio / BYOK）のみ</strong> を対象とし、Vertex AI は対象外としていました。</li>
-          <li><strong>現在との違い</strong>：現行 Open Beta（<code>v2.1.1-beta.1</code>）での利用条件は <a href="./open-beta.html">Open Beta について</a> をご覧ください。</li>
+          <li><strong>現在との違い</strong>：現行 Open Beta（<code>v2.4.0-beta.1</code>）での利用条件は <a href="./open-beta.html">Open Beta について</a> をご覧ください。</li>
         </ul>
       </section>
 
@@ -226,39 +249,41 @@
       <div class="footer-grid">
         <div>
           <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
-          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.1.1-beta.1</code>）。</p>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta）。</p>
         </div>
         <div>
-          <h2 class="footer-heading">製品・安全性</h2>
+          <h2 class="footer-heading">仕組み・安全性</h2>
           <ul class="footer-links">
             <li><a href="./index.html">製品紹介</a></li>
             <li><a href="./how-it-works.html">仕組み</a></li>
+            <li><a href="./environments.html">テスト環境と本番環境</a></li>
+            <li><a href="./cost-billing.html">料金・Billing</a></li>
             <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
             <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="footer-heading">環境・費用・提供</h2>
+          <h2 class="footer-heading">接続設定</h2>
           <ul class="footer-links">
-            <li><a href="./environments.html">テスト環境と本番環境</a></li>
-            <li><a href="./cost-billing.html">料金・Billing</a></li>
-            <li><a href="./open-beta.html">Open Beta について</a></li>
-            <li><a href="./download.html">ダウンロード・参加案内</a></li>
+            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド</a></li>
+            <li><a href="./aws-account-guide.html">AWS・Bedrock 準備ガイド</a></li>
+            <li><a href="./api-key.html">API キー取得（AI Studio）</a></li>
+            <li><a href="./adc-guide.html">ADC 認証ガイド（Vertex AI）</a></li>
+            <li><a href="./connection-settings.html">AI 接続設定ガイド</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="footer-heading">ガイド・記録</h2>
-                    <ul class="footer-links">
+          <h2 class="footer-heading">使い方・案内</h2>
+          <ul class="footer-links">
             <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./api-key.html">APIキー取得手順（AI Studio）</a></li>
-            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
-            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
-            <li><a href="./update.html">更新履歴</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
             <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
+            <li><a href="./download.html">ダウンロード</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第16版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第19版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第17版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第20版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（患者情報・機密情報の記載不可）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>

@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>安全性・責任（データ保護と利用者の責任）｜MeSA</title>
-  <meta name="description" content="スタンドアローン直接接続に伴う利点と利用者の管理責任、データの流れ、端末内4領域の保護仕様、2026年12月10日確認時点の Google 送信・保持条件、APIキー・ADC管理、WAV削除仕様と限界を開示します。">
+  <meta name="description" content="中継サーバーを持たない直接接続の利点と利用者の管理責任、データの流れ、端末内4領域の保護、外部 AI（AmiVoice＋Amazon Bedrock・Google）の保持・地域条件、APIキーと認証情報の管理、元音声の削除仕様と限界をまとめます。">
   <!-- Open Graph / Social Sharing -->
   <meta property="og:site_name" content="MeSA（Medical SOAP Assistant）">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:title" content="安全性・責任（データ保護と利用者の責任）｜MeSA">
-  <meta property="og:description" content="スタンドアローン直接接続に伴う利点と利用者の管理責任、データの流れ、端末内4領域の保護仕様、2026年12月10日確認時点の Google 送信・保持条件、APIキー・ADC管理、WAV削除仕様と限界を開示します。">
+  <meta property="og:description" content="中継サーバーを持たない直接接続の利点と利用者の管理責任、データの流れ、端末内4領域の保護、外部 AI（AmiVoice＋Amazon Bedrock・Google）の保持・地域条件、APIキーと認証情報の管理、元音声の削除仕様と限界をまとめます。">
   <meta property="og:url" content="https://mesa-jp.github.io/safety-privacy.html">
   <meta property="og:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <meta property="og:image:width" content="1200">
@@ -18,12 +18,12 @@
   <meta property="og:image:alt" content="MeSA（Medical SOAP Assistant）Windows 用診療記録下書き支援アプリ">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="安全性・責任（データ保護と利用者の責任）｜MeSA">
-  <meta name="twitter:description" content="スタンドアローン直接接続に伴う利点と利用者の管理責任、データの流れ、端末内4領域の保護仕様、2026年12月10日確認時点の Google 送信・保持条件、APIキー・ADC管理、WAV削除仕様と限界を開示します。">
+  <meta name="twitter:description" content="中継サーバーを持たない直接接続の利点と利用者の管理責任、データの流れ、外部 AI の保持・地域条件、APIキーと認証情報の管理、元音声の削除仕様と限界をまとめます。">
   <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
-  <link rel="stylesheet" href="./assets/css/site.css?v=2.2.0-beta.1">
-  <script src="./assets/js/nav.js?v=2.2.0-beta.1" defer></script>
+  <link rel="stylesheet" href="./assets/css/site.css?v=20261227">
+  <script src="./assets/js/nav.js?v=20261227" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -41,24 +41,23 @@
       <nav class="nav-desktop" aria-label="メインナビゲーション">
         <ul class="nav-list">
           <li class="nav-item"><a class="nav-link" href="./index.html">製品紹介</a></li>
-          <li class="nav-item"><a class="nav-link" href="./how-it-works.html">仕組み</a></li>
           <li class="nav-item has-dropdown">
-            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-env-cost">
-              環境・費用 <span class="nav-caret" aria-hidden="true">▼</span>
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-overview-cost">
+              仕組み・費用 <span class="nav-caret" aria-hidden="true">▼</span>
             </button>
-            <div id="menu-env-cost" class="dropdown-panel" role="region" aria-label="環境・費用サブメニュー">
+            <div id="menu-overview-cost" class="dropdown-panel" role="region" aria-label="仕組み・費用サブメニュー">
               <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./how-it-works.html"><span class="dropdown-title">仕組み</span></a></li>
                 <li><a class="dropdown-link" href="./environments.html"><span class="dropdown-title">テスト環境と本番環境</span></a></li>
                 <li><a class="dropdown-link" href="./cost-billing.html"><span class="dropdown-title">料金・Billing</span></a></li>
-                <li><a class="dropdown-link" href="./open-beta.html"><span class="dropdown-title">Open Beta について</span></a></li>
               </ul>
             </div>
           </li>
           <li class="nav-item has-dropdown">
             <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-safety">
-              安全性・責任 <span class="nav-caret" aria-hidden="true">▼</span>
+              安全性 <span class="nav-caret" aria-hidden="true">▼</span>
             </button>
-            <div id="menu-safety" class="dropdown-panel" role="region" aria-label="安全性・責任サブメニュー">
+            <div id="menu-safety" class="dropdown-panel" role="region" aria-label="安全性サブメニュー">
               <ul class="dropdown-list">
                 <li><a class="dropdown-link" href="./safety-privacy.html" aria-current="page"><span class="dropdown-title">データ保護と利用者の責任</span></a></li>
                 <li><a class="dropdown-link" href="./guidelines.html"><span class="dropdown-title">3省2ガイドラインへの対応方針</span></a></li>
@@ -66,24 +65,34 @@
             </div>
           </li>
           <li class="nav-item has-dropdown">
-            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-guide">
-              ガイド <span class="nav-caret" aria-hidden="true">▼</span>
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-setup">
+              接続設定 <span class="nav-caret" aria-hidden="true">▼</span>
             </button>
-            <div id="menu-guide" class="dropdown-panel" role="region" aria-label="ガイドサブメニュー">
-              <ul class="dropdown-list">
-                <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
-                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順（AI Studio・テスト用）</span></a></li>
-                <li><a class="dropdown-link" href="./amivoice-guide.html"><span class="dropdown-title">AmiVoice 準備ガイド（本番・国内ZDR）</span></a></li>
-                <li><a class="dropdown-link" href="./bedrock-guide.html"><span class="dropdown-title">Amazon Bedrock 準備ガイド（本番・国内ZDR）</span></a></li>
-                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証ガイド（Vertex AI・法人ZDR向け）</span></a></li>
-                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">AI接続設定ガイド（MeSAアプリ側）</span></a></li>
-                <li><a class="dropdown-link" href="./update.html"><span class="dropdown-title">更新履歴</span></a></li>
-                <li><a class="dropdown-link" href="./faq.html"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
+            <div id="menu-setup" class="dropdown-panel" role="region" aria-label="接続設定サブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./amivoice-guide.html"><span class="dropdown-title">AmiVoice 準備ガイド（本番推奨）</span></a></li>
+                <li><a class="dropdown-link" href="./aws-account-guide.html"><span class="dropdown-title">AWS・Bedrock 準備ガイド（本番推奨）</span></a></li>
+                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">API キー取得手順（AI Studio・テスト用）</span></a></li>
+                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC 認証ガイド（Vertex AI・データ非保存契約）</span></a></li>
+                <li><a class="dropdown-link" href="./connection-settings.html"><span class="dropdown-title">AI 接続設定ガイド（MeSA アプリ側）</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-usage-faq">
+              使い方・FAQ <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-usage-faq" class="dropdown-panel" role="region" aria-label="使い方・FAQサブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
+                <li><a class="dropdown-link" href="./open-beta.html"><span class="dropdown-title">Open Beta について</span></a></li>
+                <li><a class="dropdown-link" href="./faq.html"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
+                <li><a class="dropdown-link" href="./update.html"><span class="dropdown-title">更新履歴</span></a></li>
               </ul>
             </div>
           </li>
         </ul>
-        <a class="nav-cta" href="./download.html">ダウンロード・参加案内</a>
+        <a class="nav-cta" href="./download.html">ダウンロード</a>
       </nav>
 
       <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">
@@ -94,46 +103,51 @@
     <div id="mobile-nav-drawer" class="nav-mobile-drawer" role="region" aria-label="モバイルメニュー">
       <ul class="mobile-nav-list">
         <li><a class="mobile-nav-link" href="./index.html">製品紹介</a></li>
-        <li><a class="mobile-nav-link" href="./how-it-works.html">仕組み</a></li>
         <li>
-          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-env">環境・費用 <span>＋</span></button>
-          <ul id="mob-env" class="mobile-sub-list">
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-overview-cost">仕組み・費用 <span>＋</span></button>
+          <ul id="mob-overview-cost" class="mobile-sub-list">
+            <li><a href="./how-it-works.html">仕組み</a></li>
             <li><a href="./environments.html">テスト環境と本番環境</a></li>
             <li><a href="./cost-billing.html">料金・Billing</a></li>
-            <li><a href="./open-beta.html">Open Beta について</a></li>
           </ul>
         </li>
         <li>
-          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-safety">安全性・責任 <span>＋</span></button>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-safety">安全性 <span>＋</span></button>
           <ul id="mob-safety" class="mobile-sub-list">
             <li><a href="./safety-privacy.html" aria-current="page">データ保護と利用者の責任</a></li>
             <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
           </ul>
         </li>
         <li>
-          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
-          <ul id="mob-guide" class="mobile-sub-list">
-            <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./api-key.html">APIキー取得手順（AI Studio・テスト用）</a></li>
-            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド（本番・国内ZDR）</a></li>
-            <li><a href="./bedrock-guide.html">Amazon Bedrock 準備ガイド（本番・国内ZDR）</a></li>
-            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI・法人ZDR向け）</a></li>
-            <li><a href="./test-connection-settings.html">AI接続設定ガイド（MeSAアプリ側）</a></li>
-            <li><a href="./update.html">更新履歴</a></li>
-            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-setup">接続設定 <span>＋</span></button>
+          <ul id="mob-setup" class="mobile-sub-list">
+            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド（本番推奨）</a></li>
+            <li><a href="./aws-account-guide.html">AWS・Bedrock 準備ガイド（本番推奨）</a></li>
+            <li><a href="./api-key.html">API キー取得手順（AI Studio・テスト用）</a></li>
+            <li><a href="./adc-guide.html">ADC 認証ガイド（Vertex AI・データ非保存契約）</a></li>
+            <li><a href="./connection-settings.html">AI 接続設定ガイド（MeSA アプリ側）</a></li>
           </ul>
         </li>
-        <li><a class="mobile-nav-link" href="./download.html">ダウンロード・参加案内</a></li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-usage-faq">使い方・FAQ <span>＋</span></button>
+          <ul id="mob-usage-faq" class="mobile-sub-list">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
+          </ul>
+        </li>
+        <li><a class="mobile-nav-link" href="./download.html">ダウンロード</a></li>
       </ul>
     </div>
   </header>
 
   <section class="page-banner">
     <div class="container">
-      <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ 安全性・責任 ／ データ保護と利用者の責任</div>
+      <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ 安全性 ／ データ保護と利用者の責任</div>
       <h1>データ保護と利用者の責任</h1>
       <p class="page-banner-lead">
-        スタンドアローン直接接続の利点・管理責任、データの流れ、端末内 4 領域の保存仕様、AmiVoice・Amazon Bedrock（国内 ZDR）および Google 側のデータ保持・地域条件、音声削除仕様と限界を開示します（仕様書 第20版準拠）。
+        PC からの直接接続の利点と利用者の管理責任、データの流れ、端末内の保存領域、外部 AI 側の保持・地域条件、認証情報の管理、元音声の削除仕様と限界を開示します。
       </p>
     </div>
   </section>
@@ -149,9 +163,9 @@
           <li><a href="#standalone-duty">1. 直接接続と利用者の責任</a></li>
           <li><a href="#data-flow">2. データの流れと送信境界</a></li>
           <li><a href="#local-storage">3. ローカル保存の4領域</a></li>
-          <li><a href="#google-transmission">4. 外部AI側の保持・監視・地域条件</a></li>
-          <li><a href="#api-key-management">5. APIキー・ADC認証管理</a></li>
-          <li><a href="#data-deletion">6. 元音声削除仕様と限界</a></li>
+          <li><a href="#google-transmission">4. 外部 AI の保持・地域条件</a></li>
+          <li><a href="#api-key-management">5. API キーと認証の管理</a></li>
+          <li><a href="#data-deletion">6. 元音声の削除と限界</a></li>
         </ul>
         <p class="sidebar-heading" style="margin-top:1rem;">関連ページ</p>
         <ul class="sidebar-nav-list">
@@ -163,217 +177,232 @@
     </aside>
 
     <main id="main-content" class="detail-main">
+      <div class="callout" style="margin:0;">
+        <strong class="callout-title">このページの要点（3 行まとめ）</strong>
+        <ul style="margin:0.35rem 0 0; padding-left:1.2rem;">
+          <li>開発元の中継サーバーを持たず、PC から契約先の外部 AI（AmiVoice＋Amazon Bedrock または Google）へ直接送信します。</li>
+          <li>API キーは Windows 資格情報マネージャー、接続設定は OS の保護機能で暗号化保存しますが、端末暗号化や各サービスの多要素認証（MFA）・契約確認は利用者側の責任です。</li>
+          <li>通常送信後は元音声を自動削除します（OS 標準の論理削除であり物理消去は非保証のため、診察時の記憶・メモとの照合が前提です）。</li>
+        </ul>
+      </div>
+
       <section id="standalone-duty" class="detail-card">
-        <h2>1. スタンドアローン直接接続の利点と利用者の管理責任</h2>
+        <h2>1. 中継サーバーを持たない直接接続と利用者の責任</h2>
         <p>
-          MeSA は一般的なクラウド型 SaaS とは異なり、MeSA 開発元の中継サーバーや独自の患者データベース・クラウドストレージ（GCS / S3 等）を持たず、利用者の Windows PC から直接 <strong>AmiVoice＋Amazon Bedrock（国内 ZDR 推奨）</strong> または Google の AI サービスへ接続します。仲介サーバー侵害による集約データの一括流出経路が存在しない反面、<strong>PC 自体のアクセス制御・ディスク暗号化、各クラウドアカウントの多要素認証（MFA）、「どの環境・契約区分・リージョン・ZDR 設定で送信するか」「生成結果をどのように照合し電子カルテへ反映するか」を把握し管理する責任</strong>が利用者側に伴います。
+          MeSA は開発元の中継サーバーや独自のクラウド保存領域を持たず、お使いの PC から契約先の外部 AI へ直接通信する仕組みです。この設計には利点と、利用者側で管理すべき責任の両面があります。
         </p>
-        <figure class="visual-card" style="margin:0.85rem 0 0;">
-          <a class="figure-zoom" href="./assets/images/diag-standalone-direct.svg?v=2.2.0-beta.1" target="_blank" rel="noopener noreferrer">
-            <img src="./assets/images/diag-standalone-direct.svg?v=2.2.0-beta.1" alt="SaaS型とMeSA直接接続型の比較図">
-          </a>
-        </figure>
+        <div class="card-grid-2" style="margin:0.85rem 0 0;">
+          <article class="surface-card" style="border-top: 3px solid var(--green-border); background:var(--bg-subtle);">
+            <h3>直接接続の利点</h3>
+            <ul style="margin:0; padding-left:1.2rem;">
+              <li>開発元の中継サーバーを経由しないため、仲介サーバー侵害による複数施設データの一括流出経路がありません。</li>
+              <li>開発元への月額利用料や中継料がかかりません。</li>
+            </ul>
+          </article>
+          <article class="surface-card" style="border-top: 3px solid var(--amber-border); background:var(--bg-subtle);">
+            <h3>利用者が管理すべきこと</h3>
+            <ul style="margin:0; padding-left:1.2rem;">
+              <li>PC の画面ロック・BitLocker 暗号化</li>
+              <li>各サービス（AmiVoice・AWS・Google）の多要素認証（MFA）</li>
+              <li>環境・契約・非保存設定の確認と、出力の照合・修正</li>
+            </ul>
+          </article>
+        </div>
       </section>
 
       <section id="data-flow" class="detail-card">
         <h2>2. データの流れと送信・非送信の境界</h2>
         <p>
-          録音中は外部通信を一切行いません。送信操作時のみ、音声を Ogg Opus に圧縮のうえ TLS（HTTPS）通信で選択中の外部 AI 経路へ直接送信します（事前クラウドファイル保管〔Files API / S3 / GCS 等〕は使用しません）。
+          録音中は外部通信を行わず、送信操作時のみ圧縮音声などを HTTPS（TLS）で契約先の外部 AI へ直接送信します（事前クラウド保管は不使用）。
         </p>
-        <figure class="visual-card" style="margin:0.85rem 0 1rem;">
-          <a class="figure-zoom" href="./assets/images/diag-data-flow.svg?v=2.2.0-beta.1" target="_blank" rel="noopener noreferrer">
-            <img src="./assets/images/diag-data-flow.svg?v=2.2.0-beta.1" alt="ローカル保存領域、外部AIへの送信・非送信境界、AmiVoice+Bedrock国内ZDR・Google AI Studio・Vertex AIの3経路図">
-          </a>
-        </figure>
-        <ul>
-          <li><strong>AmiVoice ＋ Amazon Bedrock（2段階国内 ZDR 経路）で送信される情報</strong>：
-            <br>① <strong>AmiVoice（<code>/v1/nolog/recognize</code>）へ</strong>：圧縮音声（<code>audio/ogg</code>）、医療系エンジン指定（<code>-a-medical</code>）、話者分離フラグ、有効な補助辞書（送信時のみ <code>profileWords</code> 形式へ自動変換）、認証ヘッダ（<code>Authorization: Bearer</code>）。
-            <br>② <strong>Amazon Bedrock（東京 <code>ap-northeast-1</code> / <code>jp.*</code>）へ</strong>：AmiVoice から返却された文字起こしテキスト（端末ファイルへは非保存）、XML タグで階層分離した固定システムプロンプト＋ユーザー指示文、認証ヘッダ。
-          </li>
-          <li><strong>Google（AI Studio / Vertex AI・1段階経路）へ送信される情報</strong>：圧縮音声（<code>audio/ogg</code>・Base64 化）、固定システムプロンプト、ユーザー指示文（<code>soap_instructions.txt</code>）、有効な補助辞書テキスト、モデル指定・<code>temperature</code> 制御、認証情報（HTTPS ヘッダ / OAuth トークン）。</li>
-          <li><strong>いずれの経路でも明示的に送信されない情報</strong>：非圧縮 WAV ファイル本体、ローカルファイル名・フルパス、相談日時（受信後にローカル画面先頭へ付加）、<code>profiles.dat</code>、<code>app_settings.json</code>、<code>logs/app.log</code>、HMAC 署名メタデータ（通信ライブラリ標準の User-Agent や TCP/IP 接続情報は除きます）。</li>
-        </ul>
+        <div class="card-grid-2" style="margin:0.85rem 0 0.85rem;">
+          <article class="surface-card" style="border-top: 3px solid var(--teal); background:var(--bg-subtle);">
+            <h3>送信されるもの</h3>
+            <ul style="margin:0; padding-left:1.2rem;">
+              <li>圧縮音声（Ogg Opus）</li>
+              <li>システム／ユーザー指示文</li>
+              <li>有効な補助辞書</li>
+              <li>認証情報</li>
+            </ul>
+          </article>
+          <article class="surface-card" style="border-top: 3px solid #94a3b8; background:var(--bg-subtle);">
+            <h3>送信されないもの</h3>
+            <ul style="margin:0; padding-left:1.2rem;">
+              <li>元の非圧縮 WAV 本体</li>
+              <li>ファイル名・フルパス</li>
+              <li>診察日時（受信後に画面先頭へ付加）</li>
+              <li>設定ファイル・技術ログ・改ざん検証情報</li>
+            </ul>
+          </article>
+        </div>
+        <p style="margin:0 0 0.85rem; font-size:0.9rem; color:var(--text-muted);">
+          ※AmiVoice＋Amazon Bedrock では、音声と補助辞書を AmiVoice へ送り、文字起こしテキストと指示文のみを Bedrock へ送信します（中間テキストは PC へファイル保存しません）。
+        </p>
+        <details class="fold-panel">
+          <summary><span>送信・非送信データの技術明細を表示</span></summary>
+          <ul>
+            <li><strong>AmiVoice ＋ Amazon Bedrock（2段階・日本国内処理・非保存設定）</strong>：
+              <br>① <strong>AmiVoice（<code>/v1/nolog/recognize</code>）へ</strong>：圧縮音声（<code>audio/ogg</code>）、医療系エンジン指定（<code>-a-medical</code>）、話者分離フラグ（<code>segmenterProperties=useDiarizer=1</code>）、有効な補助辞書（送信時のみ <code>profileWords</code> 形式へ自動変換）、認証ヘッダ（<code>Authorization: Bearer</code>）。
+              <br>② <strong>Amazon Bedrock（東京 <code>ap-northeast-1</code> / <code>jp.*</code>）へ</strong>：AmiVoice から返却された文字起こしテキスト（端末ファイルへは非保存）、XML タグで階層分離した固定システムプロンプト＋ユーザー指示文、認証ヘッダ。
+            </li>
+            <li><strong>Google（AI Studio / Vertex AI・1段階経路）へ送信される情報</strong>：圧縮音声（<code>audio/ogg</code>・Base64 化）、固定システムプロンプト、ユーザー指示文（<code>soap_instructions.txt</code>）、有効な補助辞書テキスト、モデル指定・<code>temperature</code> 制御、認証情報（HTTPS ヘッダ / OAuth トークン）。</li>
+            <li><strong>明示的に送信されないファイル・情報</strong>：<code>profiles.dat</code>、<code>app_settings.json</code>、<code>logs/app.log</code>、HMAC 署名メタデータ（※通信ライブラリ標準の <code>User-Agent</code> や TCP/IP 接続情報は除きます）。</li>
+          </ul>
+        </details>
       </section>
 
       <section id="local-storage" class="detail-card">
-        <h2>3. 端末内および認証領域の保存区分（4領域）</h2>
+        <h2>3. 端末内および認証情報の保存領域</h2>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>保管領域</th>
-                <th>具体的なパス・保存内容</th>
-                <th>保護方式・境界・限界</th>
+                <th>保存領域</th>
+                <th>主な保存内容</th>
+                <th>保護方式・注意点</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>1. アプリ管理フォルダ<br>（平文保存領域）</strong></td>
-                <td><code>%LOCALAPPDATA%\MedicalSOAPAssistant\</code><br>録音 WAV（<code>records/*.wav</code>、異常終了復旧時の <code>.meta</code>）、一時ファイル（<code>Temp/*.ogg</code>・<code>conv_audio_*.wav</code>）、指示文・辞書（<code>config/soap_instructions.txt</code>・<code>dictionary.json</code>）、アプリ設定・規約同意記録（<code>config/app_settings.json</code>）、技術ログ（<code>logs/app.log</code>）</td>
-                <td>アプリ独自のファイル暗号化はないため Windows アカウント分離と BitLocker 等が前提です。WAV 末尾には出自検証用 <code>MESA v2</code> HMAC 署名を付加します（盗聴防止の暗号化ではありません）。<code>app_settings.json</code> には規約同意状態・版数・日時（<code>terms_consent</code>）のみを保存し、氏名や患者情報は含みません。<code>app.log</code>（1MB×最大3世代）はマスキング処理を適用していますが 100% 非混入は非保証です。</td>
+                <td>録音 WAV・復旧メタ情報、一時音声ファイル、指示文・辞書、一般設定・規約同意状態、技術ログ</td>
+                <td>独自のファイル暗号化はないため、Windows アカウント分離と BitLocker 等が前提。規約同意は状態・版数・日時のみ保存し患者情報は含みません。</td>
               </tr>
               <tr>
-                <td><strong>2. DPAPI 暗号化設定ファイル</strong></td>
-                <td><code>config/profiles.dat</code>（v2 形式・および <code>.bak</code>）<br>プロファイル名、環境区分、プロバイダ、モデル名、リージョン、GCP プロジェクト ID、話者分離設定、<code>credential_ref</code></td>
-                <td>Windows 標準 DPAPI（<code>CryptProtectData</code>）により、現在のログオンユーザー権限でのみ復号可能です。破損時や非対応バージョンの設定読込時は上書きせず送信を遮断します。</td>
+                <td><strong>2. 暗号化設定ファイル<br>（DPAPI）</strong></td>
+                <td>プロファイル名、環境区分、接続先・モデル・リージョン、GCP プロジェクト ID、話者分離設定</td>
+                <td>現在のログオンユーザー権限でのみ復号可能。破損や非対応版を検知した場合は上書きせず送信を自動停止します。</td>
               </tr>
               <tr>
                 <td><strong>3. Windows 資格情報マネージャー</strong></td>
-                <td>OS の「汎用資格情報」（ターゲット名：<code>MedicalSOAPAssistant</code>）<br>AI Studio API キー本体、AmiVoice APIキー＋Amazon Bedrock APIキー（長大トークンは自動チャンク分割保存）、音声出自検証 HMAC 鍵</td>
-                <td><code>%LOCALAPPDATA%</code> の外側に格納されます。双方の HMAC 鍵が消失（<code>KEY_LOST</code>）した場合は安全のため既存録音・新規録音を停止し、利用者の明示承認を経て新鍵を再発行します（旧録音の遡及検証はできません）。</td>
+                <td>API キー本体（AmiVoice・Bedrock・AI Studio）、音声の改ざん検証用の秘密鍵</td>
+                <td>アプリ管理フォルダの外側に保存。改ざん検証鍵が双方消失した場合は安全のため録音を停止し、利用者承認後に再発行します。</td>
               </tr>
               <tr>
                 <td><strong>4. Google Cloud ADC<br>（MeSA 管理外）</strong></td>
-                <td><code>%APPDATA%\gcloud\application_default_credentials.json</code>（または環境変数指定先）<br>Vertex AI 用の <code>authorized_user</code> 認証トークン情報</td>
-                <td>MeSA は対話ログイン由来（<code>authorized_user</code>）のみ許可し、サービスアカウント秘密鍵 JSON は拒否します（Fail-Closed）。端末の画面ロック・BitLocker 管理が不可欠です。</td>
+                <td>Vertex AI 用の対話ログイン認証トークン情報</td>
+                <td>対話ログイン由来のみ許可し、サービスアカウント秘密鍵 JSON は自動拒否します。画面ロック・端末暗号化が必須です。</td>
               </tr>
             </tbody>
           </table>
         </div>
+        <details class="fold-panel">
+          <summary><span>保存パス・暗号化・ログの技術詳細を表示</span></summary>
+          <ul>
+            <li><strong>アプリ管理フォルダ</strong>：<code>%LOCALAPPDATA%\MedicalSOAPAssistant\</code>（録音 <code>records/*.wav</code>・異常終了復旧時の <code>.meta</code>、一時ファイル <code>Temp/*.ogg</code>・<code>conv_audio_*.wav</code>、指示文 <code>config/soap_instructions.txt</code>、辞書 <code>dictionary.json</code>、一般設定・規約同意 <code>config/app_settings.json</code>〔<code>terms_consent</code> のみ〕、技術ログ <code>logs/app.log</code>）。</li>
+            <li><strong>出自検証署名と鍵消失時動作</strong>：WAV 末尾には <code>MESA v2</code> HMAC 署名を付加します（盗聴防止の暗号化ではありません）。双方の HMAC 鍵が消失（<code>KEY_LOST</code>）した場合は既存録音・新規録音を安全停止し、利用者の明示承認を経て新鍵を再発行します（旧録音の遡及検証はできません）。</li>
+            <li><strong>技術ログ</strong>：<code>app.log</code>（1MB×最大 3 世代）はマスキング処理を適用していますが、100% 非混入は非保証です。</li>
+            <li><strong>暗号化設定ファイル</strong>：<code>config/profiles.dat</code>（v2 形式・および <code>.bak</code>、<code>credential_ref</code> を含む）。Windows 標準 DPAPI（<code>CryptProtectData</code>）で保護します。</li>
+            <li><strong>Windows 資格情報マネージャー</strong>：OS の「汎用資格情報」（ターゲット名：<code>MedicalSOAPAssistant</code>）。長大なトークンは自動チャンク分割保存します。</li>
+            <li><strong>Google Cloud ADC</strong>：<code>%APPDATA%\gcloud\application_default_credentials.json</code>（または環境変数指定先）。<code>authorized_user</code> 形式のみ許可し、<code>type: "service_account"</code> は自動拒否します。</li>
+          </ul>
+        </details>
       </section>
 
       <section id="google-transmission" class="detail-card">
-        <h2>4. 外部 AI 側のデータ取扱い・保持・地域条件（AmiVoice＋Bedrock ／ Google）</h2>
-        <h3>4.0 本番推奨：AmiVoice（nolog）＋ Amazon Bedrock（東京 / <code>jp.*</code>）の ZDR 条件</h3>
-        <div class="table-wrap" style="margin-bottom:1.1rem;">
-          <table>
-            <thead>
-              <tr>
-                <th>項目</th>
-                <th>AmiVoice Cloud Platform<br>（第1段階：音声認識）</th>
-                <th>Amazon Bedrock（東京 / <code>jp.*</code>）<br>（第2段階：SOAP 生成）</th>
-                <th>MeSA 側の強制制御・利用者側設定</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>モデル学習への利用</strong></td>
-                <td><strong>利用されない</strong>（ログ保存なしプラン）</td>
-                <td><strong>利用されない</strong>（AWS Service Terms / Bedrock 規約）</td>
-                <td>MeSA は AmiVoice の <code>/v1/nolog/</code> 以外を拒否（Fail-Closed）。</td>
-              </tr>
-              <tr>
-                <td><strong>データ保持・人手確認（ZDR）</strong></td>
-                <td><strong>サーバー非保存</strong>（<a href="https://docs.amivoice.com/amivoice-api/legal/sla-2022-06-22" target="_blank" rel="noopener noreferrer">SLA 2.11</a> に明記／<a class="figure-zoom" href="./assets/images/amivoice-02-sla-nolog.jpg" target="_blank" rel="noopener noreferrer" data-lightbox-caption="AmiVoice API SLA 第 2.11 項「音声データ及び認識結果ログの取扱い」：ログ保存なしプランでは音声データ・認識結果ログがサーバーに保存されない旨が明記されています。">画像で確認</a>）</td>
-                <td>アカウント設定で <strong>「データ保持なし」</strong>・呼び出しログ <strong>「無効」</strong> を設定可能</td>
-                <td>AWS コンソール側で「データ保持なし」を必ず保存して運用（<a href="./bedrock-guide.html#step-2">手順 →</a>）。</td>
-              </tr>
-              <tr>
-                <td><strong>処理地域・リージョン</strong></td>
-                <td>株式会社アドバンスト・メディア提供基盤（※サーバー所在国の詳細明記は SLA 上なし）</td>
-                <td><strong>日本国内限定</strong>（東京 <code>ap-northeast-1</code>・<code>jp.*</code> 日本クロスリージョン推論のみ）</td>
-                <td>MeSA が <code>ap-northeast-1</code> および <code>jp.*</code> 以外を本番で自動拒否。</td>
-              </tr>
-              <tr>
-                <td><strong>認証・キー管理</strong></td>
-                <td>AmiVoice APIキー（マイページ MFA 推奨）</td>
-                <td>Bedrock APIキー（短期 12h ／ 長期 30〜90 日推奨・無期限非推奨）</td>
-                <td>2 鍵を Windows 資格情報マネージャーへ分割暗号保存（<code>401</code> 時は自動で未検証へリセット）。</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3>4.1 Google AI Studio / Gemini Developer API（テスト環境専用）</h3>
+        <h2>4. 外部 AI 側のデータ保持・監視・地域条件</h2>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>区分</th>
-                <th>モデル学習・製品改善</th>
-                <th>人手レビュー</th>
-                <th>データ保持・Logs &amp; Datasets</th>
-                <th>処理地域・制限</th>
+                <th>サービス区分</th>
+                <th>モデル学習</th>
+                <th>データ保持・人手確認</th>
+                <th>処理地域</th>
+                <th>実診療での条件</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>無料枠（Unpaid）</strong></td>
+                <td><strong>AmiVoice＋Amazon Bedrock</strong><br><span class="badge badge-ok">本番推奨</span></td>
+                <td>利用されない</td>
+                <td>AmiVoice：サーバー非保存（<a href="https://docs.amivoice.com/amivoice-api/legal/sla-2022-06-22" target="_blank" rel="noopener noreferrer">SLA 2.11 ↗</a>／<a class="figure-zoom figure-zoom--inline" href="./assets/images/amivoice-02-sla-nolog.jpg" target="_blank" rel="noopener noreferrer" data-lightbox-caption="AmiVoice API SLA 第 2.11 項「音声データ及び認識結果ログの取扱い」：ログ保存なしプランでは音声データ・認識結果ログがサーバーに保存されない旨が明記されています。">画像で確認</a>）<br>Bedrock：「データ保持なし」・ログ無効を設定（<a href="./bedrock-guide.html#step-2">手順 →</a>）</td>
+                <td>日本国内限定<br>（AmiVoice：AWS 日本国内データセンターのみ／Bedrock：東京 <code>jp.*</code>）</td>
+                <td>AWS 側の非保存設定・院内規程・安全利用 6 条件を満たせば利用可</td>
+              </tr>
+              <tr>
+                <td><strong>Google AI Studio（無料枠）</strong></td>
                 <td><strong>利用される</strong></td>
-                <td>アカウント切り離しうえで<strong>閲覧・注記対象</strong></td>
-                <td>製品改善用データ処理の対象</td>
-                <td rowspan="2">処理国非固定（日本国内保証なし）。臨床診療・医療助言等は規約の Use Restrictions で制限。</td>
+                <td>アカウントを切り離したうえで人手閲覧・注記対象</td>
+                <td>国非固定（国内保証なし）</td>
+                <td><strong>不可</strong>（架空・模擬音声のみ）</td>
               </tr>
               <tr>
-                <td><strong>有料枠（Paid）</strong><br>※有効な Cloud Billing 紐付け時</td>
-                <td><strong>利用されない</strong>（DPA 適用）</td>
-                <td>通常なし（ただし不正利用監視で疑義時は確認あり）</td>
-                <td>①<strong>Abuse Monitoring</strong>：プロンプト・文脈・出力を <strong>55 日間</strong>保持（※インライン OGG バイナリ細部は未確認）。<br>②<strong>Logs &amp; Datasets</strong>：<code>2026-10-26</code> 以降の新規プロジェクトでは既定値が <code>store=true</code>（55日保存）。AI Studio Settings でオプトアウト可能だが、Abuse Monitoring や一時キャッシュは停止しません。</td>
+                <td><strong>Google AI Studio（有料枠）</strong><br>※請求先紐付け時</td>
+                <td>利用されない</td>
+                <td>不正利用監視ログあり（55 日保持・疑義時は人手確認）</td>
+                <td>国非固定（国内保証なし）</td>
+                <td><strong>不可</strong>（架空・模擬音声のみ）</td>
+              </tr>
+              <tr>
+                <td><strong>Google Cloud Vertex AI</strong></td>
+                <td>利用されない</td>
+                <td>標準契約は不正利用監視（一時保管・海外含む人手確認）あり</td>
+                <td>東京・大阪選択可<br>（<code>global</code> はテストのみ）</td>
+                <td><strong>Google とのデータ非保存契約がある場合のみ可</strong>（標準契約は検証専用）</td>
               </tr>
             </tbody>
           </table>
         </div>
+        <p style="margin:0.6rem 0 0; font-size:0.9rem; color:var(--text-muted);">
+          AmiVoice の国内処理仕様：<a href="https://docs.amivoice.com/amivoice-api/manual/specification" target="_blank" rel="noopener noreferrer">サービス仕様 ↗</a>（ログ保存なしプランは国外転送なし・非保存）。
+        </p>
 
-        <h3>4.2 Google Cloud Vertex AI（本番環境・テスト環境）</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>項目</th>
-                <th>確認済み公式仕様</th>
-                <th>留意事項・未確認境界</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>モデル学習への利用</strong></td>
-                <td>顧客の事前許可または指示なく顧客データを基盤モデル学習に使用しない（Service Specific Terms / CDPA）。</td>
-                <td>学習非利用であっても、下の監視ログ・キャッシュにより完全ゼロ保持は自動成立しません。</td>
-              </tr>
-              <tr>
-                <td><strong>安全監視・一時ログ（Abuse Monitoring）</strong></td>
-                <td>不正利用検知時の確認目的で一時保存され得ます（公開資料系統により選択リージョン内で最大 30 日または 90 日の記載、かつ海外含む担当者による人手確認対象となり得ます）。</td>
-                <td><strong>一般のオンライン契約（クレカ払い）では原則有効であり、海外拠点含む担当者による人手確認・保管対象となり得るため、法人／正規代理店経由の個別 ZDR オプトアウト契約がない場合は実臨床データの投入はお控えください。</strong>（個人・一般クリニックの実臨床では、上の 4.0「AmiVoice＋Amazon Bedrock」経路をご利用ください。）</td>
-              </tr>
-              <tr>
-                <td><strong>暗黙的キャッシュ（Implicit Cache）</strong></td>
-                <td>応答高速化のためプロジェクト分離された一時キャッシュ（最大 24 時間で自動削除、学習非利用）が既定で動作し得ます。</td>
-                <td>厳密なゼロ保持を求める場合は、利用者側プロジェクト・組織設定でキャッシュ無効化（<code>disableCache</code> 等）をご検討ください。</td>
-              </tr>
-              <tr>
-                <td><strong>リージョン・Data Residency</strong></td>
-                <td><strong>東京（<code>asia-northeast1</code>）</strong>：Data Residency（保管・ML 処理）対応。<br><strong>大阪（<code>asia-northeast2</code>）</strong>：本番選択可だが一部モデルは未提供の場合あり。<br><strong><code>global</code></strong>（テスト環境のみ選択可）：国内処理・Data Residency 非保証。</td>
-                <td>モデルおよびリージョンごとの可用性は Google 側の展開状況に依存します。</td>
-              </tr>
-              <tr>
-                <td><strong>医療制限条項の留保</strong></td>
-                <td>Service Specific Terms <code>20(e)</code>（Healthcare Restrictions）は臨床目的や専門的医療助言代替等を制限（事務処理・非臨床等は補足除外あり）。</td>
-                <td>医師が診察録音から下書きを作成する形態について、Google 社からの個別解釈や包括承認は取得していません（残余リスクとして明示）。</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <details class="fold-panel">
+          <summary><span>AmiVoice・AWS・Google の規約・保持・キャッシュ詳細を表示</span></summary>
+          <ul>
+            <li><strong>AmiVoice Cloud Platform</strong>：MeSA は <code>/v1/nolog/</code> 以外を自動拒否します。処理は AWS の日本国内データセンターのみ（国外転送なし・ログ保存なしプランのためサーバー非保存）。ISMS（ISO/IEC 27001：<code>IS 816102</code>）・プライバシーマーク（<code>第10820562号</code>）取得（<a href="https://docs.amivoice.com/amivoice-api/manual/specification" target="_blank" rel="noopener noreferrer">サービス仕様 ↗</a>・<a href="https://docs.amivoice.com/amivoice-api/legal/sla-2022-06-22" target="_blank" rel="noopener noreferrer">SLA 2.11 ↗</a>）。</li>
+            <li><strong>Amazon Bedrock（東京 <code>ap-northeast-1</code> / <code>jp.*</code>）</strong>：本番環境では東京リージョンおよび日本クロスリージョン推論（<code>jp.*</code>）以外を自動拒否します。AWS コンソール側で「データ保持なし」・呼び出しログ「無効」を必ず保存して運用してください（<a href="./bedrock-guide.html#step-2">手順 →</a>）。</li>
+            <li><strong>Google AI Studio（有料枠）の保持・Logs &amp; Datasets</strong>：
+              <br>① 不正利用監視（一時保管・人手確認）：モデル学習は DPA 適用により対象外ですが、プロンプト・文脈・出力を <strong>55 日間</strong> 保持（※インライン OGG バイナリ細部は未確認）。
+              <br>② <code>Logs &amp; Datasets</code>：<code>2026-10-26</code> 以降の新規プロジェクトでは既定値が <code>store=true</code>（55 日保存）です。AI Studio Settings でオプトアウト可能ですが、不正利用監視や一時キャッシュは停止しません。臨床診療・医療助言等は規約の Use Restrictions で制限されます。
+            </li>
+            <li><strong>Google Cloud Vertex AI の詳細・留保事項</strong>：
+              <br>• <strong>モデル学習の契約条件</strong>：顧客の事前許可または指示なく基盤モデル学習へ使用しない規定（Service Specific Terms / CDPA）ですが、以下の監視ログ・キャッシュにより完全な非保存は自動成立しません。
+              <br>• <strong>不正利用監視の一時保管期間</strong>：公開資料系統により選択リージョン内で最大 <strong>30 日または 90 日</strong> の記載があり、海外拠点を含む担当者による人手確認対象となり得ます（一般のオンライン契約・クレカ払いでは原則有効。Google とのデータ非保存契約がない場合は実臨床投入をお控えください）。
+              <br>• <strong>暗黙的キャッシュ（Implicit Cache）</strong>：応答高速化のためプロジェクト分離された一時キャッシュ（最大 24 時間で自動削除・学習非利用）が既定で動作し得ます。厳密な非保存を求める場合は <code>disableCache</code> 等の無効化設定をご検討ください。
+              <br>• <strong>リージョン・提供状況</strong>：東京（<code>asia-northeast1</code>）は保管・ML 処理の Data Residency 対応。大阪（<code>asia-northeast2</code>）は本番選択可ですが一部モデルが未提供の場合があります。<code>global</code>（テスト環境のみ選択可）は国内処理非保証です。
+              <br>• <strong>医療制限条項の留保</strong>：Service Specific Terms <code>20(e)</code>（Healthcare Restrictions）は臨床目的や専門的医療助言代替等を制限しています（事務処理・非臨床等は補足除外あり）。MeSA の利用形態について Google 社からの個別解釈や包括承認は取得していません（利用時の注意点として明示）。
+            </li>
+          </ul>
+        </details>
       </section>
 
       <section id="api-key-management" class="detail-card">
-        <h2>5. API キー（BYOK）と ADC 認証の管理および失効時挙動</h2>
-        <h3>2 鍵 API キー管理（AmiVoice ＋ Amazon Bedrock 用）</h3>
+        <h2>5. API キーと認証情報の管理</h2>
+        <h3>共通の保護ルール</h3>
         <ul>
-          <li>MeSA の入力欄は 2 鍵とも伏字固定（<code>*</code>）で、保存後は Windows 資格情報マネージャーへ格納されます（Bedrock の長大なトークンは自動チャンク分割保存に対応）。</li>
-          <li>Amazon Bedrock の長期 API キーは <strong>30〜90 日の有効期限</strong> を設定して定期的に差し替えてください（無期限キーは非推奨。差し替え時は Bedrock 欄のみ貼り替えれば既存の AmiVoice キーは維持されます）。</li>
-          <li>送信時に認証エラー（HTTP 401 等）を検知した場合、安全のため該当プロファイルの接続確認状態を「未確認」へ戻し、再設定を促します。漏えい疑い時は直ちに AWS / AmiVoice 側で対象キーを無効化してください。</li>
+          <li>画面の入力欄はすべて伏字固定（表示切替なし）で、保存後は Windows 資格情報マネージャーへ格納されます。</li>
+          <li>漏えいが疑われる時は直ちに操作を止め、各サービス側（AmiVoice / AWS / Google）で対象キーを無効化してください。</li>
+          <li>MeSA のデータフォルダを削除するだけでは、OS の資格情報マネージャーに保存された API キーは消えません。</li>
         </ul>
 
-        <h3>API キー管理（Google AI Studio 用）</h3>
+        <h3>サービス別の注意点</h3>
         <ul>
-          <li>MeSA の画面入力欄は伏字固定（表示切替なし）で、保存後は Windows 資格情報マネージャーへ格納されます。</li>
-          <li>漏えい疑い時は操作を止め、直ちに Google AI Studio で対象キーを削除・無効化してください（<code>%LOCALAPPDATA%</code> フォルダ削除だけでは OS 資格情報内のキーは消えません）。</li>
+          <li><strong>Amazon Bedrock</strong>：長期 API キーは <strong>30〜90 日の有効期限</strong> を設定し、定期的に差し替えてください（無期限キーは非推奨。差し替え時は Bedrock 欄のみ貼り替えれば AmiVoice キーは維持されます）。送信時に HTTP <code>401</code> 等の認証エラーを検知した場合は、該当プロファイルの接続確認状態を「未確認」へ自動で戻します。</li>
+          <li><strong>Google Cloud Vertex AI（ADC 認証）</strong>：対話ログイン方式のみ許可し、サービスアカウント秘密鍵 JSON は自動拒否します。セッション失効時はテスト環境・本番環境双方の接続確認状態を「未確認」へ戻します。端末廃棄・漏えいが疑われる時は認証を取り消してください（手順・コマンドは <a href="./adc-guide.html">ADC認証ガイド →</a>）。</li>
         </ul>
 
-        <h3>ADC 認証管理（Google Cloud Vertex AI 用）</h3>
-        <ul>
-          <li><strong>対話認証形式のみ許可</strong>：<code>gcloud auth application-default login</code> 等で生成される <code>authorized_user</code> 形式のみ受け入れ、有効期限が既定でない漏えいリスクの高いサービスアカウント秘密鍵 JSON（<code>type: "service_account"</code>）は拒否します。</li>
-          <li><strong>セッション失効時の検知と誘導</strong>：Google Workspace / Cloud Identity 等の管理ポリシーでセッション長（既定 16 時間等）が設定されている場合、接続テスト成功後でも送信時にトークンが失効していることがあります。MeSA は送信時の ADC 失効・未認証エラーを検知すると再認証を促すエラーを表示し、<strong>テスト環境・本番環境双方の Vertex AI 接続確認状態を「未確認」へ戻します</strong>（再認証手順は <a href="./adc-guide.html">ADC認証ガイド →</a>）。</li>
-          <li><strong>取り消し手順</strong>：端末廃棄・譲渡時や漏えい疑い時は、直ちに <code>gcloud auth application-default revoke</code> を実行するか Google アカウント側からアクセス権を取り消してください。</li>
-        </ul>
+        <details class="fold-panel">
+          <summary><span>漏えいが疑われるときのキー無効化・取り消し先一覧</span></summary>
+          <ul>
+            <li><strong>AmiVoice</strong>：マイページの API キー管理画面からキーを再発行／無効化</li>
+            <li><strong>Amazon Bedrock（AWS）</strong>：AWS コンソールの Bedrock API キー（または IAM ユーザー）画面から対象キーを削除</li>
+            <li><strong>Google AI Studio</strong>：Google AI Studio の API キー一覧画面から対象キーを削除</li>
+            <li><strong>Vertex AI（ADC 認証）</strong>：PC で <code>gcloud auth application-default revoke</code> を実行、または Google アカウントのセキュリティ設定からアクセス権を削除（手順：<a href="./adc-guide.html">ADC認証ガイド →</a>）</li>
+          </ul>
+          <p style="margin:0.5rem 0 0; font-size:0.9rem; color:var(--text-muted);">
+            ※MeSA アプリ内のプロファイル削除やフォルダ削除だけでは、外部サービス側のキーは無効化されません。
+          </p>
+        </details>
       </section>
 
       <section id="data-deletion" class="detail-card">
-        <h2>6. 元音声削除仕様と照合・物理抹消の限界</h2>
+        <h2>6. 元音声の削除仕様と限界</h2>
         <ul>
-          <li><strong>通常送信後の即時削除試行</strong>：通常モード（「選択した音声を送信」）では、外部 AI から正常な SOAP 応答（完了状態かつ非空テキスト）を受信し、メイン画面へ SOAP テキストを挿入・表示した直後に、元の録音 WAV（<code>records/*.wav</code>）および復旧メタデータ（<code>.meta</code>）の論理削除（<code>os.remove</code>）を試行します。挿入失敗・通信エラー・送信キャンセル時は削除せず端末に保持します。</li>
-          <li><strong>削除後の照合方法</strong>：削除後はアプリから元の音声を聞き直せないため、<strong>医師ご自身の診察時の認識・記憶・手元メモ等と照合して内容を確認・修正</strong>してください（テスト環境の検証保持機能・外部音声機能は対象外）。</li>
-          <li><strong>物理抹消・OS 機能に関する限界</strong>：Windows/NTFS 上の論理削除であるため記憶媒体からの物理的完全消去は保証されません。また生成された SOAP 下書きは画面表示（メモリ）のみでアプリ側ファイルには自動保存しませんが、OS のクリップボード履歴、ページファイル、他アプリによるファイルロック等は MeSA の制御対象外です。外部 AI 側へ送信済みのデータも MeSA から取り消すことはできません。</li>
+          <li><strong>通常送信後の自動削除</strong>：通常モード（「選択した音声を送信」）で正常な下書きを受信し画面へ表示した直後に、元の録音 WAV（および異常終了復旧時のメタ情報）を <strong>OS 標準のファイル削除（論理削除）</strong> で自動削除します。表示失敗・通信エラー・キャンセル時や、他ソフトのロック等で削除に失敗した場合は警告を表示してファイルを保持します。</li>
+          <li><strong>削除後は聞き直せない</strong>：アプリから元の音声を聞き直せないため、<strong>診察時の記憶や手元メモ等と照合して内容を確認・修正</strong>してください（検証用に残す機能はテスト環境のみ）。</li>
+          <li><strong>物理消去・外部送信後の限界</strong>：PC 側の削除は OS 標準の論理削除のため物理的な完全消去は保証されず、下書きは自動ファイル保存しないものの OS のクリップボード履歴や仮想メモリ等は MeSA の制御外です。また、外部 AI へ送信済みのデータは MeSA から取り消すことができません。</li>
         </ul>
       </section>
     </main>
@@ -384,41 +413,41 @@
       <div class="footer-grid">
         <div>
           <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
-          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.4.0-beta.1</code>）。</p>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta）。</p>
         </div>
         <div>
-          <h2 class="footer-heading">製品・安全性</h2>
+          <h2 class="footer-heading">仕組み・安全性</h2>
           <ul class="footer-links">
             <li><a href="./index.html">製品紹介</a></li>
             <li><a href="./how-it-works.html">仕組み</a></li>
+            <li><a href="./environments.html">テスト環境と本番環境</a></li>
+            <li><a href="./cost-billing.html">料金・Billing</a></li>
             <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
             <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="footer-heading">環境・費用・提供</h2>
+          <h2 class="footer-heading">接続設定</h2>
           <ul class="footer-links">
-            <li><a href="./environments.html">テスト環境と本番環境</a></li>
-            <li><a href="./cost-billing.html">料金・Billing</a></li>
-            <li><a href="./open-beta.html">Open Beta について</a></li>
-            <li><a href="./download.html">ダウンロード・参加案内</a></li>
+            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド</a></li>
+            <li><a href="./aws-account-guide.html">AWS・Bedrock 準備ガイド</a></li>
+            <li><a href="./api-key.html">API キー取得（AI Studio）</a></li>
+            <li><a href="./adc-guide.html">ADC 認証ガイド（Vertex AI）</a></li>
+            <li><a href="./connection-settings.html">AI 接続設定ガイド</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="footer-heading">ガイド・記録</h2>
-          <ul class="footer-links">
-            <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド</a></li>
-            <li><a href="./bedrock-guide.html">Amazon Bedrock 準備ガイド</a></li>
-            <li><a href="./api-key.html">APIキー取得（AI Studio）</a></li>
-            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
-            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
-            <li><a href="./update.html">更新履歴</a></li>
-            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          <h2 class="footer-heading">使い方・案内</h2>
+          <ul class="footer-links">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
+            <li><a href="./download.html">ダウンロード</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第17版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第20版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第17版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第20版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（患者情報・機密情報の記載不可）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>

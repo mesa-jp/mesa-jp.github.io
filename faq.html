@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>よくある質問（FAQ）｜MeSA</title>
-  <meta name="description" content="MeSA Open Beta（v2.1.1-beta.1）の初回規約同意、外部送信仕様、接続テストの保存手順、モデル切替や 503 エラー、元音声削除後の確認方法、SmartScreen 警告、画面拡大率、問い合わせルールをまとめています。">
+  <meta name="description" content="導入前の疑問、料金、接続設定・エラー対処、マイクやアップデート方法など、MeSA Open Beta のよくある質問をわかりやすくまとめています。">
   <!-- Open Graph / Social Sharing -->
   <meta property="og:site_name" content="MeSA（Medical SOAP Assistant）">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:title" content="よくある質問（FAQ）｜MeSA">
-  <meta property="og:description" content="MeSA Open Beta（v2.1.1-beta.1）の初回規約同意、外部送信仕様、接続テストの保存手順、モデル切替や 503 エラー、元音声削除後の確認方法、SmartScreen 警告、画面拡大率、問い合わせルールをまとめています。">
+  <meta property="og:description" content="導入前の疑問、料金、接続設定・エラー対処、マイクやアップデート方法など、MeSA Open Beta のよくある質問をわかりやすくまとめています。">
   <meta property="og:url" content="https://mesa-jp.github.io/faq.html">
   <meta property="og:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <meta property="og:image:width" content="1200">
@@ -18,12 +18,12 @@
   <meta property="og:image:alt" content="MeSA（Medical SOAP Assistant）Windows 用診療記録下書き支援アプリ">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="よくある質問（FAQ）｜MeSA">
-  <meta name="twitter:description" content="MeSA Open Beta（v2.1.1-beta.1）の初回規約同意、外部送信仕様、接続テストの保存手順、モデル切替や 503 エラー、元音声削除後の確認方法、SmartScreen 警告、画面拡大率、問い合わせルールをまとめています。">
+  <meta name="twitter:description" content="導入前の疑問、料金、接続設定・エラー対処、マイクやアップデート方法など、MeSA Open Beta のよくある質問をわかりやすくまとめています。">
   <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
-  <link rel="stylesheet" href="./assets/css/site.css?v=2.2.0-beta.1">
-  <script src="./assets/js/nav.js?v=2.2.0-beta.1" defer></script>
+  <link rel="stylesheet" href="./assets/css/site.css?v=20261227">
+  <script src="./assets/js/nav.js?v=20261227" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -41,24 +41,23 @@
       <nav class="nav-desktop" aria-label="メインナビゲーション">
         <ul class="nav-list">
           <li class="nav-item"><a class="nav-link" href="./index.html">製品紹介</a></li>
-          <li class="nav-item"><a class="nav-link" href="./how-it-works.html">仕組み</a></li>
           <li class="nav-item has-dropdown">
-            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-env-cost">
-              環境・費用 <span class="nav-caret" aria-hidden="true">▼</span>
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-overview-cost">
+              仕組み・費用 <span class="nav-caret" aria-hidden="true">▼</span>
             </button>
-            <div id="menu-env-cost" class="dropdown-panel" role="region" aria-label="環境・費用サブメニュー">
+            <div id="menu-overview-cost" class="dropdown-panel" role="region" aria-label="仕組み・費用サブメニュー">
               <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./how-it-works.html"><span class="dropdown-title">仕組み</span></a></li>
                 <li><a class="dropdown-link" href="./environments.html"><span class="dropdown-title">テスト環境と本番環境</span></a></li>
                 <li><a class="dropdown-link" href="./cost-billing.html"><span class="dropdown-title">料金・Billing</span></a></li>
-                <li><a class="dropdown-link" href="./open-beta.html"><span class="dropdown-title">Open Beta について</span></a></li>
               </ul>
             </div>
           </li>
           <li class="nav-item has-dropdown">
             <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-safety">
-              安全性・責任 <span class="nav-caret" aria-hidden="true">▼</span>
+              安全性 <span class="nav-caret" aria-hidden="true">▼</span>
             </button>
-            <div id="menu-safety" class="dropdown-panel" role="region" aria-label="安全性・責任サブメニュー">
+            <div id="menu-safety" class="dropdown-panel" role="region" aria-label="安全性サブメニュー">
               <ul class="dropdown-list">
                 <li><a class="dropdown-link" href="./safety-privacy.html"><span class="dropdown-title">データ保護と利用者の責任</span></a></li>
                 <li><a class="dropdown-link" href="./guidelines.html"><span class="dropdown-title">3省2ガイドラインへの対応方針</span></a></li>
@@ -66,24 +65,34 @@
             </div>
           </li>
           <li class="nav-item has-dropdown">
-            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-guide">
-              ガイド <span class="nav-caret" aria-hidden="true">▼</span>
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-setup">
+              接続設定 <span class="nav-caret" aria-hidden="true">▼</span>
             </button>
-            <div id="menu-guide" class="dropdown-panel" role="region" aria-label="ガイドサブメニュー">
-              <ul class="dropdown-list">
-                <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
-                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順（AI Studio・テスト用）</span></a></li>
-                <li><a class="dropdown-link" href="./amivoice-guide.html"><span class="dropdown-title">AmiVoice 準備ガイド（本番・国内ZDR）</span></a></li>
-                <li><a class="dropdown-link" href="./bedrock-guide.html"><span class="dropdown-title">Amazon Bedrock 準備ガイド（本番・国内ZDR）</span></a></li>
-                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証ガイド（Vertex AI・法人ZDR向け）</span></a></li>
-                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">AI接続設定ガイド（MeSAアプリ側）</span></a></li>
-                <li><a class="dropdown-link" href="./update.html"><span class="dropdown-title">更新履歴</span></a></li>
-                <li><a class="dropdown-link" href="./faq.html" aria-current="page"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
+            <div id="menu-setup" class="dropdown-panel" role="region" aria-label="接続設定サブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./amivoice-guide.html"><span class="dropdown-title">AmiVoice 準備ガイド（本番推奨）</span></a></li>
+                <li><a class="dropdown-link" href="./aws-account-guide.html"><span class="dropdown-title">AWS・Bedrock 準備ガイド（本番推奨）</span></a></li>
+                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">API キー取得手順（AI Studio・テスト用）</span></a></li>
+                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC 認証ガイド（Vertex AI・データ非保存契約）</span></a></li>
+                <li><a class="dropdown-link" href="./connection-settings.html"><span class="dropdown-title">AI 接続設定ガイド（MeSA アプリ側）</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-usage-faq">
+              使い方・FAQ <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-usage-faq" class="dropdown-panel" role="region" aria-label="使い方・FAQサブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
+                <li><a class="dropdown-link" href="./open-beta.html"><span class="dropdown-title">Open Beta について</span></a></li>
+                <li><a class="dropdown-link" href="./faq.html" aria-current="page"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
+                <li><a class="dropdown-link" href="./update.html"><span class="dropdown-title">更新履歴</span></a></li>
               </ul>
             </div>
           </li>
         </ul>
-        <a class="nav-cta" href="./download.html">ダウンロード・参加案内</a>
+        <a class="nav-cta" href="./download.html">ダウンロード</a>
       </nav>
 
       <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">
@@ -94,93 +103,232 @@
     <div id="mobile-nav-drawer" class="nav-mobile-drawer" role="region" aria-label="モバイルメニュー">
       <ul class="mobile-nav-list">
         <li><a class="mobile-nav-link" href="./index.html">製品紹介</a></li>
-        <li><a class="mobile-nav-link" href="./how-it-works.html">仕組み</a></li>
         <li>
-          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-env">環境・費用 <span>＋</span></button>
-          <ul id="mob-env" class="mobile-sub-list">
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-overview-cost">仕組み・費用 <span>＋</span></button>
+          <ul id="mob-overview-cost" class="mobile-sub-list">
+            <li><a href="./how-it-works.html">仕組み</a></li>
             <li><a href="./environments.html">テスト環境と本番環境</a></li>
             <li><a href="./cost-billing.html">料金・Billing</a></li>
-            <li><a href="./open-beta.html">Open Beta について</a></li>
           </ul>
         </li>
         <li>
-          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-safety">安全性・責任 <span>＋</span></button>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-safety">安全性 <span>＋</span></button>
           <ul id="mob-safety" class="mobile-sub-list">
             <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
             <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
           </ul>
         </li>
         <li>
-          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
-          <ul id="mob-guide" class="mobile-sub-list">
-            <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./api-key.html">APIキー取得手順（AI Studio・テスト用）</a></li>
-            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド（本番・国内ZDR）</a></li>
-            <li><a href="./bedrock-guide.html">Amazon Bedrock 準備ガイド（本番・国内ZDR）</a></li>
-            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI・法人ZDR向け）</a></li>
-            <li><a href="./test-connection-settings.html">AI接続設定ガイド（MeSAアプリ側）</a></li>
-            <li><a href="./update.html">更新履歴</a></li>
-            <li><a href="./faq.html" aria-current="page">よくある質問（FAQ）</a></li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-setup">接続設定 <span>＋</span></button>
+          <ul id="mob-setup" class="mobile-sub-list">
+            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド（本番推奨）</a></li>
+            <li><a href="./aws-account-guide.html">AWS・Bedrock 準備ガイド（本番推奨）</a></li>
+            <li><a href="./api-key.html">API キー取得手順（AI Studio・テスト用）</a></li>
+            <li><a href="./adc-guide.html">ADC 認証ガイド（Vertex AI・データ非保存契約）</a></li>
+            <li><a href="./connection-settings.html">AI 接続設定ガイド（MeSA アプリ側）</a></li>
           </ul>
         </li>
-        <li><a class="mobile-nav-link" href="./download.html">ダウンロード・参加案内</a></li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-usage-faq">使い方・FAQ <span>＋</span></button>
+          <ul id="mob-usage-faq" class="mobile-sub-list">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
+            <li><a href="./faq.html" aria-current="page">よくある質問（FAQ）</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
+          </ul>
+        </li>
+        <li><a class="mobile-nav-link" href="./download.html">ダウンロード</a></li>
       </ul>
     </div>
   </header>
 
   <section class="page-banner">
     <div class="container">
-      <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ ガイド ／ よくある質問（FAQ）</div>
+      <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ 使い方・FAQ ／ よくある質問（FAQ）</div>
       <h1>よくある質問（FAQ）</h1>
-      <p class="page-banner-lead">初回規約同意、接続設定、モデル・エラー対応、音声削除後の確認運用、画面表示などでよく寄せられる疑問と対処方法をまとめています。</p>
+      <p class="page-banner-lead">導入前の疑問、料金、接続設定・エラー対処、マイクやアップデート方法など、よくある質問をわかりやすくまとめています。</p>
     </div>
   </section>
 
-  <div class="detail-shell">
+  <div class="detail-shell has-sidebar">
+    <aside class="detail-sidebar" aria-label="ページ内セクション">
+      <button type="button" id="sidebar-mobile-toggle" class="sidebar-mobile-toggle" aria-expanded="false" aria-controls="sidebar-body">
+        このページの目次 <span>▼</span>
+      </button>
+      <div id="sidebar-body" class="sidebar-body">
+        <p class="sidebar-heading">このページの項目</p>
+        <ul class="sidebar-nav-list">
+          <li><a href="#faq-intro">1. 仕組み・料金・導入前</a></li>
+          <li><a href="#faq-connect">2. 接続設定・エラー対処</a></li>
+          <li><a href="#faq-usage">3. 普段の使い方・PC 環境</a></li>
+          <li><a href="#faq-ops">4. アップデート・規約・窓口</a></li>
+        </ul>
+        <p class="sidebar-heading" style="margin-top: 1.1rem;">関連ページ</p>
+        <ul class="sidebar-nav-list">
+          <li><a href="./basic-guide.html">基本的な使い方</a></li>
+          <li><a href="./cost-billing.html">料金・Billing</a></li>
+          <li><a href="./environments.html">テスト環境と本番環境</a></li>
+          <li><a href="./connection-settings.html">AI 接続設定ガイド</a></li>
+          <li><a href="./download.html">ダウンロード・参加案内</a></li>
+        </ul>
+      </div>
+    </aside>
+
     <main id="main-content" class="detail-main">
-      <section class="detail-card">
-        <h2>Q1. スタンドアローンなら外部へデータは送信されませんか？</h2>
-        <p><strong>いいえ、送信操作時は選択中の外部 AI クラウドへ直接送信されます。</strong> 録音中や待機中は PC 内で完結し外部通信しませんが、「接続テスト」や「送信」を押したときは圧縮音声や指示文等がご自身の AmiVoice＋Amazon Bedrock（本番推奨）または Google AI Studio / Vertex AI へ直接送信されます（詳細は <a href="./safety-privacy.html#data-flow">データ保護と利用者の責任 →</a>）。</p>
+      <section id="faq-intro" class="detail-card">
+        <h2>1. 仕組み・料金・導入前の疑問</h2>
+
+        <details class="fold-panel" style="margin-top:0;" open>
+          <summary><span>Q. 初期設定が少し手間に見えます。なぜ自分で AI サービスと契約・支払いをする必要があるのですか？</span></summary>
+          <p><strong>開発者のサーバーを経由せず、お使いの PC から商用 AI サービスへ直接通信する仕組みのためです。</strong></p>
+          <p>開発者側に診察音声やカルテ内容が一切渡らない安全性と、アプリ本体無料（使った AI 分だけの実費）を実現する代わりに、AI サービスのアカウント契約やお支払い設定だけは利用者ご自身で行っていただく必要があります（<a href="./how-it-works.html">仕組みを見る →</a>）。</p>
+        </details>
+
+        <details class="fold-panel" open>
+          <summary><span>Q. アプリは無料ですか？実際の利用料金はどれくらいかかりますか？</span></summary>
+          <p><strong>MeSA アプリ自体は無料です。かかるのは契約した AI サービスの従量料金だけです。</strong></p>
+          <p>本番推奨（AmiVoice＋Amazon Bedrock）の場合、5 分の診察 1 回あたり約 16〜23 円（10 分で約 30〜43 円）が目安です（AmiVoice は毎月 60 分の無料枠があり、枠内は Bedrock 分の数円のみ）。まずは Google AI Studio の無料枠を使って模擬音声で試すこともできます（<a href="./cost-billing.html">料金・Billing の目安 →</a>）。</p>
+        </details>
+
+        <details class="fold-panel">
+          <summary><span>Q. 自分の PC に直接入れるアプリなら、外部へデータは送られませんか？</span></summary>
+          <p><strong>いいえ、「送信」や「接続テスト」を押したときだけ、選択中の外部 AI サービスへ直接送信されます。</strong></p>
+          <p>録音中や待機中は PC 内で完結し外部通信しません。送信したデータは開発者サーバーを経由せず、ご自身が契約した AI サービスへ直接届きます。そのため、実患者の診療データは、必ず <strong>データが保存・学習されない設定・契約の接続先（本番推奨の AmiVoice＋Amazon Bedrock 等）</strong> にのみ送信してください（<a href="./safety-privacy.html#data-flow">データ保護と利用者の責任 →</a>）。</p>
+        </details>
+
+        <details class="fold-panel">
+          <summary><span>Q. 実際の診療（本番）では、どの接続先を選べばよいですか？</span></summary>
+          <p><strong>個人・一般クリニックの実診療には「AmiVoice＋Amazon Bedrock」を推奨しています。</strong></p>
+          <p>日本国内処理・データ非保存設定に対応しています。まずは模擬音声で気軽に試したい場合は「Google AI Studio（テスト用）」、Google とのデータ非保存契約をお持ちの場合は「Vertex AI」をお選びください（<a href="./environments.html">テスト環境と本番環境 →</a>）。</p>
+        </details>
+
+        <details class="fold-panel">
+          <summary><span>Q. 電子カルテと直接連携（自動入力）できますか？</span></summary>
+          <p><strong>いいえ、現在は電子カルテとの直接連携には対応していません。</strong></p>
+          <p>作成された下書きを「コピー」ボタンでコピーし、内容を確認・修正のうえ電子カルテへ貼り付けてご利用ください。</p>
+        </details>
+
+        <details class="fold-panel">
+          <summary><span>Q. インターネットに繋がっていない PC（オフライン）でも使えますか？</span></summary>
+          <p><strong>録音自体は可能ですが、文字起こしと SOAP 下書きの作成にはインターネット接続が必要です。</strong></p>
+          <p>訪問先など通信が不安定な場所では録音だけ先に済ませ、ネットに繋がる環境へ戻ってからまとめて送信する使い方ができます。</p>
+        </details>
+
+        <details class="fold-panel">
+          <summary><span>Q. Mac・iPad・スマートフォンでも使えますか？</span></summary>
+          <p><strong>いいえ、Windows パソコン（64-bit・Windows 11 推奨）専用です。</strong></p>
+          <p>Mac・iPad・スマートフォンには対応していません。</p>
+        </details>
       </section>
 
-      <section class="detail-card">
-        <h2>Q2. 初回起動時の利用規約同意では何が保存されますか？同意しないと使えなくなりますか？</h2>
-        <p>同意された場合のみ、ローカル設定ファイル（<code>app_settings.json</code>）および技術ログ（<code>app.log</code>）へ<strong>「同意の有無・文書版数・同意日時」のみ</strong>を記録します（氏名・メールアドレス・患者情報は保存しません）。同意せずに終了した場合もブロックやペナルティはなく、次回起動時に再度同意画面が表示され、同意すれば利用開始できます。同意後はメイン画面左下の「利用規約」リンクからいつでも再確認できます。</p>
+      <section id="faq-connect" class="detail-card">
+        <h2>2. 接続設定・エラーの対処</h2>
+
+        <details class="fold-panel" style="margin-top:0;">
+          <summary><span>Q. 「接続テスト成功」が出たのに「接続先未設定」のままになります。</span></summary>
+          <p><strong>接続テストだけでは設定が保存・有効化されません。</strong></p>
+          <p>テスト成功後、必ず <strong>「★ この接続先を使用する」→「保存して閉じる」</strong> の 2 つを順番に押してください。接続先の変更は個人情報の扱いや課金に直接関わるため、意図せず切り替わらないよう、あえて二段階で確認・確定する設計にしています（<a href="./connection-settings.html">AI 接続設定ガイド →</a>）。</p>
+        </details>
+
+        <details class="fold-panel">
+          <summary><span>Q. AmiVoice や Amazon Bedrock で認証・接続エラーが出ました。</span></summary>
+          <p><strong>API キーの貼り付け誤り、登録直後の反映待ち、またはリージョン・初回申請の漏れが主な原因です。</strong></p>
+          <ul>
+            <li><strong>AmiVoice のエラー</strong>：API キーの貼り付け漏れや入力誤りのほか、新規登録直後は使えるようになるまで最大 10 分ほどかかる場合があります。</li>
+            <li><strong>Amazon Bedrock のエラー（403 / 404）</strong>：東京リージョン以外で発行したキーや有効期限切れ（403）、または初回のみ必要な Anthropic 利用申請の未提出（404）が主な原因です（<a href="./bedrock-guide.html">Amazon Bedrock 準備ガイド →</a> ／ <a href="./connection-settings.html#troubleshooting">エラー対処一覧 →</a>）。</li>
+          </ul>
+        </details>
+
+        <details class="fold-panel">
+          <summary><span>Q. Google（AI Studio / Vertex AI）でエラーや混雑表示が出ました。</span></summary>
+          <p><strong>一時的な混雑・応答遅延（503 / 504）、モデル名・リージョンの不一致（404）、または Vertex AI のログイン期限切れが主な原因です。</strong></p>
+          <ul>
+            <li><strong>混雑・応答遅延エラー（503 / 504）</strong>：一時的な高負荷のため、少し時間を置いて再試行するか、設定画面で別のモデルへ切り替えてください。</li>
+            <li><strong>モデルが見つからない（404）</strong>：モデル名の綴りや選択リージョンを確認してください。</li>
+            <li><strong>Vertex AI の認証エラー</strong>：一定時間でログイン期限が切れる場合があります。<a href="./adc-cli-guide.html#expiry-revoke">CLI 導入・ADC 認証ガイド →</a> に沿って再認証のうえ、再度「接続テスト」を行ってください。</li>
+          </ul>
+        </details>
       </section>
 
-      <section class="detail-card">
-        <h2>Q3. 「接続テスト成功」が出たのに「接続先未設定」のままになります。</h2>
-        <p>テスト後に必ず <strong><code>★ この接続先を使用する</code> → <code>保存して閉じる</code></strong> の両方を押してください（手順：<a href="./test-connection-settings.html#register-steps">AI接続設定ガイド →</a>）。</p>
+      <section id="faq-usage" class="detail-card">
+        <h2>3. 普段の使い方・画面・PC 環境</h2>
+
+        <details class="fold-panel" style="margin-top:0;">
+          <summary><span>Q. マイクは特別なものが必要ですか？</span></summary>
+          <p><strong>通常は Windows で既定（標準）に設定されているマイクで問題ありません。</strong></p>
+          <p>パソコン内蔵マイクや普段お使いの USB マイクで動作します。利用前に一度テスト録音して、声が入るか・文字起こしできるかお試しください（音が拾えない場合は、Windows の「設定 → サウンド」やマイクのアクセス許可、MeSA 内の <a href="./basic-guide.html#mic-settings">マイク設定 →</a> をご確認ください）。</p>
+        </details>
+
+        <details class="fold-panel">
+          <summary><span>Q. 送信後に元の録音音声を聞き直して確認できますか？</span></summary>
+          <p><strong>通常の送信では、プライバシー保護のため下書き表示の直後に元の録音ファイルが自動削除されるため、聞き直せません。</strong></p>
+          <p>診察時のご自身の記憶や手元メモと照らし合わせてご確認ください。模擬音声での検証などで聞き直しが必要なときだけ、テスト環境専用の「音声を残して送信」機能をご利用ください。</p>
+          <p style="font-size:0.88rem; color:var(--text-muted);">※今後のアップデートで、より安全に音声を確認できる仕組みも検討しています（詳細は <a href="./update.html#roadmap">更新履歴 →</a>）。</p>
+        </details>
+
+        <details class="fold-panel">
+          <summary><span>Q. 起動時に「Windows によって PC が保護されました」と警告が出ます。</span></summary>
+          <p><strong>個人開発の β 版アプリのため初回のみ警告が出ることがありますが、セキュリティ機能自体はオフにしないでください。</strong></p>
+          <p>MeSA の公式ダウンロードページから取得したファイルであることを確認のうえ、所属機関の方針に従って「詳細情報」→「実行」で起動してください（情報システム担当者向けの詳細確認は <a href="./download.html#verify-details">ダウンロードページ →</a>）。</p>
+          <div class="visual-pair" style="margin:0.75rem auto 0; max-width:620px;">
+            <figure class="visual-card">
+              <a class="figure-zoom" href="./assets/images/smartscreen-1-more-info.jpg" target="_blank" rel="noopener noreferrer">
+                <img src="./assets/images/smartscreen-1-more-info.jpg" alt="Windows によって PC が保護されました の警告画面と 詳細情報 リンク">
+              </a>
+              <figcaption><strong>①「詳細情報」をクリック</strong><span class="zoom-note">（<a href="./assets/images/smartscreen-1-more-info.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+            </figure>
+            <figure class="visual-card">
+              <a class="figure-zoom" href="./assets/images/smartscreen-2-run.jpg" target="_blank" rel="noopener noreferrer">
+                <img src="./assets/images/smartscreen-2-run.jpg" alt="アプリ MeSA.exe の表示と 実行 ボタン">
+              </a>
+              <figcaption><strong>②「アプリ: MeSA.exe」を確認のうえ「実行」をクリック</strong><span class="zoom-note">（<a href="./assets/images/smartscreen-2-run.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+            </figure>
+          </div>
+        </details>
+
+        <details class="fold-panel">
+          <summary><span>Q. 画面下のボタンが見切れて押せません。</span></summary>
+          <p><strong>Windows の拡大率を 150% 以下にし、ウィンドウを最大化してご利用ください。</strong></p>
+          <p>推奨解像度（1920×1080）・拡大率 150% 以下（最大化時）での動作を確認しています。</p>
+        </details>
+
+        <details class="fold-panel">
+          <summary><span>Q. ダークモード（画面の明るさ）はどこで切り替えられますか？</span></summary>
+          <p><strong>メイン画面左下の「⚙ その他設定」から切り替えられます。</strong></p>
+          <p>「システム連動（推奨）／ライト／ダーク」から選んで保存すると、メイン画面・ミニ表示へ即時に反映されます（既定は Windows の外観設定に連動します。詳しくは <a href="./basic-guide.html#other-settings">基本的な使い方：7. その他設定 →</a>）。</p>
+        </details>
+
+        <details class="fold-panel">
+          <summary><span>Q. キーボードのショートカット（<code>Ctrl+Alt+R</code> 等）が反応しません。</span></summary>
+          <p><strong>「⚙ その他設定」で有効・登録済みになっているかご確認ください。</strong></p>
+          <p>初期設定では録音開始／終了（<code>Ctrl+Alt+R</code>）とミニ表示切替（<code>Ctrl+Alt+M</code>）の両方が有効（ON）になっており、不要な場合は「⚙ その他設定」から個別に無効（OFF）へ切り替えられます。他のアプリ（録画・音声入力ツール等）が同じキーを使っていると登録されません。また、設定画面などの小窓を開いている間は誤操作防止のため一時的に無効になります。</p>
+        </details>
       </section>
 
-      <section class="detail-card">
-        <h2>Q4. 送信後に元の音声を聞き直して照合することはできますか？</h2>
-        <p>通常送信では、外部 AI から正常な SOAP 応答を受信して画面（GUI）へ表示した直後に、プライバシー保護のため端末内の元録音 WAV ファイルの論理削除（<code>os.remove</code>）を試行します（削除後はアプリから聞き直せません）。そのため確認は<strong>「診察時のご自身の認識・記憶・手元メモ等と照合する」</strong>前提となります。架空音声でのプロンプト比較など聞き直しが必要な検証時のみ、テスト環境専用の <strong><code>⚡ 音声を残して送信 (SOAP検証用)</code></strong> または <code>📁 外部音声ファイルを選択して送信 (TEST限定)</code> をご使用ください。</p>
-      </section>
+      <section id="faq-ops" class="detail-card">
+        <h2>4. アップデート・利用規約・お問い合わせ</h2>
 
-      <section class="detail-card">
-        <h2>Q5. 接続テスト・送信時に認証エラー（401 / 403 / 404 / 503）が出ました。</h2>
-        <p>
-          <strong>AmiVoice 認証エラー（<code>code=-</code>）</strong>：APIキー誤入力のほか、初回アカウント登録直後は有効化まで最大 10 分かかる場合があります。<br>
-          <strong>Amazon Bedrock 403 / 404</strong>：東京（<code>ap-northeast-1</code>）以外で発行したキーや長期キー期限切れ（403）、または Anthropic 初回ユースケースフォーム未提出（404）が主な原因です（手順：<a href="./bedrock-guide.html">Bedrock 準備ガイド →</a>）。<br>
-          <strong>Google HTTP 503（混雑）・自動モデル変更・ADC 認証切れ</strong>：時間を置いて再試行するか別モデルへ切替、ADC 失効時は <a href="./adc-cli-guide.html#expiry-revoke">CLI導入・ADC認証ガイド →</a> に沿って再認証のうえ接続テストを行ってください。
-        </p>
-      </section>
+        <details class="fold-panel" style="margin-top:0;">
+          <summary><span>Q. 新しいバージョンが出たときのアップデート（更新）方法は？</span></summary>
+          <p><strong>最新版の ZIP をダウンロードしてフォルダへ展開し、古いフォルダをそのまま削除するだけで更新できます。</strong></p>
+          <p>登録した接続設定・プロンプト・補助辞書・API キーはアプリフォルダの外（Windows の設定領域・資格情報マネージャー）に保存されているため、そのまま引き継がれます（更新内容は <a href="./update.html">更新履歴 →</a>、最新版は <a href="./download.html">ダウンロードページ →</a> をご覧ください）。</p>
+          <p style="font-size:0.88rem; color:var(--text-muted);">※別の PC へ設定（プロンプト・補助辞書・一般設定）を移したい場合は、「⚙ その他設定」の「設定をエクスポート...」／「設定をインポート...」（API キー・接続プロファイルは除く）をご利用ください。</p>
+        </details>
 
-      <section class="detail-card">
-        <h2>Q6. 起動時に SmartScreen やセキュリティ警告が出ます。</h2>
-        <p>コード署名のない個人配布バイナリのため警告やスキャン待機が出る場合があります。<strong>Windows Defender や SmartScreen 自体を無効化しないでください。</strong> <a href="./download.html">ダウンロードページ →</a> 掲載の SHA-256 ハッシュによる同一性照合のうえ、所属組織の方針に従ってご判断ください。</p>
-      </section>
+        <details class="fold-panel">
+          <summary><span>Q. 初回起動時の利用規約に同意すると何が保存されますか？同意しないとどうなりますか？</span></summary>
+          <p><strong>PC 内の設定ファイルに「同意したか・規約の版数・日時」だけが記録されます（氏名・メール・患者情報は一切記録されません）。</strong></p>
+          <p>同意せずに終了してもペナルティはなく、次回起動時に再度確認画面が出ます。同意後もメイン画面左下の「利用規約・免責事項」からいつでも見返せます。</p>
+        </details>
 
-      <section class="detail-card">
-        <h2>Q7. 画面下のボタンが見切れて押せません。</h2>
-        <p>動作確認済み表示倍率は <code>150%</code>（最大化時）までです。Windows のディスプレイ拡大率 150% 以下・推奨解像度（1920×1080）でウィンドウを最大化してご利用ください。</p>
-      </section>
+        <details class="fold-panel">
+          <summary><span>Q. 問い合わせや不具合の報告先と、送ってはいけないものは？</span></summary>
+          <p><strong>ご連絡先は <code>mzcmyk@gmail.com</code> です。ただし、患者さんの個人情報や認証情報は絶対に送らないでください。</strong></p>
+          <p>お問い合わせや不具合報告の際は、<strong>患者さんの氏名・ID・録音音声・カルテ下書き本文・患者情報が映った画面画像・API キー・Google Cloud の認証ファイル</strong>が含まれていないことを必ずご確認のうえお送りください。</p>
+        </details>
 
-      <section class="detail-card">
-        <h2>Q8. 問い合わせや不具合報告先と、送ってはいけないものは？</h2>
-        <p>
-          連絡先（非 PHI 限定）は <code>mzcmyk@gmail.com</code> です。ご連絡やログ共有の際は、<strong>実患者の氏名・ID・録音音声（WAV/OGG）・SOAP 本文・患者情報が映り込んだ画面画像・API キー・GCP 認証ファイル（JSON）を絶対に含めないでください</strong>（送信前にご自身で機微情報が含まれていないか必ずご確認ください）。
+        <p style="margin:1.1rem 0 0; font-size:0.86rem; text-align:right;">
+          <a href="#top">↑ このページの先頭へ戻る</a>
         </p>
       </section>
     </main>
@@ -191,41 +339,41 @@
       <div class="footer-grid">
         <div>
           <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
-          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.4.0-beta.1</code>）。</p>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta）。</p>
         </div>
         <div>
-          <h2 class="footer-heading">製品・安全性</h2>
+          <h2 class="footer-heading">仕組み・安全性</h2>
           <ul class="footer-links">
             <li><a href="./index.html">製品紹介</a></li>
             <li><a href="./how-it-works.html">仕組み</a></li>
+            <li><a href="./environments.html">テスト環境と本番環境</a></li>
+            <li><a href="./cost-billing.html">料金・Billing</a></li>
             <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
             <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="footer-heading">環境・費用・提供</h2>
+          <h2 class="footer-heading">接続設定</h2>
           <ul class="footer-links">
-            <li><a href="./environments.html">テスト環境と本番環境</a></li>
-            <li><a href="./cost-billing.html">料金・Billing</a></li>
-            <li><a href="./open-beta.html">Open Beta について</a></li>
-            <li><a href="./download.html">ダウンロード・参加案内</a></li>
+            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド</a></li>
+            <li><a href="./aws-account-guide.html">AWS・Bedrock 準備ガイド</a></li>
+            <li><a href="./api-key.html">API キー取得（AI Studio）</a></li>
+            <li><a href="./adc-guide.html">ADC 認証ガイド（Vertex AI）</a></li>
+            <li><a href="./connection-settings.html">AI 接続設定ガイド</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="footer-heading">ガイド・記録</h2>
-          <ul class="footer-links">
-            <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド</a></li>
-            <li><a href="./bedrock-guide.html">Amazon Bedrock 準備ガイド</a></li>
-            <li><a href="./api-key.html">APIキー取得（AI Studio）</a></li>
-            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
-            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
-            <li><a href="./update.html">更新履歴</a></li>
-            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          <h2 class="footer-heading">使い方・案内</h2>
+          <ul class="footer-links">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
+            <li><a href="./download.html">ダウンロード</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第17版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第20版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第17版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第20版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（患者情報・機密情報の記載不可）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>

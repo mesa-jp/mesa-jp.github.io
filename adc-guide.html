@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ADC認証ガイド（Vertex AI）｜MeSA</title>
-  <meta name="description" content="MeSA で Google Cloud Vertex AI（本番環境・テスト環境）を利用するための、Google Cloud プロジェクト準備、予算アラート、Agent Platform API（aiplatform.googleapis.com）有効化、gcloud CLI 導入、ADC 認証〜再認証・解除手順を実画面スクリーンショット付きで解説します。">
+  <meta name="description" content="MeSA で Google Cloud Vertex AI を利用するための Step 1 手順（Google Cloud 登録、プロジェクト作成、Agent Platform API 有効化、予算アラート設定）を実画面スクリーンショット付きで解説します。">
   <!-- Open Graph / Social Sharing -->
   <meta property="og:site_name" content="MeSA（Medical SOAP Assistant）">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:title" content="ADC認証ガイド（Vertex AI）｜MeSA">
-  <meta property="og:description" content="MeSA で Google Cloud Vertex AI（本番環境・テスト環境）を利用するための、Google Cloud プロジェクト準備、予算アラート、Agent Platform API（aiplatform.googleapis.com）有効化、gcloud CLI 導入、ADC 認証〜再認証・解除手順を実画面スクリーンショット付きで解説します。">
+  <meta property="og:description" content="MeSA で Google Cloud Vertex AI を利用するための Step 1 手順（Google Cloud 登録、プロジェクト作成、Agent Platform API 有効化、予算アラート設定）を実画面スクリーンショット付きで解説します。">
   <meta property="og:url" content="https://mesa-jp.github.io/adc-guide.html">
   <meta property="og:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <meta property="og:image:width" content="1200">
@@ -18,12 +18,12 @@
   <meta property="og:image:alt" content="MeSA（Medical SOAP Assistant）Windows 用診療記録下書き支援アプリ">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ADC認証ガイド（Vertex AI）｜MeSA">
-  <meta name="twitter:description" content="MeSA で Google Cloud Vertex AI（本番環境・テスト環境）を利用するための、Google Cloud プロジェクト準備、予算アラート、Agent Platform API（aiplatform.googleapis.com）有効化、gcloud CLI 導入、ADC 認証〜再認証・解除手順を実画面スクリーンショット付きで解説します。">
+  <meta name="twitter:description" content="MeSA で Google Cloud Vertex AI を利用するための Step 1 手順（Google Cloud 登録、プロジェクト作成、Agent Platform API 有効化、予算アラート設定）を実画面スクリーンショット付きで解説します。">
   <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
-  <link rel="stylesheet" href="./assets/css/site.css?v=2.2.0-beta.1">
-  <script src="./assets/js/nav.js?v=2.2.0-beta.1" defer></script>
+  <link rel="stylesheet" href="./assets/css/site.css?v=20261227">
+  <script src="./assets/js/nav.js?v=20261227" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -41,24 +41,23 @@
       <nav class="nav-desktop" aria-label="メインナビゲーション">
         <ul class="nav-list">
           <li class="nav-item"><a class="nav-link" href="./index.html">製品紹介</a></li>
-          <li class="nav-item"><a class="nav-link" href="./how-it-works.html">仕組み</a></li>
           <li class="nav-item has-dropdown">
-            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-env-cost">
-              環境・費用 <span class="nav-caret" aria-hidden="true">▼</span>
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-overview-cost">
+              仕組み・費用 <span class="nav-caret" aria-hidden="true">▼</span>
             </button>
-            <div id="menu-env-cost" class="dropdown-panel" role="region" aria-label="環境・費用サブメニュー">
+            <div id="menu-overview-cost" class="dropdown-panel" role="region" aria-label="仕組み・費用サブメニュー">
               <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./how-it-works.html"><span class="dropdown-title">仕組み</span></a></li>
                 <li><a class="dropdown-link" href="./environments.html"><span class="dropdown-title">テスト環境と本番環境</span></a></li>
                 <li><a class="dropdown-link" href="./cost-billing.html"><span class="dropdown-title">料金・Billing</span></a></li>
-                <li><a class="dropdown-link" href="./open-beta.html"><span class="dropdown-title">Open Beta について</span></a></li>
               </ul>
             </div>
           </li>
           <li class="nav-item has-dropdown">
             <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-safety">
-              安全性・責任 <span class="nav-caret" aria-hidden="true">▼</span>
+              安全性 <span class="nav-caret" aria-hidden="true">▼</span>
             </button>
-            <div id="menu-safety" class="dropdown-panel" role="region" aria-label="安全性・責任サブメニュー">
+            <div id="menu-safety" class="dropdown-panel" role="region" aria-label="安全性サブメニュー">
               <ul class="dropdown-list">
                 <li><a class="dropdown-link" href="./safety-privacy.html"><span class="dropdown-title">データ保護と利用者の責任</span></a></li>
                 <li><a class="dropdown-link" href="./guidelines.html"><span class="dropdown-title">3省2ガイドラインへの対応方針</span></a></li>
@@ -66,24 +65,34 @@
             </div>
           </li>
           <li class="nav-item has-dropdown">
-            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-guide">
-              ガイド <span class="nav-caret" aria-hidden="true">▼</span>
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-setup">
+              接続設定 <span class="nav-caret" aria-hidden="true">▼</span>
             </button>
-            <div id="menu-guide" class="dropdown-panel" role="region" aria-label="ガイドサブメニュー">
+            <div id="menu-setup" class="dropdown-panel" role="region" aria-label="接続設定サブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./amivoice-guide.html"><span class="dropdown-title">AmiVoice 準備ガイド（本番推奨）</span></a></li>
+                <li><a class="dropdown-link" href="./aws-account-guide.html"><span class="dropdown-title">AWS・Bedrock 準備ガイド（本番推奨）</span></a></li>
+                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">API キー取得手順（AI Studio・テスト用）</span></a></li>
+                <li><a class="dropdown-link" href="./adc-guide.html" aria-current="page"><span class="dropdown-title">ADC 認証ガイド（Vertex AI・データ非保存契約）</span></a></li>
+                <li><a class="dropdown-link" href="./connection-settings.html"><span class="dropdown-title">AI 接続設定ガイド（MeSA アプリ側）</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-usage-faq">
+              使い方・FAQ <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-usage-faq" class="dropdown-panel" role="region" aria-label="使い方・FAQサブメニュー">
               <ul class="dropdown-list">
                 <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
-                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順（AI Studio・テスト用）</span></a></li>
-                <li><a class="dropdown-link" href="./amivoice-guide.html"><span class="dropdown-title">AmiVoice 準備ガイド（本番・国内ZDR）</span></a></li>
-                <li><a class="dropdown-link" href="./bedrock-guide.html"><span class="dropdown-title">Amazon Bedrock 準備ガイド（本番・国内ZDR）</span></a></li>
-                <li><a class="dropdown-link" href="./adc-guide.html" aria-current="page"><span class="dropdown-title">ADC認証ガイド（Vertex AI・法人ZDR向け）</span></a></li>
-                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">AI接続設定ガイド（MeSAアプリ側）</span></a></li>
-                <li><a class="dropdown-link" href="./update.html"><span class="dropdown-title">更新履歴</span></a></li>
+                <li><a class="dropdown-link" href="./open-beta.html"><span class="dropdown-title">Open Beta について</span></a></li>
                 <li><a class="dropdown-link" href="./faq.html"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
+                <li><a class="dropdown-link" href="./update.html"><span class="dropdown-title">更新履歴</span></a></li>
               </ul>
             </div>
           </li>
         </ul>
-        <a class="nav-cta" href="./download.html">ダウンロード・参加案内</a>
+        <a class="nav-cta" href="./download.html">ダウンロード</a>
       </nav>
 
       <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">
@@ -94,36 +103,41 @@
     <div id="mobile-nav-drawer" class="nav-mobile-drawer" role="region" aria-label="モバイルメニュー">
       <ul class="mobile-nav-list">
         <li><a class="mobile-nav-link" href="./index.html">製品紹介</a></li>
-        <li><a class="mobile-nav-link" href="./how-it-works.html">仕組み</a></li>
         <li>
-          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-env">環境・費用 <span>＋</span></button>
-          <ul id="mob-env" class="mobile-sub-list">
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-overview-cost">仕組み・費用 <span>＋</span></button>
+          <ul id="mob-overview-cost" class="mobile-sub-list">
+            <li><a href="./how-it-works.html">仕組み</a></li>
             <li><a href="./environments.html">テスト環境と本番環境</a></li>
             <li><a href="./cost-billing.html">料金・Billing</a></li>
-            <li><a href="./open-beta.html">Open Beta について</a></li>
           </ul>
         </li>
         <li>
-          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-safety">安全性・責任 <span>＋</span></button>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-safety">安全性 <span>＋</span></button>
           <ul id="mob-safety" class="mobile-sub-list">
             <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
             <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
           </ul>
         </li>
         <li>
-          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
-          <ul id="mob-guide" class="mobile-sub-list">
-            <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./api-key.html">APIキー取得手順（AI Studio・テスト用）</a></li>
-            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド（本番・国内ZDR）</a></li>
-            <li><a href="./bedrock-guide.html">Amazon Bedrock 準備ガイド（本番・国内ZDR）</a></li>
-            <li><a href="./adc-guide.html" aria-current="page">ADC認証ガイド（Vertex AI・法人ZDR向け）</a></li>
-            <li><a href="./test-connection-settings.html">AI接続設定ガイド（MeSAアプリ側）</a></li>
-            <li><a href="./update.html">更新履歴</a></li>
-            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-setup">接続設定 <span>＋</span></button>
+          <ul id="mob-setup" class="mobile-sub-list">
+            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド（本番推奨）</a></li>
+            <li><a href="./aws-account-guide.html">AWS・Bedrock 準備ガイド（本番推奨）</a></li>
+            <li><a href="./api-key.html">API キー取得手順（AI Studio・テスト用）</a></li>
+            <li><a href="./adc-guide.html" aria-current="page">ADC 認証ガイド（Vertex AI・データ非保存契約）</a></li>
+            <li><a href="./connection-settings.html">AI 接続設定ガイド（MeSA アプリ側）</a></li>
           </ul>
         </li>
-        <li><a class="mobile-nav-link" href="./download.html">ダウンロード・参加案内</a></li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-usage-faq">使い方・FAQ <span>＋</span></button>
+          <ul id="mob-usage-faq" class="mobile-sub-list">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
+          </ul>
+        </li>
+        <li><a class="mobile-nav-link" href="./download.html">ダウンロード</a></li>
       </ul>
     </div>
   </header>
@@ -135,7 +149,7 @@
         <ol class="roadmap-steps">
           <li class="roadmap-step-item"><a class="roadmap-step-link is-current" href="./adc-guide.html" aria-current="step"><span class="roadmap-step-num">1</span>GCP準備・API有効化</a></li>
           <li class="roadmap-step-item"><span class="roadmap-arrow">→</span><a class="roadmap-step-link" href="./adc-cli-guide.html"><span class="roadmap-step-num">2</span>CLI導入・ADC認証</a></li>
-          <li class="roadmap-step-item"><span class="roadmap-arrow">→</span><a class="roadmap-step-link" href="./test-connection-settings.html?route=vertex#register-steps"><span class="roadmap-step-num">3</span>MeSAで設定</a></li>
+          <li class="roadmap-step-item"><span class="roadmap-arrow">→</span><a class="roadmap-step-link" href="./connection-settings.html?route=vertex#vertex-steps"><span class="roadmap-step-num">3</span>MeSAで設定</a></li>
         </ol>
       </div>
     </div>
@@ -143,10 +157,10 @@
 
   <section class="page-banner">
     <div class="container">
-      <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ ガイド ／ ADC認証ガイド（Vertex AI Step 1）</div>
+      <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ 接続設定 ／ ADC 認証ガイド（Vertex AI Step 1）</div>
       <h1>Step 1：Google Cloud プロジェクト準備・API 有効化（Vertex AI）</h1>
       <p class="page-banner-lead">
-        法人・代理店経由で Google Cloud の ZDR（Abuse Monitoring オプトアウト）契約をお持ちの組織向けルートです。前半のこのページでは Google Cloud 登録・プロジェクト作成・<code>Agent Platform API</code> 有効化・予算アラートまでを解説します（CLI 導入と MeSA 認証は <a href="./adc-cli-guide.html">Step 2</a> へ分割しました）。
+        Google Cloud（または正規代理店）とのデータ非保存契約をお持ちの方向け手順です。このページではプロジェクト作成・Agent Platform API の有効化・予算アラート設定までを解説します（続く CLI 導入と ADC 認証は <a href="./adc-cli-guide.html">Step 2</a> で進めます）。
       </p>
     </div>
   </section>
@@ -159,48 +173,45 @@
       <div id="sidebar-body" class="sidebar-body">
         <p class="sidebar-heading">GCP 準備の目次</p>
         <ul class="sidebar-nav-list">
-          <li><a href="#what-is-adc">1. Vertex AI と ADC 認証の基本</a></li>
-          <li><a href="#gcp-prep">2. Google Cloud の準備</a></li>
-          <li><a href="#budget-alerts">3. 予算とアラートの設定</a></li>
-          <li><a href="#next-step">次のステップ（CLI・認証）</a></li>
+          <li><a href="#before-start">はじめに</a></li>
+          <li><a href="#gcp-prep">1. Google Cloud への初回登録</a></li>
+          <li><a href="#step-2">2. プロジェクト作成・ID 確認</a></li>
+          <li><a href="#step-3">3. Agent Platform API 有効化</a></li>
+          <li><a href="#budget-alerts">4. 予算とアラートの設定</a></li>
+          <li><a href="#next-step">5. 準備完了・次のステップ</a></li>
+          <li><a href="#after-notes">表示について</a></li>
         </ul>
         <p class="sidebar-heading" style="margin-top: 1.1rem;">関連ページ</p>
         <ul class="sidebar-nav-list">
-          <li><a href="./adc-cli-guide.html">Step 2：CLI導入・ADC認証</a></li>
-          <li><a href="./test-connection-settings.html?route=vertex#register-steps">Step 3：AI接続設定ガイド</a></li>
-          <li><a href="./amivoice-guide.html">個人推奨：AmiVoice＋Bedrock</a></li>
+          <li><a href="./adc-cli-guide.html">Step 2：CLI 導入・ADC 認証</a></li>
+          <li><a href="./connection-settings.html?route=vertex#vertex-steps">Step 3：MeSA で接続設定</a></li>
+          <li><a href="./amivoice-guide.html">本番推奨：AmiVoice＋Bedrock</a></li>
           <li><a href="./cost-billing.html">料金・Billing</a></li>
         </ul>
       </div>
     </aside>
 
     <main id="main-content" class="detail-main">
-      <div class="callout callout-warn" style="margin:0;">
-        <strong class="callout-title">個人・一般クリニックの本番利用は「AmiVoice＋Amazon Bedrock」が推奨です</strong>
-        Google Cloud Vertex AI は <strong>法人／正規代理店経由の個別 ZDR（Abuse Monitoring オプトアウト）契約</strong> を取得している組織での利用が最もスムーズ（音声1段階送信）です。個別契約がない場合は、アカウント作成当日すぐ国内 ZDR 設定を行える <a href="./amivoice-guide.html"><strong>AmiVoice ＋ Amazon Bedrock（本番推奨） →</strong></a>、または無料・模擬音声検証用の <a href="./api-key.html">Google AI Studio →</a> をご利用ください。
-      </div>
-
-      <div class="callout" style="margin:1rem 0 0;">
-        <strong class="callout-title">画面画像の見方（拡大表示・非表示枠・赤枠）</strong>
-        文字が小さく見えにくい場合は、各画像をクリックして画面内で拡大表示できます（「別タブで拡大表示 ↗」で原寸表示も可）。個人アカウント名・メールアドレス・プロジェクト ID 等は「非表示」枠で隠しており、クリック箇所には赤枠と説明を付けています（2026年12月画面確認ベース）。
-      </div>
-
-      <section id="what-is-adc" class="detail-card">
-        <h2>1. Vertex AI と ADC 認証の基本</h2>
+      <section id="before-start" class="detail-card">
+        <h2>はじめに（事前に準備するもの）</h2>
+        <p>Vertex AI を利用するための Google Cloud プロジェクト準備と API 有効化の手順です。</p>
         <ul>
-          <li><strong>ADC（Application Default Credentials）とは</strong>：API キー文字列をアプリへ手貼りする代わりに、Google Cloud CLI（<code>gcloud</code>）を通じて利用者の Google アカウントでログインし、Windows 端末内に発行された標準の認証ファイル（<code>authorized_user</code> 形式）を使って Google Cloud へ接続する仕組みです。</li>
-          <li><strong>MeSA の認証方針（サービスアカウント JSON キー非対応）</strong>：情報漏えい時のリスクを抑えるため、MeSA は <strong>対話ログイン由来の <code>authorized_user</code> 形式のみ</strong> を受け付けます。サービスアカウントの秘密鍵 JSON ファイル（<code>type: "service_account"</code>）は安全のため拒否する設計です。</li>
-          <li><strong>アカウント認証とプロジェクト単位の違い</strong>：ADC は「Google アカウント自身」を認証する仕組みのため、同じアカウント権限内で別の新規プロジェクトを作成して API を有効化した場合は、MeSA の「プロジェクトID」欄を書き換えるだけで接続先を切り替えられます（別アカウントに切り替える場合のみ再度 ADC 認証が必要です）。</li>
-          <li><strong>テスト環境と本番環境の違い</strong>：テスト環境では <code>global</code> 等も選べますが、<strong>本番環境では国内リージョン（東京 <code>asia-northeast1</code> または大阪 <code>asia-northeast2</code>）のみ</strong> にアプリ側で限定されます（なお ZDR 要件の再評価に伴い、Open Beta 現版では法人／代理店経由の個別 ZDR オプトアウト取得時を除き、両環境とも模擬音声での検証専用としています）。</li>
+          <li><strong>Google アカウント</strong>（Google Cloud 契約・ログイン用）</li>
+          <li><strong>クレジットカード等のお支払い情報</strong>（新規登録時。すでに請求先設定済みの組織アカウントを使う場合は不要）</li>
+          <li><strong>Web ブラウザ</strong>（Chrome または Edge 推奨）</li>
         </ul>
+        <p style="margin:0.65rem 0 0.5rem; font-size:0.88rem; color:var(--text-muted);">
+          ※画像はクリックで拡大できます。アカウント情報・プロジェクト ID 等は黒塗り、操作箇所は赤枠で示しています（2026年12月画面確認ベース）。
+        </p>
+        <p style="margin:0; font-size:0.88rem; color:var(--text-muted);">
+          ※Google とのデータ非保存契約がない場合の本番利用は <a href="./amivoice-guide.html">AmiVoice＋Amazon Bedrock（本番推奨） →</a>、無料試用は <a href="./api-key.html">Google AI Studio →</a> をご覧ください。
+        </p>
       </section>
 
       <section id="gcp-prep" class="detail-card">
-        <h2>2. Google Cloud の事前準備（プロジェクト作成・Billing・API 有効化）</h2>
-
-        <h3>2-1. Google Cloud への初回登録（まだ未登録の場合）</h3>
+        <h2>1. Google Cloud への初回登録（未登録の場合）</h2>
         <ol class="checklist-steps">
-          <li>Web ブラウザで <a href="https://cloud.google.com/?hl=ja" target="_blank" rel="noopener noreferrer">Google Cloud</a> を開き、すでに登録済みなら右上の <span class="ui-btn">コンソール</span>、初めて登録する場合は <span class="ui-btn">無料で始める</span>（または右上の <span class="ui-btn">無料で利用開始</span>）をクリックします。</li>
+          <li>Web ブラウザで <a href="https://cloud.google.com/?hl=ja" target="_blank" rel="noopener noreferrer">Google Cloud ↗</a> を開き、すでに登録済みなら右上の <span class="ui-btn">コンソール</span>、初めて登録する場合は <span class="ui-btn">無料で始める</span>（または右上の <span class="ui-btn">無料で利用開始</span>）をクリックします。</li>
           <li>ステップ 1/2（アカウント情報）で利用規約を確認し、必要事項を選んで <span class="ui-btn">同意して続行</span> をクリックします。</li>
           <li>ステップ 2/2（お支払い情報の確認）で <span class="ui-btn">名前と住所を追加</span> から連絡先・お支払い情報を登録し、<span class="ui-btn">無料で利用開始</span> をクリックしてコンソールへ進みます（※無料トライアル期間終了後やクレジット消尽後の従量課金条件は Google Cloud 側の最新表示をご確認ください）。</li>
         </ol>
@@ -210,7 +221,7 @@
           </a>
           <figcaption>Google Cloud トップ画面：初めて利用する場合は「無料で始める」、すでに登録済みの場合は右上の「コンソール」を開きます。<span class="zoom-note">（<a href="./assets/images/adc-gcp-01-top.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
         </figure>
-        <div class="visual-pair">
+        <div class="visual-pair" style="margin-bottom:0;">
           <figure class="visual-card">
             <a class="figure-zoom" href="./assets/images/adc-gcp-02-signup-step1.jpg" target="_blank" rel="noopener noreferrer">
               <img src="./assets/images/adc-gcp-02-signup-step1.jpg" alt="Google Cloud 登録 ステップ1/2 アカウント情報と規約同意">
@@ -224,10 +235,12 @@
             <figcaption><strong>ステップ 2/2</strong>：「名前と住所を追加」から請求先情報を登録し、「無料で利用開始」で進みます。<span class="zoom-note">（<a href="./assets/images/adc-gcp-03-signup-step2.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
           </figure>
         </div>
+      </section>
 
-        <h3>2-2. 新しいプロジェクトの作成と「プロジェクト ID」の確認</h3>
+      <section id="step-2" class="detail-card">
+        <h2>2. プロジェクトの作成と「プロジェクト ID」の確認</h2>
         <ol class="checklist-steps">
-          <li><a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">Google Cloud Console</a> へ入り、上部バー左側のプロジェクト選択ボタンをクリックして「リソースを選択」モーダルを開き、右上の <span class="ui-btn">新しいプロジェクト</span> をクリックします。</li>
+          <li><a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">Google Cloud Console ↗</a> へ入り、上部バー左側のプロジェクト選択ボタンをクリックして「リソースを選択」モーダルを開き、右上の <span class="ui-btn">新しいプロジェクト</span> をクリックします。</li>
           <li><strong>プロジェクト名</strong>（例：<code>MeSA-Vertex</code> 等）と <strong>請求先アカウント</strong>（<code>*</code> 必須項目）を選択し、<span class="ui-btn">作成</span> をクリックします（別の業務・研究プロジェクトと請求や権限が混ざるのを防ぐため、MeSA 専用のプロジェクトを作ることをおすすめします）。</li>
           <li>作成後にコンソールの「ようこそ」画面（またはプロジェクト選択画面）へ表示される <strong>プロジェクト ID</strong>（プロジェクト名や番号ではなく、英小文字・ハイフン等の文字列）を控えておきます。</li>
         </ol>
@@ -241,7 +254,7 @@
           </a>
           <figcaption>コンソール「ようこそ」画面：①上部のプロジェクト選択欄から新規プロジェクトを作成・切替でき、②中央の「プロジェクト ID」（コピーアイコン横）を MeSA の設定画面へ入力します。<span class="zoom-note">（<a href="./assets/images/adc-gcp-04-console-welcome.jpg" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
         </figure>
-        <div class="visual-pair">
+        <div class="visual-pair" style="margin-bottom:0;">
           <figure class="visual-card">
             <a class="figure-zoom" href="./assets/images/adc-gcp-05-new-project-modal.jpg" target="_blank" rel="noopener noreferrer">
               <img src="./assets/images/adc-gcp-05-new-project-modal.jpg" alt="リソースを選択モーダル 右上の 新しいプロジェクト ボタン">
@@ -255,8 +268,10 @@
             <figcaption>名前と請求先アカウント（必須）を指定し「作成」を押します（個人環境では通常「組織なし」のまま作成できます）。<span class="zoom-note">（<a href="./assets/images/adc-gcp-06-create-project.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
           </figure>
         </div>
+      </section>
 
-        <h3>2-3. Vertex AI 用 API（Agent Platform API / <code>aiplatform.googleapis.com</code>）の有効化</h3>
+      <section id="step-3" class="detail-card">
+        <h2>3. Vertex AI 用 API（Agent Platform API）の有効化</h2>
         <div class="callout callout-warn" style="margin:0 0 0.85rem;">
           <strong class="callout-title">【重要】API ライブラリでの検索名にご注意ください（2026年12月時点）</strong>
           Google Cloud コンソールの API ライブラリでは、従来「Vertex AI API」と表示されていたサービス（サービス名：<strong><code>aiplatform.googleapis.com</code></strong>）が現在 <strong><code>Agent Platform API</code></strong> として表示されています。検索欄に「<code>vertex ai</code>」と入力しても別製品しか表示されない場合は、<strong>「<code>agent platform api</code>」または「<code>aiplatform</code>」</strong> で検索してください。
@@ -301,7 +316,7 @@
       </section>
 
       <section id="budget-alerts" class="detail-card">
-        <h2>3. 想定外課金を防ぐ「予算とアラート」の設定（強く推奨）</h2>
+        <h2>4. 予算とアラートの設定（強く推奨）</h2>
         <p>
           従量課金のアカウントを利用する際は、テスト送信の連打や想定外の課金を早期に把握できるよう、事前に月額のメール通知アラートを設定しておくことを強く推奨します（単価や利用回数あたりの費用試算は <a href="./cost-billing.html">料金・Billing →</a>）。
         </p>
@@ -309,7 +324,7 @@
           <li>Google Cloud コンソール左メニュー「お支払い」を開き、コスト管理欄の <span class="ui-btn">予算と上限</span> → <span class="ui-btn">新規作成</span> をクリックします。</li>
           <li>「1. 定義」で通知用途として <strong>「アラートのみ（すべてのサービスで利用可能）」</strong> を選び（利用額上限を適用すると上限到達時に本番送信自体が一時停止される点にご注意ください）、わかりやすい予算名を入力して「2. 範囲（対象プロジェクト）」「3. 金額（月額上限目安）」「4. 操作（メール通知先）」を設定して保存します。</li>
         </ol>
-        <div class="visual-pair">
+        <div class="visual-pair" style="margin-bottom:0;">
           <figure class="visual-card">
             <a class="figure-zoom" href="./assets/images/adc-gcp-07-billing-budgets.jpg" target="_blank" rel="noopener noreferrer">
               <img src="./assets/images/adc-gcp-07-billing-budgets.jpg" alt="Google Cloud お支払い メニューの 予算と上限 と 新規作成 ボタン">
@@ -326,14 +341,24 @@
       </section>
 
       <section id="next-step" class="detail-card">
-        <h2>Google Cloud 側の準備は完了です</h2>
-        <p>
+        <h2>5. 準備完了・次のステップへ進む</h2>
+        <p style="margin:0;">
           プロジェクト ID の確認と <code>Agent Platform API</code> の有効化（および予算アラート設定）が済んだら、Step 2 で Windows 端末へ Google Cloud CLI（<code>gcloud</code>）をインストールし、MeSA から ADC ログインを行います。
         </p>
+        <nav class="step-pager" style="margin-top:0.9rem;" aria-label="前後ステップ移動">
+          <a class="step-pager-card step-pager-card--next step-pager-card--only-next" href="./adc-cli-guide.html">
+            <span class="step-pager-kicker">次のステップ →</span>
+            <span class="step-pager-title">Step 2：CLI 導入・ADC 認証</span>
+            <span class="step-pager-sub">gcloud インストールと MeSA でのログイン</span>
+          </a>
+        </nav>
+      </section>
 
-        <div class="callout" style="margin:1rem 0 0; background:#f8fafc; border-left-color:#94a3b8; color:#334155;">
-          <strong class="callout-title" style="color:var(--navy);">Google および Google Cloud に関する表示について</strong>
-          <p style="margin:0 0 0.45rem;">
+      <section id="after-notes" class="detail-card">
+        <h2>表示について</h2>
+        <div class="callout" style="margin:0; background:#f8fafc; border-left-color:#94a3b8; color:#334155; font-size:0.84rem;">
+          <strong class="callout-title" style="color:var(--navy); font-size:0.88rem;">Google および Google Cloud に関する表示について</strong>
+          <p style="margin:0 0 0.4rem;">
             本ページに掲載している Google Cloud Console 等の画面画像は、操作手順を説明する目的で掲載しています。Google、Google Cloud、Vertex AI、Agent Platform API および関連する名称・商標・製品画面等に関する権利は、それぞれの権利者に帰属します。
           </p>
           <p style="margin:0;">
@@ -341,13 +366,7 @@
           </p>
         </div>
 
-        <nav class="step-pager" aria-label="前後ステップ移動">
-          <a class="step-pager-card step-pager-card--next step-pager-card--only-next" href="./adc-cli-guide.html">
-            <span class="step-pager-kicker">次のステップ →</span>
-            <span class="step-pager-title">Step 2：CLI 導入・ADC 認証</span>
-            <span class="step-pager-sub">gcloud インストールと MeSA でのログイン</span>
-          </a>
-        </nav>
+        <p style="margin:1rem 0 0;"><a class="back-to-top" href="#top">↑ このページの先頭へ戻る</a></p>
       </section>
     </main>
   </div>
@@ -357,41 +376,41 @@
       <div class="footer-grid">
         <div>
           <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
-          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.4.0-beta.1</code>）。</p>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta）。</p>
         </div>
         <div>
-          <h2 class="footer-heading">製品・安全性</h2>
+          <h2 class="footer-heading">仕組み・安全性</h2>
           <ul class="footer-links">
             <li><a href="./index.html">製品紹介</a></li>
             <li><a href="./how-it-works.html">仕組み</a></li>
+            <li><a href="./environments.html">テスト環境と本番環境</a></li>
+            <li><a href="./cost-billing.html">料金・Billing</a></li>
             <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
             <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="footer-heading">環境・費用・提供</h2>
+          <h2 class="footer-heading">接続設定</h2>
           <ul class="footer-links">
-            <li><a href="./environments.html">テスト環境と本番環境</a></li>
-            <li><a href="./cost-billing.html">料金・Billing</a></li>
-            <li><a href="./open-beta.html">Open Beta について</a></li>
-            <li><a href="./download.html">ダウンロード・参加案内</a></li>
+            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド</a></li>
+            <li><a href="./aws-account-guide.html">AWS・Bedrock 準備ガイド</a></li>
+            <li><a href="./api-key.html">API キー取得（AI Studio）</a></li>
+            <li><a href="./adc-guide.html">ADC 認証ガイド（Vertex AI）</a></li>
+            <li><a href="./connection-settings.html">AI 接続設定ガイド</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="footer-heading">ガイド・記録</h2>
+          <h2 class="footer-heading">使い方・案内</h2>
           <ul class="footer-links">
             <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド</a></li>
-            <li><a href="./bedrock-guide.html">Amazon Bedrock 準備ガイド</a></li>
-            <li><a href="./api-key.html">APIキー取得（AI Studio）</a></li>
-            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
-            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
-            <li><a href="./update.html">更新履歴</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
             <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
+            <li><a href="./download.html">ダウンロード</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第17版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第20版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第17版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第20版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（患者情報・機密情報の記載不可）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>

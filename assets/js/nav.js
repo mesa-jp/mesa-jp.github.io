@@ -296,7 +296,7 @@
         { id: "amivoice", num: "1", title: "AmiVoiceでキー取得", href: "./amivoice-guide.html" },
         { id: "aws-account", num: "2", title: "AWSアカウント作成", href: "./aws-account-guide.html" },
         { id: "bedrock", num: "3", title: "Bedrock設定・キー取得", href: "./bedrock-guide.html" },
-        { id: "mesa-settings", num: "4", title: "MeSAで設定", href: "./test-connection-settings.html?route=amivoice-bedrock#amivoice-bedrock-steps" }
+        { id: "mesa-settings", num: "4", title: "MeSAで設定", href: "./connection-settings.html?route=amivoice-bedrock#amivoice-bedrock-steps" }
       ],
       extra: {
         id: "aws-security",
@@ -309,17 +309,17 @@
       label: "テスト用：AI Studio",
       steps: [
         { id: "aistudio-key", num: "1", title: "AI Studioでキー取得", href: "./api-key.html" },
-        { id: "mesa-settings", num: "2", title: "MeSAで設定", href: "./test-connection-settings.html?route=aistudio#register-steps" }
+        { id: "mesa-settings", num: "2", title: "MeSAで設定", href: "./connection-settings.html?route=aistudio#aistudio-steps" }
       ],
       extra: null
     },
     {
       id: "vertex",
-      label: "法人ZDR：Vertex AI",
+      label: "データ非保存契約：Vertex AI",
       steps: [
         { id: "vertex-gcp", num: "1", title: "GCP準備・API有効化", href: "./adc-guide.html" },
         { id: "vertex-cli", num: "2", title: "CLI導入・ADC認証", href: "./adc-cli-guide.html" },
-        { id: "mesa-settings", num: "3", title: "MeSAで設定", href: "./test-connection-settings.html?route=vertex#register-steps" }
+        { id: "mesa-settings", num: "3", title: "MeSAで設定", href: "./connection-settings.html?route=vertex#vertex-steps" }
       ],
       extra: null
     }
@@ -499,6 +499,84 @@
     window.addEventListener("resize", syncStickyOffset);
   }
 
+  function initRouteDetailsSync() {
+    var panels = document.querySelectorAll("details[data-route-panel]");
+    if (!panels.length) return;
+
+    function applyRoute() {
+      var route = "";
+      try {
+        var params = new URLSearchParams(window.location.search || "");
+        route = params.get("route") || "";
+      } catch (e) {}
+      var hash = window.location.hash || "";
+      if (!route) {
+        if (hash === "#amivoice-bedrock-steps") route = "amivoice-bedrock";
+        else if (hash === "#register-steps") route = "aistudio-vertex";
+      }
+      if (route === "aistudio" || route === "vertex") route = "aistudio-vertex";
+      if (!route) return;
+      panels.forEach(function (el) {
+        var shouldOpen = el.getAttribute("data-route-panel") === route;
+        el.open = shouldOpen;
+        if (shouldOpen) {
+          el.setAttribute("open", "");
+        } else {
+          el.removeAttribute("open");
+        }
+      });
+    }
+
+    applyRoute();
+    window.addEventListener("hashchange", applyRoute);
+  }
+
+  function initDetailsHashOpen() {
+    function openTargetDetails(shouldScroll) {
+      var rawHash = window.location.hash || "";
+      if (!rawHash || rawHash.length < 2) return;
+      var targetId = "";
+      try {
+        targetId = decodeURIComponent(rawHash.slice(1));
+      } catch (e) {
+        targetId = rawHash.slice(1);
+      }
+      if (!targetId) return;
+      var target = document.getElementById(targetId);
+      if (!target) return;
+
+      var openedAny = false;
+      var el = target;
+      while (el && el !== document.body) {
+        if (el.tagName && el.tagName.toLowerCase() === "details" && !el.open) {
+          el.open = true;
+          openedAny = true;
+        }
+        el = el.parentElement;
+      }
+
+      if (openedAny && shouldScroll && typeof target.scrollIntoView === "function") {
+        window.requestAnimationFrame(function () {
+          target.scrollIntoView({ behavior: "auto", block: "start" });
+        });
+      }
+    }
+
+    openTargetDetails(true);
+    window.addEventListener("hashchange", function () {
+      openTargetDetails(true);
+    });
+    document.addEventListener("click", function (e) {
+      var link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      var href = link.getAttribute("href") || "";
+      if (href.length < 2) return;
+      if (window.location.hash === href) {
+        openTargetDetails(true);
+      }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     redirectLegacyAdcAnchors();
     document.documentElement.setAttribute("data-nav-mode", "c");
@@ -506,6 +584,8 @@
     initDropdowns();
     initMobileNav();
     initSetupRoadmap();
+    initRouteDetailsSync();
+    initDetailsHashOpen();
     initImageLightbox();
   });
 })();

@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ダウンロード・参加案内｜MeSA</title>
-  <meta name="description" content="MeSA Open Beta v2.4.0-beta.1（Windows 64bit / MIT License）のダウンロード方法、SHA-256・SBOM 確認、配布パッケージ構成、初回起動時の同意手順を案内します。">
+  <meta name="description" content="MeSA Open Beta（Windows 64bit / 無料・MIT License）のダウンロード方法、展開・初回起動・初期設定までの流れを案内します。">
   <!-- Open Graph / Social Sharing -->
   <meta property="og:site_name" content="MeSA（Medical SOAP Assistant）">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:title" content="ダウンロード・参加案内｜MeSA">
-  <meta property="og:description" content="MeSA Open Beta v2.4.0-beta.1（Windows 64bit / MIT License）のダウンロード方法、SHA-256・SBOM 確認、配布パッケージ構成、初回起動時の同意手順を案内します。">
+  <meta property="og:description" content="MeSA Open Beta（Windows 64bit / 無料・MIT License）のダウンロード方法、展開・初回起動・初期設定までの流れを案内します。">
   <meta property="og:url" content="https://mesa-jp.github.io/download.html">
   <meta property="og:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <meta property="og:image:width" content="1200">
@@ -18,12 +18,12 @@
   <meta property="og:image:alt" content="MeSA（Medical SOAP Assistant）Windows 用診療記録下書き支援アプリ">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ダウンロード・参加案内｜MeSA">
-  <meta name="twitter:description" content="MeSA Open Beta v2.4.0-beta.1（Windows 64bit / MIT License）のダウンロード方法、SHA-256・SBOM 確認、配布パッケージ構成、初回起動時の同意手順を案内します。">
+  <meta name="twitter:description" content="MeSA Open Beta（Windows 64bit / 無料・MIT License）のダウンロード方法、展開・初回起動・初期設定までの流れを案内します。">
   <meta name="twitter:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <link rel="icon" href="./assets/images/mesa-icon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./assets/images/mesa-icon.png">
-  <link rel="stylesheet" href="./assets/css/site.css?v=2.2.0-beta.1">
-  <script src="./assets/js/nav.js?v=2.2.0-beta.1" defer></script>
+  <link rel="stylesheet" href="./assets/css/site.css?v=20261227">
+  <script src="./assets/js/nav.js?v=20261227" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -41,24 +41,23 @@
       <nav class="nav-desktop" aria-label="メインナビゲーション">
         <ul class="nav-list">
           <li class="nav-item"><a class="nav-link" href="./index.html">製品紹介</a></li>
-          <li class="nav-item"><a class="nav-link" href="./how-it-works.html">仕組み</a></li>
           <li class="nav-item has-dropdown">
-            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-env-cost">
-              環境・費用 <span class="nav-caret" aria-hidden="true">▼</span>
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-overview-cost">
+              仕組み・費用 <span class="nav-caret" aria-hidden="true">▼</span>
             </button>
-            <div id="menu-env-cost" class="dropdown-panel" role="region" aria-label="環境・費用サブメニュー">
+            <div id="menu-overview-cost" class="dropdown-panel" role="region" aria-label="仕組み・費用サブメニュー">
               <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./how-it-works.html"><span class="dropdown-title">仕組み</span></a></li>
                 <li><a class="dropdown-link" href="./environments.html"><span class="dropdown-title">テスト環境と本番環境</span></a></li>
                 <li><a class="dropdown-link" href="./cost-billing.html"><span class="dropdown-title">料金・Billing</span></a></li>
-                <li><a class="dropdown-link" href="./open-beta.html"><span class="dropdown-title">Open Beta について</span></a></li>
               </ul>
             </div>
           </li>
           <li class="nav-item has-dropdown">
             <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-safety">
-              安全性・責任 <span class="nav-caret" aria-hidden="true">▼</span>
+              安全性 <span class="nav-caret" aria-hidden="true">▼</span>
             </button>
-            <div id="menu-safety" class="dropdown-panel" role="region" aria-label="安全性・責任サブメニュー">
+            <div id="menu-safety" class="dropdown-panel" role="region" aria-label="安全性サブメニュー">
               <ul class="dropdown-list">
                 <li><a class="dropdown-link" href="./safety-privacy.html"><span class="dropdown-title">データ保護と利用者の責任</span></a></li>
                 <li><a class="dropdown-link" href="./guidelines.html"><span class="dropdown-title">3省2ガイドラインへの対応方針</span></a></li>
@@ -66,24 +65,34 @@
             </div>
           </li>
           <li class="nav-item has-dropdown">
-            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-guide">
-              ガイド <span class="nav-caret" aria-hidden="true">▼</span>
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-setup">
+              接続設定 <span class="nav-caret" aria-hidden="true">▼</span>
             </button>
-            <div id="menu-guide" class="dropdown-panel" role="region" aria-label="ガイドサブメニュー">
-              <ul class="dropdown-list">
-                <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
-                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">APIキー取得手順（AI Studio・テスト用）</span></a></li>
-                <li><a class="dropdown-link" href="./amivoice-guide.html"><span class="dropdown-title">AmiVoice 準備ガイド（本番・国内ZDR）</span></a></li>
-                <li><a class="dropdown-link" href="./bedrock-guide.html"><span class="dropdown-title">Amazon Bedrock 準備ガイド（本番・国内ZDR）</span></a></li>
-                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC認証ガイド（Vertex AI・法人ZDR向け）</span></a></li>
-                <li><a class="dropdown-link" href="./test-connection-settings.html"><span class="dropdown-title">AI接続設定ガイド（MeSAアプリ側）</span></a></li>
-                <li><a class="dropdown-link" href="./update.html"><span class="dropdown-title">更新履歴</span></a></li>
-                <li><a class="dropdown-link" href="./faq.html"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
+            <div id="menu-setup" class="dropdown-panel" role="region" aria-label="接続設定サブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./amivoice-guide.html"><span class="dropdown-title">AmiVoice 準備ガイド（本番推奨）</span></a></li>
+                <li><a class="dropdown-link" href="./aws-account-guide.html"><span class="dropdown-title">AWS・Bedrock 準備ガイド（本番推奨）</span></a></li>
+                <li><a class="dropdown-link" href="./api-key.html"><span class="dropdown-title">API キー取得手順（AI Studio・テスト用）</span></a></li>
+                <li><a class="dropdown-link" href="./adc-guide.html"><span class="dropdown-title">ADC 認証ガイド（Vertex AI・データ非保存契約）</span></a></li>
+                <li><a class="dropdown-link" href="./connection-settings.html"><span class="dropdown-title">AI 接続設定ガイド（MeSA アプリ側）</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menu-usage-faq">
+              使い方・FAQ <span class="nav-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="menu-usage-faq" class="dropdown-panel" role="region" aria-label="使い方・FAQサブメニュー">
+              <ul class="dropdown-list">
+                <li><a class="dropdown-link" href="./basic-guide.html"><span class="dropdown-title">基本的な使い方</span></a></li>
+                <li><a class="dropdown-link" href="./open-beta.html"><span class="dropdown-title">Open Beta について</span></a></li>
+                <li><a class="dropdown-link" href="./faq.html"><span class="dropdown-title">よくある質問（FAQ）</span></a></li>
+                <li><a class="dropdown-link" href="./update.html"><span class="dropdown-title">更新履歴</span></a></li>
               </ul>
             </div>
           </li>
         </ul>
-        <a class="nav-cta" href="./download.html" aria-current="page">ダウンロード・参加案内</a>
+        <a class="nav-cta" href="./download.html" aria-current="page">ダウンロード</a>
       </nav>
 
       <button type="button" id="mobile-nav-toggle" class="nav-mobile-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">
@@ -94,107 +103,150 @@
     <div id="mobile-nav-drawer" class="nav-mobile-drawer" role="region" aria-label="モバイルメニュー">
       <ul class="mobile-nav-list">
         <li><a class="mobile-nav-link" href="./index.html">製品紹介</a></li>
-        <li><a class="mobile-nav-link" href="./how-it-works.html">仕組み</a></li>
         <li>
-          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-env">環境・費用 <span>＋</span></button>
-          <ul id="mob-env" class="mobile-sub-list">
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-overview-cost">仕組み・費用 <span>＋</span></button>
+          <ul id="mob-overview-cost" class="mobile-sub-list">
+            <li><a href="./how-it-works.html">仕組み</a></li>
             <li><a href="./environments.html">テスト環境と本番環境</a></li>
             <li><a href="./cost-billing.html">料金・Billing</a></li>
-            <li><a href="./open-beta.html">Open Beta について</a></li>
           </ul>
         </li>
         <li>
-          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-safety">安全性・責任 <span>＋</span></button>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-safety">安全性 <span>＋</span></button>
           <ul id="mob-safety" class="mobile-sub-list">
             <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
             <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
           </ul>
         </li>
         <li>
-          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-guide">ガイド <span>＋</span></button>
-          <ul id="mob-guide" class="mobile-sub-list">
-            <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./api-key.html">APIキー取得手順（AI Studio・テスト用）</a></li>
-            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド（本番・国内ZDR）</a></li>
-            <li><a href="./bedrock-guide.html">Amazon Bedrock 準備ガイド（本番・国内ZDR）</a></li>
-            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI・法人ZDR向け）</a></li>
-            <li><a href="./test-connection-settings.html">AI接続設定ガイド（MeSAアプリ側）</a></li>
-            <li><a href="./update.html">更新履歴</a></li>
-            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-setup">接続設定 <span>＋</span></button>
+          <ul id="mob-setup" class="mobile-sub-list">
+            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド（本番推奨）</a></li>
+            <li><a href="./aws-account-guide.html">AWS・Bedrock 準備ガイド（本番推奨）</a></li>
+            <li><a href="./api-key.html">API キー取得手順（AI Studio・テスト用）</a></li>
+            <li><a href="./adc-guide.html">ADC 認証ガイド（Vertex AI・データ非保存契約）</a></li>
+            <li><a href="./connection-settings.html">AI 接続設定ガイド（MeSA アプリ側）</a></li>
           </ul>
         </li>
-        <li><a class="mobile-nav-link" href="./download.html" aria-current="page">ダウンロード・参加案内</a></li>
+        <li>
+          <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-controls="mob-usage-faq">使い方・FAQ <span>＋</span></button>
+          <ul id="mob-usage-faq" class="mobile-sub-list">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
+          </ul>
+        </li>
+        <li><a class="mobile-nav-link" href="./download.html" aria-current="page">ダウンロード</a></li>
       </ul>
     </div>
   </header>
 
   <section class="page-banner">
     <div class="container">
-      <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ ダウンロード・参加案内</div>
-      <h1>ダウンロード・参加案内（Open Beta <code>v2.4.0-beta.1</code>）</h1>
-      <p class="page-banner-lead">Windows 64bit 版の配布パッケージ入手方法、チェックサム・SBOM 検証、展開および初回起動までの手順を案内します。</p>
+      <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ ダウンロード</div>
+      <h1>ダウンロード・参加案内（Open Beta v2.4.0-beta.1）</h1>
+      <p class="page-banner-lead">Windows 64bit 版のダウンロードから、フォルダ展開・初回起動・接続設定までの手順を案内します。</p>
     </div>
   </section>
 
   <div class="detail-shell">
     <main id="main-content" class="detail-main">
       <div class="callout callout-ok" style="margin:0;">
-        <strong class="callout-title">ダウンロード前に 3 経路の位置づけと利用条件（利用規約 第17版）をご確認ください</strong>
-        MeSA は診断・治療判断の代替には使用できない事務補助ツールです。<code>v2.2.0-beta.1</code> より、個人・一般クリニックでも国内 ZDR 設定を行える <strong>AmiVoice（ログ保存なし）＋ Amazon Bedrock（東京/JP）</strong> 経路に対応しました（詳細：<a href="./open-beta.html">Open Beta について →</a> ／ 接続ガイド：<a href="./amivoice-guide.html">AmiVoice 準備ガイド →</a>）。※なお、<code>v2.2.0-beta.1</code> で保存した <code>profiles.dat</code>（v2 形式）は旧版 <code>v2.1.1-beta.1</code> 以前では読み込めないため、更新後は最新版をご利用ください。
+        <strong class="callout-title">ダウンロード前に利用条件（利用規約 第17版）と接続経路をご確認ください</strong>
+        MeSA は診療記録の下書き作成を支援するツールです。個人・一般クリニックの本番運用では <strong>AmiVoice（ログ保存なし）＋ Amazon Bedrock（東京）</strong>、気軽な試用には <strong>Google AI Studio（テスト専用・模擬音声限定）</strong> をご利用ください（詳細：<a href="./open-beta.html">Open Beta について →</a> ／ <a href="./environments.html">テスト環境と本番環境 →</a>）。
       </div>
 
       <section id="download-box" class="detail-card">
-        <span class="badge badge-ok">Open Beta v2.4.0-beta.1｜MIT License（Windows 11 64-bit 推奨）</span>
-        <h2 style="margin-top:0.65rem;">1. 配布 ZIP パッケージの入手（GitHub Releases）</h2>
-        <p>
-          一般利用者の方は、ソースコードではなく実行ファイル一式を含む <strong>Windows 用ビルド済み ZIP（<code>MeSA-v2.4.0-beta.1-win64.zip</code>）</strong> をダウンロードしてください（GitHub Releases ページにある <code>Source code (zip)</code> は開発者向けであり、<code>MeSA.exe</code> は含まれません）。組織内検証用に CycloneDX v1.6 形式の SBOM（<code>.cdx.json</code>）もあわせて公開しています。
+        <span class="badge badge-ok">Open Beta v2.4.0-beta.1｜無料・MIT License</span>
+        <h2 style="margin-top:0.65rem;">1. アプリのダウンロード（Windows 64bit 版）</h2>
+        <p style="margin-bottom:0.5rem;">
+          下のボタンから Windows 用パッケージ（ZIP）をダウンロードしてください。インストール作業は不要で、ZIP を展開するだけで利用できます（Windows 11 64-bit 推奨）。
+        </p>
+        <p style="margin:0 0 0.9rem; font-size:0.88rem; color:var(--text-muted);">
+          ※GitHub ページから取得する場合は <code>Source code (zip)</code> ではなく、実行ファイル入りの <code>MeSA-v2.4.0-beta.1-win64.zip</code> をお選びください。
         </p>
 
-        <div class="surface-card" style="background:var(--bg-subtle); margin:1rem 0;">
-          <h3 style="margin-top:0;">公開配布リンク（GitHub Releases）</h3>
-          <p style="margin:0.35rem 0 0.75rem;">
-            以下のボタンから Windows 64-bit 版のビルド済み ZIP を直接ダウンロードできます。確認用 <code>.sha256</code> ファイルまたは下記の <code>SHA-256</code> ハッシュ値で整合性をご確認のうえご利用ください（公開ソースリポジトリ：<a href="https://github.com/mesa-jp/mesa" target="_blank" rel="noopener noreferrer"><code>mesa-jp/mesa</code></a>）。
-          </p>
-          <div class="hero-actions" style="margin-bottom:0.65rem;">
-            <a class="btn btn-primary" href="https://github.com/mesa-jp/mesa/releases/download/v2.4.0-beta.1/MeSA-v2.4.0-beta.1-win64.zip" target="_blank" rel="noopener noreferrer">📦 MeSA-v2.4.0-beta.1-win64.zip（約 39.4 MB）</a>
-            <a class="btn btn-secondary" href="https://github.com/mesa-jp/mesa/releases/tag/v2.4.0-beta.1" target="_blank" rel="noopener noreferrer">GitHub Releases（v2.4.0-beta.1）</a>
-            <a class="btn btn-secondary" href="https://github.com/mesa-jp/mesa/releases/download/v2.4.0-beta.1/MeSA-v2.4.0-beta.1-win64.zip.sha256" target="_blank" rel="noopener noreferrer">.sha256 ファイル</a>
-            <a class="btn btn-secondary" href="https://github.com/mesa-jp/mesa/releases/download/v2.4.0-beta.1/MeSA-v2.4.0-beta.1-win64.cdx.json" target="_blank" rel="noopener noreferrer">SBOM（.cdx.json）</a>
+        <div class="surface-card" style="background:var(--bg-subtle); margin:0;">
+          <div class="hero-actions" style="margin:0;">
+            <a class="btn btn-primary" href="https://github.com/mesa-jp/mesa/releases/download/v2.4.0-beta.1/MeSA-v2.4.0-beta.1-win64.zip" target="_blank" rel="noopener noreferrer">📦 MeSA をダウンロード（Windows 64bit / 約 39.4 MB）</a>
+            <a class="btn btn-secondary" href="https://github.com/mesa-jp/mesa/releases/tag/v2.4.0-beta.1" target="_blank" rel="noopener noreferrer">GitHub Releases ページを開く ↗</a>
           </div>
-          <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">
-            <strong>SHA-256（<code>MeSA-v2.4.0-beta.1-win64.zip</code>）：</strong><br>
-            <code style="word-break:break-all;">bd01735c47f44db0b89d15ccab0c842b8169c8cb4ce036967082d9b12c74e882</code>
-          </p>
         </div>
-
-        <h3>ダウンロード後の整合性確認（SHA-256）</h3>
-        <p>ZIP を取得した後は、PowerShell で以下のコマンドを実行し、掲載値と一致することをご確認いただくことを推奨します。</p>
-        <pre><code>Get-FileHash .\MeSA-v2.4.0-beta.1-win64.zip -Algorithm SHA256</code></pre>
-      </section>
-
-      <section id="package-contents" class="detail-card">
-        <h2>2. 配布パッケージに含まれる主な構成（<code>MeSA/</code>）</h2>
-        <p>ZIP を展開すると、以下のフォルダ・ファイル一式が格納されています（インストーラーによるシステム書き換え不要のポータブル構成です）。</p>
-        <ul>
-          <li><code>MeSA.exe</code>・<code>_internal/</code>（アプリケーション本体・Python ランタイム・依存ライブラリ・Opus エンコーダー一式）</li>
-          <li><code>README.md</code>・<code>SETUP_GUIDE.txt</code>（全体概要・接続設定手順書）</li>
-          <li><code>LICENSE.txt</code>・<code>THIRD_PARTY_NOTICES.md</code>・<code>licenses/</code>（MIT License 原文およびサードパーティライセンス表示）</li>
-          <li><code>docs/USER_TERMS_AND_DISCLAIMER.md</code>（第17版：利用規約・免責事項）</li>
-          <li><code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code>（第20版：データ取扱い・セキュリティ仕様）</li>
-          <li><code>docs/USER_MANUAL.md</code>（操作マニュアル）</li>
-        </ul>
       </section>
 
       <section id="setup-flow" class="detail-card">
-        <h2>3. 導入・初回起動までの流れ</h2>
-        <ol class="checklist-steps">
-          <li><strong>推奨フォルダへ展開</strong>：パス長や文字化けトラブルを避けるため、日本語・全角文字・スペースを含まない短いフォルダ（例：<code>C:\MeSA\</code>）に ZIP を展開してください。</li>
-          <li><strong>初回起動と Windows の保護警告について</strong>：<code>MeSA.exe</code> はコード署名を行っていない個人・β配布バイナリのため、Windows Defender SmartScreen（「Windows によって PC が保護されました」）が表示される場合があります。ファイル名・SHA-256・取得元が公式ページであることを確認のうえ、自己判断で「詳細情報」→「実行」をご確認いただくか、実行前にお使いの環境での取扱方針をご確認ください。</li>
-          <li><strong>初回起動時の利用規約確認（第17版）</strong>：起動すると利用規約全文画面が表示されます（旧版からの更新時も再同意が表示されます）。内容を確認して同意チェックを入れて利用開始してください（同意しない場合はそのまま終了します）。設定やプロファイル情報はローカル設定フォルダの <code>app_settings.json</code> / <code>profiles.dat</code>（<code>v2.2.0-beta.1</code> で v2 形式へ安全移行）に保存されます。</li>
-          <li><strong>接続設定を実施</strong>：本番推奨の <a href="./amivoice-guide.html">AmiVoice＋Amazon Bedrock 準備ガイド</a>、無料検証用の <a href="./api-key.html">AI Studio APIキー設定</a>、または法人 ZDR 向けの <a href="./adc-guide.html">Vertex AI ADC認証ガイド</a> に沿って準備し、<a href="./test-connection-settings.html">AI接続設定ガイド</a> で接続テストを実行します。</li>
+        <h2>2. 展開・初回起動・接続設定の流れ</h2>
+        <ol class="checklist-steps" style="margin-bottom:0;">
+          <li><strong>フォルダへ展開する</strong>：ダウンロードした ZIP を右クリックして「すべて展開」を選びます。エラーを防ぐため、日本語や空白を含まない短い場所（例：<code>C:\MeSA\</code>）への展開をおすすめします。</li>
+          <li><strong><code>MeSA.exe</code> を開く</strong>：展開したフォルダ内の <code>MeSA.exe</code> をダブルクリックします。
+            <p style="margin:0.45rem 0 0; padding-left:0.85rem; border-left:3px solid var(--border); font-size:0.9rem; color:var(--text-muted);"><strong style="color:var(--text-main);">Windows の警告が出た場合</strong>：個人開発の β 版アプリのため、初回のみ「Windows によって PC が保護されました」と表示される場合があります。この公式サイトから取得したファイルであることを確認のうえ、所属機関のルールに従って「詳細情報」→「実行」で起動してください。</p>
+            <details class="fold-panel" style="margin-top:0.55rem;">
+              <summary><span>「Windows によって PC が保護されました」と出たときの画面例</span></summary>
+              <div class="visual-pair" style="margin:0.25rem auto 0; max-width:680px;">
+                <figure class="visual-card">
+                  <a class="figure-zoom" href="./assets/images/smartscreen-1-more-info.jpg" target="_blank" rel="noopener noreferrer">
+                    <img src="./assets/images/smartscreen-1-more-info.jpg" alt="Windows によって PC が保護されました の警告画面と 詳細情報 リンク">
+                  </a>
+                  <figcaption><strong>①「詳細情報」をクリック</strong>：初回起動時に青い画面が出たら、説明文の下にある「詳細情報」を押します。<span class="zoom-note">（<a href="./assets/images/smartscreen-1-more-info.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+                </figure>
+                <figure class="visual-card">
+                  <a class="figure-zoom" href="./assets/images/smartscreen-2-run.jpg" target="_blank" rel="noopener noreferrer">
+                    <img src="./assets/images/smartscreen-2-run.jpg" alt="アプリ MeSA.exe の表示と 実行 ボタン">
+                  </a>
+                  <figcaption><strong>②「アプリ: MeSA.exe」を確認して「実行」</strong>：アプリ名を確認のうえ、所属機関の方針に従って「実行」を押します。<span class="zoom-note">（<a href="./assets/images/smartscreen-2-run.jpg" target="_blank" rel="noopener noreferrer">拡大 ↗</a>）</span></figcaption>
+                </figure>
+              </div>
+            </details>
+          </li>
+          <li><strong>初回起動時の利用規約に同意する</strong>：起動時に表示される利用規約（第17版）を確認し、同意チェックを入れて進みます（同意しない場合は終了します）。</li>
+          <li><strong>AI の接続設定を行う</strong>：目的に合わせて接続先を準備し、MeSA アプリへ登録します。
+            <ul style="margin:0.45rem 0 0; padding-left:1.25rem;">
+              <li>本番推奨：<a href="./amivoice-guide.html">AmiVoice →</a> ／ <a href="./aws-account-guide.html">AWS・Bedrock →</a></li>
+              <li>無料試用：<a href="./api-key.html">Google AI Studio →</a></li>
+              <li>Google とのデータ非保存契約向け：<a href="./adc-guide.html">Vertex AI（ADC 認証） →</a></li>
+              <li>登録手順：<a href="./connection-settings.html">AI 接続設定ガイド（MeSA アプリ側） →</a></li>
+            </ul>
+          </li>
         </ol>
-        <p style="margin-bottom:0; font-size:0.9rem; color:var(--text-muted);">
-          過去の履歴：募集・試験が終了した Closed Beta（<code>v2.0.0-beta.1</code>）の記録は <a href="./closed-beta.html">Closed Beta の記録</a> に保全しています。更新内容は <a href="./update.html">更新履歴</a> をご覧ください。
+      </section>
+
+      <section id="it-details" class="detail-card">
+        <h2>3. 情報システム担当者・詳細確認向け情報</h2>
+
+        <details id="verify-details" class="fold-panel" style="margin-top:0;">
+          <summary><span>ファイルの整合性確認（SHA-256）・SBOM・公開ソースコード</span></summary>
+          <ul>
+            <li><strong>チェックサムファイル</strong>：<a href="https://github.com/mesa-jp/mesa/releases/download/v2.4.0-beta.1/MeSA-v2.4.0-beta.1-win64.zip.sha256" target="_blank" rel="noopener noreferrer">MeSA-v2.4.0-beta.1-win64.zip.sha256 ↗</a></li>
+            <li><strong>SBOM（ソフトウェア部品表・CycloneDX v1.6）</strong>：<a href="https://github.com/mesa-jp/mesa/releases/download/v2.4.0-beta.1/MeSA-v2.4.0-beta.1-win64.cdx.json" target="_blank" rel="noopener noreferrer">MeSA-v2.4.0-beta.1-win64.cdx.json ↗</a></li>
+            <li><strong>公開ソースコード（MIT License）</strong>：<a href="https://github.com/mesa-jp/mesa" target="_blank" rel="noopener noreferrer">GitHub（mesa-jp/mesa） ↗</a></li>
+          </ul>
+          <p style="margin:0.5rem 0 0.4rem; font-size:0.88rem; color:var(--text-muted);">
+            <strong>SHA-256（<code>MeSA-v2.4.0-beta.1-win64.zip</code>）：</strong><br>
+            <code style="word-break:break-all;">bd01735c47f44db0b89d15ccab0c842b8169c8cb4ce036967082d9b12c74e882</code>
+          </p>
+          <p style="margin:0.5rem 0 0.35rem; font-size:0.88rem;">PowerShell での検証コマンド：</p>
+          <pre style="margin:0;"><code>Get-FileHash .\MeSA-v2.4.0-beta.1-win64.zip -Algorithm SHA256</code></pre>
+        </details>
+
+        <details id="package-contents" class="fold-panel">
+          <summary><span>配布 ZIP に含まれるファイル構成・旧版からの更新について</span></summary>
+          <p>ZIP を展開すると、以下のフォルダ・ファイル一式が格納されています（インストーラーによるシステム書き換え不要のポータブル構成です）。</p>
+          <ul>
+            <li><code>MeSA.exe</code>・<code>_internal/</code>（アプリケーション本体・Python ランタイム・依存ライブラリ・Opus エンコーダー一式）</li>
+            <li><code>README.md</code>・<code>SETUP_GUIDE.txt</code>（全体概要・接続設定手順書）</li>
+            <li><code>LICENSE.txt</code>・<code>THIRD_PARTY_NOTICES.md</code>・<code>licenses/</code>（MIT License 原文およびサードパーティライセンス表示）</li>
+            <li><code>docs/USER_TERMS_AND_DISCLAIMER.md</code>（第17版：利用規約・免責事項）</li>
+            <li><code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code>（第20版：データ取扱い・セキュリティ仕様）</li>
+            <li><code>docs/USER_MANUAL.md</code>（操作マニュアル）</li>
+          </ul>
+          <p style="margin:0.65rem 0 0; font-size:0.88rem; color:var(--text-muted);">
+            <strong>旧版（<code>v2.1.1-beta.1</code> 以前）から更新される方へ：</strong>初回保存時に設定ファイル（<code>profiles.dat</code>）が v2 形式へ自動移行します。v2 形式で保存した後は旧版へ戻して読み込むことはできないため、更新後は最新版をご利用ください。
+          </p>
+        </details>
+
+        <p style="margin:0.9rem 0 0; font-size:0.88rem; color:var(--text-muted);">
+          過去の更新内容は <a href="./update.html">更新履歴 →</a>、募集・試験終了済みの記録は <a href="./closed-beta.html">Closed Beta の記録 →</a> をご覧ください。
         </p>
       </section>
     </main>
@@ -205,41 +257,41 @@
       <div class="footer-grid">
         <div>
           <h2 class="footer-heading">MeSA（Medical SOAP Assistant）</h2>
-          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta <code>v2.4.0-beta.1</code>）。</p>
+          <p style="margin:0;">音声記録から SOAP 形式の下書き作成を支援する Windows アプリ（Open Beta）。</p>
         </div>
         <div>
-          <h2 class="footer-heading">製品・安全性</h2>
+          <h2 class="footer-heading">仕組み・安全性</h2>
           <ul class="footer-links">
             <li><a href="./index.html">製品紹介</a></li>
             <li><a href="./how-it-works.html">仕組み</a></li>
+            <li><a href="./environments.html">テスト環境と本番環境</a></li>
+            <li><a href="./cost-billing.html">料金・Billing</a></li>
             <li><a href="./safety-privacy.html">データ保護と利用者の責任</a></li>
             <li><a href="./guidelines.html">3省2ガイドラインへの対応方針</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="footer-heading">環境・費用・提供</h2>
+          <h2 class="footer-heading">接続設定</h2>
           <ul class="footer-links">
-            <li><a href="./environments.html">テスト環境と本番環境</a></li>
-            <li><a href="./cost-billing.html">料金・Billing</a></li>
-            <li><a href="./open-beta.html">Open Beta について</a></li>
-            <li><a href="./download.html">ダウンロード・参加案内</a></li>
+            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド</a></li>
+            <li><a href="./aws-account-guide.html">AWS・Bedrock 準備ガイド</a></li>
+            <li><a href="./api-key.html">API キー取得（AI Studio）</a></li>
+            <li><a href="./adc-guide.html">ADC 認証ガイド（Vertex AI）</a></li>
+            <li><a href="./connection-settings.html">AI 接続設定ガイド</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="footer-heading">ガイド・記録</h2>
-          <ul class="footer-links">
-            <li><a href="./basic-guide.html">基本的な使い方</a></li>
-            <li><a href="./amivoice-guide.html">AmiVoice 準備ガイド</a></li>
-            <li><a href="./bedrock-guide.html">Amazon Bedrock 準備ガイド</a></li>
-            <li><a href="./api-key.html">APIキー取得（AI Studio）</a></li>
-            <li><a href="./adc-guide.html">ADC認証ガイド（Vertex AI）</a></li>
-            <li><a href="./test-connection-settings.html">AI接続設定ガイド</a></li>
-            <li><a href="./update.html">更新履歴</a></li>
-            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+          <h2 class="footer-heading">使い方・案内</h2>
+          <ul class="footer-links">
+            <li><a href="./basic-guide.html">基本的な使い方</a></li>
+            <li><a href="./open-beta.html">Open Beta について</a></li>
+            <li><a href="./faq.html">よくある質問（FAQ）</a></li>
+            <li><a href="./update.html">更新履歴</a></li>
+            <li><a href="./download.html">ダウンロード</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第17版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第20版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（非PHI限定）：<code>mzcmyk@gmail.com</code></div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第17版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第20版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（患者情報・機密情報の記載不可）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>
