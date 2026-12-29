@@ -249,10 +249,10 @@
       <section id="design-rationale" class="detail-card">
         <h2>3. 一時保存と削除の意図</h2>
         <p>
-          訪問診療などネットが不安定な現場でも使えるよう、録音中は通信を行わず PC 内に一時保存します。院内など安定した環境に戻ってから、送りたい音声だけを選んで送信できます（送信に失敗した場合は消えずに残ります）。
+          訪問診療などネットが不安定な現場でも使えるよう、録音中は通信を行わず PC 内に暗号化して一時保存します。院内など安定した環境に戻ってから、送りたい音声だけを選んで送信できます（送信に失敗した場合は消えずに残ります）。
         </p>
         <p style="margin-bottom:0;">
-          診察音声を PC に溜め込まないため、通常送信で下書きが画面に表示された直後に、元音声を自動で削除します（ロック中などで失敗した場合は警告して保持）。架空音声で動作を試すテスト環境には、音声を残したまま送信する機能もあります。
+          診察音声を PC に溜め込まないため、通常送信で下書きが画面に表示された直後に、暗号化ファイルと復号鍵を自動で削除します（ロック中などで失敗した場合は警告して保持）。架空音声で動作を試すテスト環境には、音声を残したまま送信する機能もあります。
         </p>
       </section>
 
@@ -274,18 +274,18 @@
               <tr>
                 <td><strong>AmiVoice ＋ Amazon Bedrock</strong><br><small style="color:var(--text-muted);">本番推奨（2 段階）</small></td>
                 <td>医療向け音声認識＋日本国内処理・非保存設定に対応。2 サービスの登録が必要で、待機時間・単価はやや高め。</td>
-                <td><strong>快適目安：15〜20 分</strong><br><small style="color:var(--text-muted);">（最大 30 分弱・20 分以内で区切るのが安心）</small></td>
+                <td><strong>快適目安：15〜20 分</strong><br><small style="color:var(--text-muted);">（容量上限は約 54〜55 分前後・タイムアウト対策で 20 分以内推奨）</small></td>
               </tr>
               <tr>
                 <td><strong>Google Gemini</strong><br><small style="color:var(--text-muted);">テスト / データ非保存契約向け（1 段階）</small></td>
                 <td>構成がシンプルで速く、低価格。実診療での利用には Google とのデータ非保存契約が必要。</td>
-                <td><strong>約 55〜75 分前後</strong><br><small style="color:var(--text-muted);">（診察・訪問単位で区切るのがおすすめ）</small></td>
+                <td><strong>約 50〜55 分前後</strong><br><small style="color:var(--text-muted);">（無音割合により変動・診察・訪問単位で区切るのがおすすめ）</small></td>
               </tr>
             </tbody>
           </table>
         </div>
         <p style="margin:0 0 1.05rem; font-size:0.88rem; color:var(--text-muted);">
-          ※録音音声（16kHz / 16bit / モノラル）を Ogg Opus 形式へ圧縮して送信します（上限 14 MB。音声の内容や無音割合によりおおむね 1/5〜1/10 程度になります）。
+          ※録音音声（16kHz / 16bit / モノラル）をメモリ上で Ogg Opus 形式へ圧縮して送信します（一時音声ファイルは作成しません。上限 14 MB・音声の内容や無音割合によりおおむね 1/5〜1/10 程度になります）。
         </p>
 
         <h3>利用している外部サービス</h3>
@@ -386,7 +386,7 @@
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第17版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第20版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（患者情報・機密情報の記載不可）：<code>mzcmyk@gmail.com</code></div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第17版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第21版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（患者情報・機密情報の記載不可）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>

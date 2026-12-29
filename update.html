@@ -280,6 +280,7 @@
         <p class="sidebar-heading">このページの項目</p>
         <ul class="sidebar-nav-list">
           <li><a href="#roadmap">今後の予定・検討中</a></li>
+          <li><a href="#update-2026-12-30-v250">v2.5.0-beta.1（音声暗号化等）</a></li>
           <li><a href="#update-2026-12-27-site">2026年12月27日 サイト刷新</a></li>
           <li><a href="#update-2026-12-22-v240">v2.4.0-beta.1（ダークモード等）</a></li>
           <li><a href="#update-2026-12-21-v231">v2.3.x（安定化・miniGUI）</a></li>
@@ -309,7 +310,7 @@
         </div>
         <h2>今後の予定・検討中の改善</h2>
         <ul class="update-list">
-          <li><strong>送信後の音声確認の仕組み</strong>：PC 内の録音音声を暗号化して安全性を高めつつ、必要時に聞き直して確認できる仕組みを検討しています。</li>
+          <li><strong>送信後の音声確認の仕組み</strong>：<code>v2.5.0-beta.1</code> で導入した暗号化保存基盤をもとに、必要時に安全に聞き直して確認できる仕組みを引き続き検討しています。</li>
           <li><strong>画面表示と使い勝手の改善</strong>：軽微な表示のずれの修正や、診察中にさらに迷わず使える操作性の見直しを継続して行います。</li>
           <li><strong>外部 AI サービスの仕様変更への対応</strong>：利用している AI モデルや各クラウドサービスの更新に合わせて、順次対応します。</li>
         </ul>
@@ -317,6 +318,48 @@
           ※個人開発の Open Beta のため、内容や実装時期は予告なく変更・見送りとなる場合があります。
         </p>
       </section>
+
+      <article class="detail-card update-entry" id="update-2026-12-30-v250">
+        <div class="update-meta">
+          <time class="update-date" datetime="2026-12-30">2026年12月30日</time>
+          <span class="badge badge-ok">Open Beta <code>v2.5.0-beta.1</code></span>
+        </div>
+        <h2>PC 内録音音声の暗号化と一時ファイル廃止</h2>
+        <ul class="update-list">
+          <li>録音中から音声を自動で暗号化保存し、平文の録音ファイルを PC へ残さない仕組みへ刷新</li>
+          <li>送信用の一時音声ファイル・5 秒マイクテスト用の一時ファイル作成を廃止（すべてメモリ上で処理）</li>
+          <li>通常送信や削除時に暗号化ファイルと復号鍵を同時に破棄（再同意・再設定不要）</li>
+        </ul>
+        <details class="fold-panel">
+          <summary><span>詳しい変更内容・技術メモを見る</span></summary>
+          <ul class="update-detail-list">
+            <li>
+              <span class="update-item-title">
+                <span class="badge badge-dev" style="margin-right:0.35rem; vertical-align:0.08em;">暗号化</span>オンザフライ暗号化保存（<code>.mesaenc</code>）と録音別復号鍵の分離管理
+              </span>
+              <div class="update-item-body">
+                <p>録音中から約 3 秒チャンクごとに AES-256-GCM で暗号化・改ざん検証タグ付きで保存し（<code>.mesaenc</code>）、平文 WAV や復旧用 <code>.meta</code> をディスクへ書き出さない構造へ刷新しました。録音ごとの復号鍵は Windows 資格情報マネージャーへ分離保管し、手動削除・送信後自動削除・終了時削除・キャンセル・復旧破棄の全経路でファイルと鍵を同期破棄します（起動時の不要鍵自動清掃付き）。旧版で録音済みの <code>.wav</code> も <code>[旧形式・未暗号化]</code> として互換再生・削除に対応します。</p>
+              </div>
+            </li>
+            <li>
+              <span class="update-item-title">
+                <span class="badge badge-ok" style="margin-right:0.35rem; vertical-align:0.08em;">一時ファイル廃止</span>オンメモリ圧縮・オンメモリ再生・5 秒マイクテストの一時ファイルゼロ化
+              </span>
+              <div class="update-item-body">
+                <p>Ogg Opus 圧縮（32 kbps / VOIP）・確認再生・5 秒マイクテスト・テスト環境の外部音声変換（FFmpeg パイプ）をすべてメモリ上で完結させ、<code>Temp/</code> フォルダへの一時音声ファイル書き出しを廃止しました。再生停止や処理終了時にはメモリ上の音声バッファをベストエフォートで 0 埋め解放します。また、マイク切断等（<code>[録音中断]</code>）と強制終了からの復旧（<code>[復旧]</code>）の表示を明確に分離しています。</p>
+              </div>
+            </li>
+            <li>
+              <span class="update-item-title">
+                <span class="badge badge-cat" style="margin-right:0.35rem; vertical-align:0.08em;">互換性・文書</span>利用規約は第17版を継続・データ保護仕様書を第21版へ改訂
+              </span>
+              <div class="update-item-body">
+                <p>内部の暗号化・一時ファイル廃止による安全性強化であり、利用者から見た運用条件（通常送信後の自動削除等）は変わらないため、<strong>利用規約（第17版）および <code>profiles.dat</code> v2 は変更なし</strong>です（<code>v2.4.0-beta.1</code> からの上書き更新時も再同意・再設定は不要）。暗号化・一時ファイル廃止の技術詳細は同梱の <strong>データ保護仕様書（第21版）</strong> をご参照ください（全 <strong>60 モジュール / 859 テスト</strong> パス）。</p>
+              </div>
+            </li>
+          </ul>
+        </details>
+      </article>
 
       <article class="detail-card update-entry" id="update-2026-12-27-site">
         <div class="update-meta">
@@ -714,7 +757,7 @@
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第17版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第20版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（患者情報・機密情報の記載不可）：<code>mzcmyk@gmail.com</code></div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第17版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第21版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（患者情報・機密情報の記載不可）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>
