@@ -189,7 +189,7 @@
         <div class="card-grid-2" style="margin:0.85rem 0 1.2rem;">
           <article class="surface-card">
             <h3>MeSA 本体の役割（お手元の PC）</h3>
-            <p>録音・圧縮、外部 AI への直接送信とエラー案内、SOAP 下書きの画面表示、表示後に元音声を自動削除します。</p>
+            <p>録音・圧縮、外部 AI への直接送信とエラー案内、SOAP 下書きの画面表示（AmiVoice＋Bedrock ではタイムスタンプ聞き直し対応）、通常終了時（または表示直後）に元音声を自動削除します。</p>
           </article>
           <article class="surface-card">
             <h3>外部 AI の役割（送信先）</h3>
@@ -230,8 +230,8 @@
               </tr>
               <tr>
                 <td><strong>元音声削除</strong></td>
-                <td>送信後に自動削除し、PC に残りにくい<sup style="font-size:0.72em; line-height:0;">※</sup></td>
-                <td>削除後は聞き直せない</td>
+                <td>通常終了時（または表示直後）に自動削除し、PC に残りにくい<sup style="font-size:0.72em; line-height:0;">※</sup></td>
+                <td>終了・削除後は聞き直せない（アプリ起動中の一時保持のみ確認可）</td>
               </tr>
               <tr>
                 <td><strong>公開形態</strong></td>
@@ -252,7 +252,7 @@
           訪問診療などネットが不安定な現場でも使えるよう、録音中は通信を行わず PC 内に暗号化して一時保存します。院内など安定した環境に戻ってから、送りたい音声だけを選んで送信できます（送信に失敗した場合は消えずに残ります）。
         </p>
         <p style="margin-bottom:0;">
-          診察音声を PC に溜め込まないため、通常送信で下書きが画面に表示された直後に、暗号化ファイルと復号鍵を自動で削除します（ロック中などで失敗した場合は警告して保持）。架空音声で動作を試すテスト環境には、音声を残したまま送信する機能もあります。
+          診察音声を PC に溜め込まないため、既定では送信後も <strong>アプリ起動中のみ暗号化音声を一時保持</strong>（AmiVoice＋Bedrock 経路ではタイムスタンプ聞き直し可）し、通常終了時の確認後に暗号化ファイルと復号鍵を自動削除します（生成された下書きはメモリ上のみで保持しディスクへ保存しません）。「⚙ その他設定」で下書き表示直後に即時削除するモードへ切り替えることもでき、架空音声で動作を試すテスト環境には終了後も音声を残す送信機能もあります。
         </p>
       </section>
 
@@ -386,7 +386,7 @@
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第17版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第21版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（患者情報・機密情報の記載不可）：<code>mzcmyk@gmail.com</code></div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第18版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第22版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（患者情報・機密情報の記載不可）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>

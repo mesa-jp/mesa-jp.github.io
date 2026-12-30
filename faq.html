@@ -261,9 +261,21 @@
 
         <details class="fold-panel">
           <summary><span>Q. 送信後に元の録音音声を聞き直して確認できますか？</span></summary>
-          <p><strong>通常の送信では、プライバシー保護のため下書き表示の直後に暗号化された録音ファイルと復号鍵が自動削除されるため、聞き直せません。</strong></p>
-          <p>診察時のご自身の記憶や手元メモと照らし合わせてご確認ください。模擬音声での検証などで聞き直しが必要なときだけ、テスト環境専用の「音声を残して送信」機能をご利用ください。</p>
-          <p style="font-size:0.88rem; color:var(--text-muted);">※今後のアップデートで、より安全に音声を確認できる仕組みも検討しています（詳細は <a href="./update.html#roadmap">更新履歴 →</a>）。</p>
+          <p><strong>はい。<code>v2.6.0-beta.1</code> の既定設定（一時保持・聞き直し対応モード）では、アプリを終了するまで暗号化音声を一時保持して聞き直せます。</strong></p>
+          <p>特に <strong>AmiVoice＋Amazon Bedrock</strong> 経路では、生成された SOAP 下書きの左端にタイムスタンプ（<code>[MM:SS]</code>）が表示され、クリックすると該当箇所の約 1.5 秒手前から再生して確認できます（クリップボードへコピーするときはタイムスタンプが自動で取り除かれます）。</p>
+          <p>一時保持した暗号化音声と復号鍵は、アプリを通常終了する際の確認後に自動で削除されます（生成された下書きやタイムスタンプはメモリ上のみで保持し、PC へテキスト保存しません）。送信直後にすぐ自動削除したい場合は、「⚙ その他設定」から <strong>「SOAP 表示直後に即時削除する（モード B）」</strong> へ切り替えられます。</p>
+          <p style="font-size:0.88rem; color:var(--text-muted);">※タイムスタンプの位置ズレや聞き間違いが生じ得るため、最終確認は必ず医師ご自身の記憶や手元メモと照合してください。終了後も検証用に残したい場合はテスト環境専用の「音声を残して送信」をご利用ください。</p>
+        </details>
+
+        <details class="fold-panel">
+          <summary><span>Q. タイムスタンプ（<code>[MM:SS]</code>）が表示されているのに、クリックして再生できないことがあります。</span></summary>
+          <p><strong>タイムスタンプが青色・下線付きではなく黒文字（下線なし）になっている場合、その箇所はクリック再生できません。主な原因は次のとおりです。</strong></p>
+          <ul>
+            <li><strong>テスト環境の外部音声で <code>.wav</code> 以外の形式を送った場合</strong>：外部音声ファイル送信（テスト環境限定）で <code>.m4a</code>・<code>.mp3</code>・<code>.ogg</code>・<code>.flac</code>・<code>.aac</code> 等を AmiVoice＋Bedrock へ送信すると、時刻の目安としてタイムスタンプは表示されますが、MeSA 内で直接クリック再生できる外部音声は <strong><code>.wav</code> 形式のみ</strong>です（MeSA 内で録音した暗号化音声 <code>.mesaenc</code> は問題なくクリック再生できます）。</li>
+            <li><strong>タイムスタンプを手動で書き換えた・別の画面から貼り付けた場合</strong>：<code>[MM:SS]</code> の数字を画面上で書き換えたり、外部から貼り付けたりした時刻は、音声の再生位置データと一致しないためリンク化されません。</li>
+            <li><strong>元音声が残っていない場合（即時削除モード・手動削除後など）</strong>：紐づく音声ファイルが存在しない場合は再生できません（表示中に別操作で元ファイルを移動・削除した場合は、クリック時に「音声ファイル不在」の案内が表示されます）。</li>
+            <li><strong>録音中・AI 送信中の場合</strong>：安全のため、別の音声を録音中または送信中はタイムスタンプをクリックしても再生されません（処理が終わってからクリックしてください）。</li>
+          </ul>
         </details>
 
         <details class="fold-panel">
@@ -373,7 +385,7 @@
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第17版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第21版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（患者情報・機密情報の記載不可）：<code>mzcmyk@gmail.com</code></div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第18版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第22版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（患者情報・機密情報の記載不可）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>

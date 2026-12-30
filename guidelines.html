@@ -266,8 +266,8 @@
                   <strong>2. 要配慮個人情報の保持最小化（音声削除）</strong>
                   <div style="margin-top:0.35rem;"><span class="badge badge-ok">実装済（論理削除）</span></div>
                 </td>
-                <td>通常送信では、下書き表示の直後に元録音 WAV と復旧用メタ情報を OS 標準の論理削除で自動削除します（中間文字起こしテキストも端末にファイル保存しません）。本番終了時の残存音声削除確認も実装済み。保持機能・外部音声はテスト環境限定。</td>
-                <td>異常終了・ロック時の残存や物理消去非保証を踏まえて端末を管理し、法定の診療記録保存は院内電子カルテで担保すること（削除後は聞き直せないため記憶・手元メモ等と照合）。AWS の「データ保持なし」維持や、Vertex AI 標準契約での臨床利用不可も把握のうえ運用すること。</td>
+                <td>録音中から暗号化保存（<code>.mesaenc</code>）し、一時音声ファイルを作成しません。通常送信後は既定でアプリ起動中のみ一時保持し、通常終了時の確認後に暗号化ファイルと復号鍵を一体で自動削除します（「⚙ その他設定」で表示直後の即時削除へ切替可）。生成された下書きや中間テキストもディスクへ保存せずメモリ上のみで保持します。保持送信・外部音声はテスト環境限定。</td>
+                <td>異常終了・ロック時の残存や物理消去非保証を踏まえて端末を管理し、法定の診療記録保存は院内電子カルテで担保すること（タイムスタンプ聞き直し利用時も記憶・手元メモ等と照合）。AWS の「データ保持なし」維持や、Vertex AI 標準契約での臨床利用不可も把握のうえ運用すること。</td>
               </tr>
               <tr>
                 <td>
@@ -298,7 +298,7 @@
                   <strong>6. 組織体制・責任分界・規程と BCP</strong>
                   <div style="margin-top:0.35rem;"><span class="badge badge-ok">規約・UI で明示</span></div>
                 </td>
-                <td>同梱規約（第17版）および初回起動時の強制同意画面にて、機能範囲・非提供範囲・テスト／本番区分・安全利用 6 条件・責任分界を明示しています（中継サーバーや保守契約は未提供）。</td>
+                <td>同梱規約（第18版）および初回起動時の強制同意画面にて、機能範囲・非提供範囲・テスト／本番区分・安全利用 6 条件・責任分界を明示しています（中継サーバーや保守契約は未提供）。</td>
                 <td>医療情報を扱う運用では、組織承認、院内規程、職員の汎用 AI 利用統制、必要な患者説明（院内掲示等）、障害・混雑時の BCP（手入力等の代替手順）を医療機関側で整備すること。</td>
               </tr>
               <tr>
@@ -386,7 +386,7 @@
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第17版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第21版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（患者情報・機密情報の記載不可）：<code>mzcmyk@gmail.com</code></div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第18版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第22版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（患者情報・機密情報の記載不可）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>

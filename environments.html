@@ -270,8 +270,8 @@
               </tr>
               <tr>
                 <td><strong>終了時の確認</strong></td>
-                <td>確認なし</td>
-                <td>未送信の音声があれば削除を確認</td>
+                <td>一時保持の通常送信音声があれば削除を確認<br><small style="color:var(--text-muted);">（保持送信・外部音声は除外）</small></td>
+                <td>未送信または一時保持の音声があればまとめて削除を確認<br><small style="color:var(--text-muted);">（「戻る」なら 1 件も削除しない）</small></td>
               </tr>
             </tbody>
           </table>
@@ -289,7 +289,7 @@
               <br>・<strong>Amazon Bedrock</strong>：東京（<code>ap-northeast-1</code>）・日本国内推論（<code>jp.*</code>）限定
               <br>・<strong>Vertex AI</strong>：本番は東京（<code>asia-northeast1</code>）・大阪（<code>asia-northeast2</code>）限定（テスト環境のみ <code>global</code> や海外リージョンも選択可）
             </li>
-            <li><strong>外部音声ファイルの対応形式（テスト環境限定）</strong>：MP3 / M4A / WAV</li>
+            <li><strong>外部音声ファイルの対応形式（テスト環境限定）</strong>：WAV / M4A / MP3 / OGG / FLAC / AAC（※タイムスタンプのクリック再生に対応している外部音声は WAV のみ）</li>
           </ul>
           <p style="margin-bottom:0; font-size:0.9rem;">
             最新の疎通確認済みモデル候補は <a href="./how-it-works.html#model-routing">仕組み（モデル・接続仕様） →</a> または <a href="./connection-settings.html">AI接続設定ガイド →</a> をご覧ください。
@@ -360,7 +360,7 @@
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第17版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第21版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（患者情報・機密情報の記載不可）：<code>mzcmyk@gmail.com</code></div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第18版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第22版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（患者情報・機密情報の記載不可）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>

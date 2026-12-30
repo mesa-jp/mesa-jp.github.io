@@ -178,7 +178,7 @@
     <main id="main-content" class="detail-main">
       <section id="conditions" class="detail-card">
         <h2>1. 安全利用 6 条件</h2>
-        <p>同梱の利用規約（第17版）では、安全な運用のため次の <strong>6 条件</strong> を定めています。</p>
+        <p>同梱の利用規約（第18版）では、安全な運用のため次の <strong>6 条件</strong> を定めています。</p>
         <ol class="checklist-steps">
           <li>実患者情報・要配慮個人情報を不適切に入力しないこと（具体的な設定・契約条件は下の「<a href="#modes">2. 接続・設定で特に気をつけること</a>」を参照）。</li>
           <li>診断・治療方針の決定・処方など、医学的判断の代替に使用しないこと。</li>
@@ -195,10 +195,10 @@
           <li><strong>テスト環境には実患者データ・要配慮個人情報を入れない</strong>（架空・模擬音声専用）</li>
           <li><strong>AmiVoice＋Amazon Bedrock を本番で使う際は、AWS コンソールで「データ保持なし」・ログ無効を必ず設定する</strong></li>
           <li><strong>Vertex AI を本番で使う場合は、Google とのデータ非保存契約が必要</strong>（標準契約は検証専用）</li>
-          <li><strong>通常送信後は元音声が自動削除される</strong>ため、診察時の記憶や手元メモと照合して確認する（聞き直し不可／検証用に残す機能はテスト環境のみ）</li>
+          <li><strong>通常送信後の音声は既定ではアプリ起動中のみ暗号化一時保持し、通常終了時の確認後に自動削除する</strong>（AmiVoice＋Bedrock 経路ではタイムスタンプ聞き直し可。「⚙ その他設定」で表示直後の即時削除へ切替可）。いずれの場合も診察時の記憶や手元メモと照合して確認する（終了後も検証用に残す機能はテスト環境のみ）</li>
         </ul>
         <p style="margin:0 0 0.6rem; font-size:0.88rem; color:var(--text-muted);">
-          ※他ソフトのロック等で自動削除に失敗した場合は、警告を表示してファイルを保持します。
+          ※生成された SOAP 下書きはメモリ上のみで保持しディスクへテキスト保存しません。また、強制終了・電源断や他ソフトのロック等で自動削除が完了しなかった場合は暗号化ファイルが残存し得るため、次回起動時の警告確認や手動削除を行ってください。
         </p>
         <p style="margin:0 0 0.9rem;">
           環境ごとの違いや接続先の選び方は <a href="./environments.html">テスト環境と本番環境 →</a> をご覧ください。
@@ -221,12 +221,12 @@
 
       <section id="consent" class="detail-card">
         <h2>4. 初回起動時の規約同意</h2>
-        <p>初回起動時に利用規約（第17版）の同意画面が表示され、同意しない場合は外部送信せず安全に終了します。同意後も画面左下のリンクからいつでも再確認できます。</p>
+        <p>初回起動時（および規約の改定時）に利用規約（第18版）の同意画面が表示され、同意しない場合は外部送信せず安全に終了します。同意後も画面左下のリンクからいつでも再確認できます。</p>
         <figure class="visual-card" style="margin:0.85rem 0 0; max-width:480px;">
           <a class="figure-zoom" href="./assets/images/mesa-terms-consent.jpg?v=20261227" target="_blank" rel="noopener noreferrer">
-            <img src="./assets/images/mesa-terms-consent.jpg?v=20261227" alt="MeSA 初回起動時の利用規約および免責事項確認・同意画面（第17版）">
+            <img src="./assets/images/mesa-terms-consent.jpg?v=20261227" alt="MeSA 初回起動時の利用規約および免責事項確認・同意画面イメージ">
           </a>
-          <figcaption>初回起動時の利用規約確認画面（第17版）。<span class="zoom-note">（<a href="./assets/images/mesa-terms-consent.jpg?v=20261227" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
+          <figcaption>初回起動時の利用規約確認画面（同意画面のイメージ）。<span class="zoom-note">（<a href="./assets/images/mesa-terms-consent.jpg?v=20261227" target="_blank" rel="noopener noreferrer">別タブで拡大表示 ↗</a>）</span></figcaption>
         </figure>
         <p style="margin:0.85rem 0 0;">
           導入と接続設定の手順は <a href="./download.html">ダウンロード・参加案内 →</a>・<a href="./basic-guide.html">基本的な使い方 →</a> をご覧ください。
@@ -286,7 +286,7 @@
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第17版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第21版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（患者情報・機密情報の記載不可）：<code>mzcmyk@gmail.com</code></div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第18版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第22版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（患者情報・機密情報の記載不可）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>

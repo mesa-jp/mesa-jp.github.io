@@ -280,6 +280,7 @@
         <p class="sidebar-heading">このページの項目</p>
         <ul class="sidebar-nav-list">
           <li><a href="#roadmap">今後の予定・検討中</a></li>
+          <li><a href="#update-2026-12-30-v260">v2.6.0-beta.1（聞き直し・編集改善）</a></li>
           <li><a href="#update-2026-12-30-v250">v2.5.0-beta.1（音声暗号化等）</a></li>
           <li><a href="#update-2026-12-27-site">2026年12月27日 サイト刷新</a></li>
           <li><a href="#update-2026-12-22-v240">v2.4.0-beta.1（ダークモード等）</a></li>
@@ -310,14 +311,65 @@
         </div>
         <h2>今後の予定・検討中の改善</h2>
         <ul class="update-list">
-          <li><strong>送信後の音声確認の仕組み</strong>：<code>v2.5.0-beta.1</code> で導入した暗号化保存基盤をもとに、必要時に安全に聞き直して確認できる仕組みを引き続き検討しています。</li>
-          <li><strong>画面表示と使い勝手の改善</strong>：軽微な表示のずれの修正や、診察中にさらに迷わず使える操作性の見直しを継続して行います。</li>
+          <li><strong>画面表示と案内の細かな改善</strong>：複数行へ折り返した要確認ハイライトの余白表示調整や、外部音声の再生対応形式に関するアプリ内案内など、使い心地のブラッシュアップを継続します。</li>
+          <li><strong>接続先・運用パターンの拡充検討</strong>：将来のオンプレミス環境（院内 LAN 接続）など、ニーズに応じた拡張の余地を検討しています。</li>
           <li><strong>外部 AI サービスの仕様変更への対応</strong>：利用している AI モデルや各クラウドサービスの更新に合わせて、順次対応します。</li>
         </ul>
         <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">
           ※個人開発の Open Beta のため、内容や実装時期は予告なく変更・見送りとなる場合があります。
         </p>
       </section>
+
+      <article class="detail-card update-entry" id="update-2026-12-30-v260">
+        <div class="update-meta">
+          <time class="update-date" datetime="2026-12-30">2026年12月30日</time>
+          <span class="badge badge-ok">Open Beta <code>v2.6.0-beta.1</code></span>
+        </div>
+        <h2>送信後の一時保持・タイムスタンプ聞き直しと編集操作の改善</h2>
+        <ul class="update-list">
+          <li>送信後もアプリ終了まで暗号化音声を一時保持して聞き直せる方式を既定化（設定で即時削除へ切替可）</li>
+          <li>AmiVoice＋Amazon Bedrock 経路でタイムスタンプ（<code>[MM:SS]</code>）のクリック再生・縦罫線表示に対応</li>
+          <li>日本語入力（IME）ON のまま <code>Ctrl+C / V / Z / Y</code> 等の編集ショートカット・右クリックメニューに対応</li>
+          <li>利用規約を第18版・データ保護仕様書を第22版へ改訂（アップデート後初回のみ再同意）</li>
+        </ul>
+        <details class="fold-panel">
+          <summary><span>詳しい変更内容・技術メモを見る</span></summary>
+          <ul class="update-detail-list">
+            <li>
+              <span class="update-item-title">
+                <span class="badge badge-ok" style="margin-right:0.35rem; vertical-align:0.08em;">聞き直し・保持</span>モード A（一時保持・既定）／モード B（即時削除）切替と無破壊な終了確認
+              </span>
+              <div class="update-item-body">
+                <p>「⚙ その他設定」から「送信後も一時保持して聞き直しできるようにする（既定・モード A）」と「SOAP 表示直後に即時削除する（モード B）」を切り替えられるようにしました。モード A では一覧に <code>[送信済]</code> / <code>[コピー済]</code>（テスト環境の保持送信は <code>[送信済・保持]</code> / <code>[コピー済・保持]</code>）を表示し、生成した下書き・編集内容はメモリ（RAM）上のみで保持（最大 100 件・ディスク非保存）します。通常終了時はすべての確認ダイアログで「削除して終了」を選ぶまで 1 ファイルも削除しない無破壊設計とし、承諾後に暗号化ファイルと復号鍵を一体破棄します。</p>
+              </div>
+            </li>
+            <li>
+              <span class="update-item-title">
+                <span class="badge badge-dev" style="margin-right:0.35rem; vertical-align:0.08em;">タイムスタンプ</span>AmiVoice＋Bedrock のクリック再生・縦罫線 UI・患者取り違え防止
+              </span>
+              <div class="update-item-body">
+                <p>AmiVoice の単語時刻から発話セグメントを自動分割し、左端に <code>[MM:SS]</code> リンクと幅 1px の縦罫線を配置した見やすいレイアウトを実装しました。<code>[MM:SS]</code> をクリックすると該当箇所の約 1.5 秒手前からオンメモリ再生でき、一覧で別の録音を選んでいても必ず表示中の下書きに紐づく元録音を再生・選択復帰します。コピーボタン・<code>Ctrl+C</code>・右クリック「コピー」のすべてで行頭タイムスタンプを自動除去します（※テスト環境の外部音声でのクリック再生は <code>.wav</code> のみ対応）。</p>
+              </div>
+            </li>
+            <li>
+              <span class="update-item-title">
+                <span class="badge badge-cat" style="margin-right:0.35rem; vertical-align:0.08em;">編集・安定性</span>日本語 IME ON での編集ショートカット・自然な行結合・一覧同期の堅牢化
+              </span>
+              <div class="update-item-body">
+                <p>Windows の日本語 IME ON・NumLock ON 環境でも <code>Ctrl+A / C / X / V / Z / Y</code> および右クリックメニューが確実に動くよう編集処理を一新しました（API キー伏字欄のコピー抑止も統一）。タイムスタンプ行頭での <code>BackSpace</code> / <code>Delete</code> 結合と <code>Ctrl+Z</code> 復元、新規録音開始時の表示中下書き維持、一覧と内部パスの二重照合も実装しています。</p>
+              </div>
+            </li>
+            <li>
+              <span class="update-item-title">
+                <span class="badge badge-cat" style="margin-right:0.35rem; vertical-align:0.08em;">規約・文書</span>利用規約 第18版・データ保護仕様書 第22版へ改訂
+              </span>
+              <div class="update-item-body">
+                <p>送信後の一時保持・終了時確認削除・メモリ限定保持・タイムスタンプ聞き直しを反映し、<strong>利用規約を第18版（<code>open-beta-v18</code>）</strong>、<strong>データ保護仕様書を第22版</strong>へ改訂しました。旧版からのアップデート時は初回起動時に自動で再同意画面が表示されます（<code>profiles.dat</code> v2・既存 API キー・設定はそのまま引き継がれます。全 <strong>64 モジュール / 894 テスト</strong> パス）。</p>
+              </div>
+            </li>
+          </ul>
+        </details>
+      </article>
 
       <article class="detail-card update-entry" id="update-2026-12-30-v250">
         <div class="update-meta">
@@ -757,7 +809,7 @@
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第17版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第21版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（患者情報・機密情報の記載不可）：<code>mzcmyk@gmail.com</code></div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第18版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第22版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（患者情報・機密情報の記載不可）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>

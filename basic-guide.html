@@ -179,7 +179,7 @@
           <article class="surface-card">
             <span class="badge badge-ok">ステップ 1</span>
             <h3>ダウンロード・初回規約同意</h3>
-            <p>配布 ZIP を展開し、初回起動時の利用規約（第17版）に同意して起動します。</p>
+            <p>配布 ZIP を展開し、初回起動時の利用規約（第18版）に同意して起動します。</p>
             <p style="margin-top:auto;"><a class="btn btn-primary" href="./download.html">ダウンロード・参加案内へ →</a></p>
           </article>
           <article class="surface-card">
@@ -201,7 +201,7 @@
           <article class="surface-card">
             <span class="badge badge-ok">ステップ 4</span>
             <h3>安全利用 6 条件と料金の確認</h3>
-            <p>環境ごとの利用条件、通常送信後の元音声自動削除、利用料金の目安を確認します。</p>
+            <p>環境ごとの利用条件、送信後の音声の扱い（終了時削除／即時削除）、利用料金の目安を確認します。</p>
             <div style="margin-top:auto; display:flex; flex-wrap:wrap; gap:0.5rem;">
               <a class="btn btn-secondary" href="./open-beta.html">Open Beta について →</a>
               <a class="btn btn-secondary" href="./cost-billing.html">料金・Billing →</a>
@@ -216,13 +216,14 @@
         <ol class="checklist-steps">
           <li><strong>左で録音</strong>：録音開始・終了ボタンで診察会話を録音します。</li>
           <li><strong>中央で送信</strong>：一覧から音声を選んで外部 AI へ送信します。</li>
-          <li><strong>右で確認・コピー</strong>：生成された SOAP 下書きを確認・修正してコピーします。</li>
+          <li><strong>右で確認・コピー</strong>：生成された SOAP 下書きを確認・修正してコピーします（日本語入力 ON のまま <code>Ctrl+C / V / Z / Y</code> や右クリックメニューが使えます）。</li>
         </ol>
         <h3>画面の補足</h3>
         <ul>
           <li>上部バナーの色で状態を確認できます（グレー：未設定／黄色：テスト環境／緑色：本番環境）。※録音中・送信中は設定変更できません。</li>
+          <li><strong>タイムスタンプ聞き直し（AmiVoice＋Bedrock 経路）</strong>：既定の「一時保持モード」では、下書き左端の <code>[MM:SS]</code> をクリックすると該当箇所の約 1.5 秒手前から再生できます（コピー時はタイムスタンプが自動除去されます）。※テスト環境の外部音声送信でクリック再生に対応しているのは <code>.wav</code> のみです（詳しくは <a href="./faq.html#faq-usage">FAQ →</a>）。</li>
           <li>録音中の 5 秒連続無音警告、SOAP 欄の要確認箇所ハイライト・件数表示に対応しています。</li>
-          <li>左下のリンクから、同意後もいつでも利用規約（現行：第17版）を再確認できます。</li>
+          <li>左下のリンクから、同意後もいつでも利用規約（現行：第18版）を再確認できます。</li>
         </ul>
         <div class="visual-pair" style="margin-top:0.85rem;">
           <figure class="visual-card">
@@ -316,6 +317,7 @@
         <h2>7. その他設定（<code>⚙ その他設定</code>）</h2>
         <p>外観テーマ、小型ウィンドウ（miniGUI）、ショートカット、設定のバックアップなどをまとめて管理できます。</p>
         <ul>
+          <li><strong>送信後の音声の扱い</strong>：「送信後も一時保持して聞き直しできるようにする（既定・通常終了時に自動削除）」と「SOAP 表示直後に即時削除する」を切り替えられます。</li>
           <li><strong>外観テーマ</strong>：システム連動（既定）／ライト／ダークを即時切替できます。</li>
           <li><strong>miniGUI（ミニ表示）</strong>：録音コントロール右端のボタンまたは <code>Ctrl+Alt+M</code> で小型ウィンドウへ切替できます（縦長・横長バー切替、最前面固定・位置記憶に対応）。</li>
           <li><strong>ショートカット</strong>：他アプリ操作中でも <code>Ctrl+Alt+R</code>（録音開始／終了）と <code>Ctrl+Alt+M</code>（ミニ表示切替）が利用できます（設定で個別 ON/OFF 可）。</li>
@@ -393,7 +395,7 @@
           </ul>
         </div>
       </div>
-      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第17版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第21版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（患者情報・機密情報の記載不可）：<code>mzcmyk@gmail.com</code></div>
+      <div class="footer-note">一次正本：配布同梱の規約・仕様文書（<code>README.md</code>・<code>SETUP_GUIDE.txt</code>・<code>docs/USER_TERMS_AND_DISCLAIMER.md</code> 第18版・<code>docs/DATA_PRIVACY_AND_SECURITY_POLICY.md</code> 第22版・<code>LICENSE.txt</code> 等）をご参照ください。連絡先（患者情報・機密情報の記載不可）：<code>mzcmyk@gmail.com</code></div>
     </div>
   </footer>
 </body>
