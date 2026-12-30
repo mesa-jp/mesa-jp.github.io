@@ -243,7 +243,7 @@
           <ul>
             <li><strong>AmiVoice ＋ Amazon Bedrock（2段階・日本国内処理・非保存設定）</strong>：
               <br>① <strong>AmiVoice（<code>/v1/nolog/recognize</code>）へ</strong>：圧縮音声（<code>audio/ogg</code>）、医療系エンジン指定（<code>-a-medical</code>）、話者分離フラグ（<code>segmenterProperties=useDiarizer=1</code>）、有効な補助辞書（送信時のみ <code>profileWords</code> 形式へ自動変換）、認証ヘッダ（<code>Authorization: Bearer</code>）。
-              <br>② <strong>Amazon Bedrock（東京 <code>ap-northeast-1</code> / <code>jp.*</code>）へ</strong>：AmiVoice から返却された文字起こしテキスト（端末ファイルへは非保存）、XML タグで階層分離した固定システムプロンプト＋ユーザー指示文、認証ヘッダ。
+              <br>② <strong>Amazon Bedrock（東京 <code>ap-northeast-1</code> / <code>jp.*</code>）へ</strong>：AmiVoice から返却された文字起こしテキスト（端末ファイルへは非保存。一時保持モード等のタイムスタンプ対応時はローカルで割り当てた発話番号 <code>[#n]</code> と付与ルールを含む）、XML タグで階層分離した固定システムプロンプト＋ユーザー指示文、認証ヘッダ。
             </li>
             <li><strong>Google（AI Studio / Vertex AI・1段階経路）へ送信される情報</strong>：圧縮音声（<code>audio/ogg</code>・Base64 化）、固定システムプロンプト、ユーザー指示文（<code>soap_instructions.txt</code>）、有効な補助辞書テキスト、モデル指定・<code>temperature</code> 制御、認証情報（HTTPS ヘッダ / OAuth トークン）。</li>
             <li><strong>明示的に送信されないファイル・情報</strong>：<code>profiles.dat</code>、<code>app_settings.json</code>、<code>logs/app.log</code>、復号鍵・認証タグ（および旧版の HMAC 署名メタデータ）（※通信ライブラリ標準の <code>User-Agent</code> や TCP/IP 接続情報は除きます）。</li>
@@ -289,7 +289,7 @@
         <details class="fold-panel">
           <summary><span>保存パス・暗号化・ログの技術詳細を表示</span></summary>
           <ul>
-            <li><strong>アプリ管理フォルダ</strong>：<code>%LOCALAPPDATA%\MedicalSOAPAssistant\</code>（暗号化録音 <code>records/*.mesaenc</code>、指示文 <code>config/soap_instructions.txt</code>、辞書 <code>dictionary.json</code>、一般設定・規約同意 <code>config/app_settings.json</code>〔<code>terms_consent</code> のみ〕、技術ログ <code>logs/app.log</code>）。送信用の一時圧縮音声や 5 秒マイクテスト音声はすべてメモリ上で処理し、<code>Temp/</code> への一時音声ファイルは作成しません。</li>
+            <li><strong>アプリ管理フォルダ</strong>：<code>%LOCALAPPDATA%\MedicalSOAPAssistant\</code>（暗号化録音 <code>records/*.mesaenc</code>、指示文 <code>config/soap_instructions.txt</code>、辞書 <code>dictionary.json</code>、一般設定・規約同意 <code>config/app_settings.json</code>〔送信後の音声保持モード・外観テーマ・miniGUI・ショートカット等の一般設定および規約同意記録 <code>terms_consent</code>〕、技術ログ <code>logs/app.log</code>）。送信用の一時圧縮音声や 5 秒マイクテスト音声はすべてメモリ上で処理し、<code>Temp/</code> への一時音声ファイルは作成しません。</li>
             <li><strong>録音音声の暗号化と鍵管理</strong>：録音中から約 3 秒チャンクごとに AES-256-GCM で暗号化・認証タグを付与し、録音ごとの復号鍵（DEK：<code>mesa_rec_dek:*</code>）を Windows 資格情報マネージャーへ分離保管します。旧版（v2.4.0 以前）で残った未暗号化 <code>.wav</code> は <code>[旧形式・未暗号化]</code> として互換再生・削除に対応します。</li>
             <li><strong>技術ログ</strong>：<code>app.log</code>（1MB×最大 3 世代）はマスキング処理を適用していますが、100% 非混入は非保証です。</li>
             <li><strong>暗号化設定ファイル</strong>：<code>config/profiles.dat</code>（v2 形式・および <code>.bak</code>、<code>credential_ref</code> を含む）。Windows 標準 DPAPI（<code>CryptProtectData</code>）で保護します。</li>
@@ -372,7 +372,7 @@
         <h2>5. API キーと認証情報の管理</h2>
         <h3>共通の保護ルール</h3>
         <ul>
-          <li>画面の入力欄はすべて伏字固定（表示切替なし）で、保存後は Windows 資格情報マネージャーへ格納されます。</li>
+          <li>API キーの入力欄はすべて伏字固定（表示切替なし・コピー／切り取り抑止）で、保存後は Windows 資格情報マネージャーへ格納されます。</li>
           <li>漏えいが疑われる時は直ちに操作を止め、各サービス側（AmiVoice / AWS / Google）で対象キーを無効化してください。</li>
           <li>MeSA のデータフォルダを削除するだけでは、OS の資格情報マネージャーに保存された API キーは消えません。</li>
         </ul>

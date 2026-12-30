@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>仕組み（How it Works）｜MeSA</title>
-  <meta name="description" content="MeSA の基本フロー、役割と設計の考え方、一時保存と元音声削除の意図、2 つの処理方式（AmiVoice＋Amazon Bedrock ／ Google Gemini）の違いと録音時間の目安をわかりやすく解説します。">
+  <meta name="description" content="MeSA の基本フロー、役割と設計の考え方、暗号化一時保持と聞き直し・終了確認後削除の意図、2 つの処理方式（AmiVoice＋Amazon Bedrock ／ Google Gemini）の違いと録音時間の目安をわかりやすく解説します。">
   <!-- Open Graph / Social Sharing -->
   <meta property="og:site_name" content="MeSA（Medical SOAP Assistant）">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:title" content="仕組み（How it Works）｜MeSA">
-  <meta property="og:description" content="MeSA の基本フロー、役割と設計の考え方、一時保存と元音声削除の意図、2 つの処理方式の違いと録音時間の目安をわかりやすく解説します。">
+  <meta property="og:description" content="MeSA の基本フロー、役割と設計の考え方、暗号化一時保持と聞き直し・終了確認後削除の意図、2 つの処理方式の違いと録音時間の目安をわかりやすく解説します。">
   <meta property="og:url" content="https://mesa-jp.github.io/how-it-works.html">
   <meta property="og:image" content="https://mesa-jp.github.io/assets/images/ogp-card.png">
   <meta property="og:image:width" content="1200">
@@ -147,7 +147,7 @@
       <div class="breadcrumb"><a href="./index.html">ホーム</a> ／ 仕組み・費用 ／ 仕組み</div>
       <h1>MeSA の仕組みと設計思想</h1>
       <p class="page-banner-lead">
-        録音から SOAP 下書き作成・音声削除までの流れと、開発元にデータを集めない仕組み、2 つの処理方式の違いをわかりやすくまとめます。
+        暗号化録音から SOAP 下書き作成・聞き直し・終了確認後の音声削除までの流れと、開発元にデータを集めない仕組み、2 つの処理方式の違いをわかりやすくまとめます。
       </p>
     </div>
   </section>
@@ -174,8 +174,8 @@
         <h2>1. 基本フロー</h2>
         <p>録音した音声を PC 内で小さく圧縮し、契約先の外部 AI へ直接送って SOAP 下書きを作成します。</p>
         <figure class="visual-card" style="margin:0.85rem 0 0;">
-          <a class="figure-zoom" href="./assets/images/diag-how-it-works.svg?v=20261227" target="_blank" rel="noopener noreferrer">
-            <img src="./assets/images/diag-how-it-works.svg?v=20261227" alt="1. 録音する（ネットが不安定でも録音可・あとから安定した環境で送信）、2. 圧縮して直接送信（約1/5〜1/10に圧縮・契約先の外部AIへ直接送信）、3. 確認・削除（SOAP下書きを表示・通常送信後は元音声を自動削除）">
+          <a class="figure-zoom" href="./assets/images/diag-how-it-works.svg?v=20261230" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/images/diag-how-it-works.svg?v=20261230" alt="1. 録音する（ネットが不安定でも暗号化録音・あとから安定した環境で送信）、2. 圧縮して直接送信（メモリ上で約1/5〜1/10に圧縮・契約先の外部AIへ直接送信）、3. 確認・聞き直し・削除（下書き表示・終了まで聞き直し可・終了確認後に自動削除、即時削除可）">
           </a>
         </figure>
       </section>
@@ -183,7 +183,7 @@
       <section id="essence" class="detail-card">
         <h2>2. MeSA の役割と基本設計</h2>
         <p>
-          MeSA 本体は AI そのものではなく、<strong>「録音と圧縮」「契約先の外部 AI への直接送信」「下書き表示と元音声の削除」</strong>に絞った Windows 用ツールです。AI の出力には誤りや聞き違いが含まれ得るため、必ず医師が確認・修正してからカルテへ反映してください。
+          MeSA 本体は AI そのものではなく、<strong>「暗号化録音とオンメモリ圧縮」「契約先の外部 AI への直接送信」「下書き表示・聞き直しと元音声の自動削除」</strong>に絞った Windows 用ツールです。AI の出力には誤りや聞き違いが含まれ得るため、必ず医師が確認・修正してからカルテへ反映してください。
         </p>
 
         <div class="card-grid-2" style="margin:0.85rem 0 1.2rem;">
@@ -252,7 +252,7 @@
           訪問診療などネットが不安定な現場でも使えるよう、録音中は通信を行わず PC 内に暗号化して一時保存します。院内など安定した環境に戻ってから、送りたい音声だけを選んで送信できます（送信に失敗した場合は消えずに残ります）。
         </p>
         <p style="margin-bottom:0;">
-          診察音声を PC に溜め込まないため、既定では送信後も <strong>アプリ起動中のみ暗号化音声を一時保持</strong>（AmiVoice＋Bedrock 経路ではタイムスタンプ聞き直し可）し、通常終了時の確認後に暗号化ファイルと復号鍵を自動削除します（生成された下書きはメモリ上のみで保持しディスクへ保存しません）。「⚙ その他設定」で下書き表示直後に即時削除するモードへ切り替えることもでき、架空音声で動作を試すテスト環境には終了後も音声を残す送信機能もあります。
+          診察音声を PC に溜め込まないため、既定の <strong>一時保持・聞き直し対応モード（モード A）</strong> では送信後もアプリ起動中のみ暗号化音声を一時保持（AmiVoice＋Bedrock 経路ではタイムスタンプ聞き直し可）し、通常終了時の確認ダイアログを経て暗号化ファイルと復号鍵を自動削除することで、<strong>端末に極力残さない設計</strong>としています（生成された下書きはメモリ上のみで保持しディスクへ保存しません）。「⚙ その他設定」で下書き表示直後に即時削除する <strong>モード B</strong> へ切り替えることもでき、架空音声で動作を試すテスト環境には終了後も音声を残す送信機能（<code>[送信済・保持]</code>）もあります。
         </p>
       </section>
 

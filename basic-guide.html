@@ -216,25 +216,26 @@
         <ol class="checklist-steps">
           <li><strong>左で録音</strong>：録音開始・終了ボタンで診察会話を録音します。</li>
           <li><strong>中央で送信</strong>：一覧から音声を選んで外部 AI へ送信します。</li>
-          <li><strong>右で確認・コピー</strong>：生成された SOAP 下書きを確認・修正してコピーします（日本語入力 ON のまま <code>Ctrl+C / V / Z / Y</code> や右クリックメニューが使えます）。</li>
+          <li><strong>右で確認・コピー</strong>：生成された SOAP 下書きを確認・修正し、「クリップボードへコピー」ボタンでコピーします。</li>
         </ol>
-        <h3>画面の補足</h3>
+        <h3>普段の運用で知っておくと便利なポイント</h3>
         <ul>
-          <li>上部バナーの色で状態を確認できます（グレー：未設定／黄色：テスト環境／緑色：本番環境）。※録音中・送信中は設定変更できません。</li>
-          <li><strong>タイムスタンプ聞き直し（AmiVoice＋Bedrock 経路）</strong>：既定の「一時保持モード」では、下書き左端の <code>[MM:SS]</code> をクリックすると該当箇所の約 1.5 秒手前から再生できます（コピー時はタイムスタンプが自動除去されます）。※テスト環境の外部音声送信でクリック再生に対応しているのは <code>.wav</code> のみです（詳しくは <a href="./faq.html#faq-usage">FAQ →</a>）。</li>
-          <li>録音中の 5 秒連続無音警告、SOAP 欄の要確認箇所ハイライト・件数表示に対応しています。</li>
-          <li>左下のリンクから、同意後もいつでも利用規約（現行：第18版）を再確認できます。</li>
+          <li><strong>送信済み管理と複数件の切替</strong>：既定の一時保持モードでは送信済み音声に <code>[送信済]</code>（コピー後は <code>[コピー済]</code>、手直しすると自動で <code>[送信済]</code> へ復帰）が付きます。別の送信済み録音をクリックすると対応する下書きへ切り替えられ、未送信録音を選んだり新しく録音を開始したりしても表示中の下書きは消えずに維持されます（※テスト環境の保持送信は <code>[送信済・保持]</code> / <code>[コピー済・保持]</code> として区別）。</li>
+          <li><strong>タイムスタンプ聞き直し（AmiVoice＋Bedrock 経路）</strong>：左端の <code>[MM:SS]</code> をクリックすると該当箇所の約 1.5 秒手前から再生できます（コピーボタン・<code>Ctrl+C</code>・右クリックコピーのすべてでタイムスタンプは自動除去されます。※テスト環境の外部音声でクリック再生できるのは <code>.wav</code> のみ → <a href="./faq.html#faq-usage">FAQ →</a>）。</li>
+          <li><strong>日本語入力（IME）対応の編集</strong>：日本語入力 ON のまま <code>Ctrl+A / C / X / V / Z / Y</code> および右クリックメニューで編集できます（下書きはアプリ起動中のメモリ上のみで保持し、PC へテキスト保存しません）。</li>
+          <li><strong>終了時の無破壊確認</strong>：アプリを閉じる際、未送信または一時保持中の音声がある場合は確認ダイアログが出ます。「戻る」を選ぶと 1 件も削除せず作業画面へ戻り、「削除して終了」で暗号化音声と復号鍵をまとめて削除します。</li>
+          <li><strong>状態バナー・安全通知・規約再確認</strong>：上部バナーの色（グレー：未設定／黄色：テスト環境／緑色：本番環境）、録音中の 5 秒連続無音警告、SOAP 欄の要確認箇所ハイライト・件数表示に対応しています。左下のリンクからいつでも利用規約（現行：第18版）を再確認できます（※録音中・送信中は設定変更不可）。</li>
         </ul>
         <div class="visual-pair" style="margin-top:0.85rem;">
           <figure class="visual-card">
-            <a class="figure-zoom" href="./assets/images/mesa-hero-clean.jpg" target="_blank" rel="noopener noreferrer">
-              <img src="./assets/images/mesa-hero-clean.jpg" alt="MeSA メイン画面イメージ（左：録音・設定、中央：録音一覧・送信、右：SOAP下書き表示）">
+            <a class="figure-zoom" href="./assets/images/mesa-hero-clean.jpg?v=20261230" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/images/mesa-hero-clean.jpg?v=20261230" alt="MeSA メイン画面イメージ（左：録音・設定、中央：録音一覧・送信、右：SOAP下書き表示）">
             </a>
             <figcaption>メイン画面：左で録音・設定、中央で送信、右で下書き確認・コピーを行います<span style="white-space:nowrap;">（クリックで拡大）。</span></figcaption>
           </figure>
           <figure class="visual-card">
-            <a class="figure-zoom" href="./assets/images/mesa-unconfigured.jpg" target="_blank" rel="noopener noreferrer">
-              <img src="./assets/images/mesa-unconfigured.jpg" alt="MeSA 未設定状態（グレーバナー）">
+            <a class="figure-zoom" href="./assets/images/mesa-unconfigured.jpg?v=20261230" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/images/mesa-unconfigured.jpg?v=20261230" alt="MeSA 未設定状態（グレーバナー）">
             </a>
             <figcaption>初期未設定状態：上部がグレーのままだと録音できないため、<a href="#ai-settings">4. AI接続設定 ↓</a> から接続先を設定してください<span style="white-space:nowrap;">（クリックで拡大）。</span></figcaption>
           </figure>
@@ -317,7 +318,7 @@
         <h2>7. その他設定（<code>⚙ その他設定</code>）</h2>
         <p>外観テーマ、小型ウィンドウ（miniGUI）、ショートカット、設定のバックアップなどをまとめて管理できます。</p>
         <ul>
-          <li><strong>送信後の音声の扱い</strong>：「送信後も一時保持して聞き直しできるようにする（既定・通常終了時に自動削除）」と「SOAP 表示直後に即時削除する」を切り替えられます。</li>
+          <li><strong>送信後の音声の扱い</strong>：「送信後も一時保持して聞き直しできるようにする（既定・モード A）」と「SOAP 表示直後に即時削除する（モード B）」を切り替えられます。モード A では通常終了時の確認ダイアログで「削除して終了」を選ぶと暗号化ファイルと復号鍵を自動削除し、「戻る」を選ぶと 1 件も削除せず作業へ戻れます（テスト環境の保持送信 <code>[送信済・保持]</code> は自動削除対象外）。</li>
           <li><strong>外観テーマ</strong>：システム連動（既定）／ライト／ダークを即時切替できます。</li>
           <li><strong>miniGUI（ミニ表示）</strong>：録音コントロール右端のボタンまたは <code>Ctrl+Alt+M</code> で小型ウィンドウへ切替できます（縦長・横長バー切替、最前面固定・位置記憶に対応）。</li>
           <li><strong>ショートカット</strong>：他アプリ操作中でも <code>Ctrl+Alt+R</code>（録音開始／終了）と <code>Ctrl+Alt+M</code>（ミニ表示切替）が利用できます（設定で個別 ON/OFF 可）。</li>
@@ -326,14 +327,14 @@
         </ul>
         <div class="visual-pair" style="margin-top:0.85rem;">
           <figure class="visual-card">
-            <a class="figure-zoom" href="./assets/images/mesa-other-settings.jpg" target="_blank" rel="noopener noreferrer">
-              <img src="./assets/images/mesa-other-settings.jpg" alt="MeSA その他設定・情報画面">
+            <a class="figure-zoom" href="./assets/images/mesa-other-settings.jpg?v=20261230" target="_blank" rel="noopener noreferrer">
+              <img src="./assets/images/mesa-other-settings.jpg?v=20261230" alt="MeSA その他設定・情報画面">
             </a>
             <figcaption>その他設定・情報画面：ショートカット、外観テーマ、miniGUI、設定のバックアップをまとめて管理できます<span style="white-space:nowrap;">（クリックで拡大）。</span></figcaption>
           </figure>
           <figure class="visual-card">
-            <a class="figure-zoom" href="./assets/images/mesa-main-dark.jpg" target="_blank" rel="noopener noreferrer" style="margin:auto 0;">
-              <img src="./assets/images/mesa-main-dark.jpg" alt="MeSA ダークモードのメイン画面表示例">
+            <a class="figure-zoom" href="./assets/images/mesa-main-dark.jpg?v=20261230" target="_blank" rel="noopener noreferrer" style="margin:auto 0;">
+              <img src="./assets/images/mesa-main-dark.jpg?v=20261230" alt="MeSA ダークモードのメイン画面表示例">
             </a>
             <figcaption>ダークモード表示例：暗所や長時間の作業でも眩しさを抑えた配色で操作できます<span style="white-space:nowrap;">（クリックで拡大）。</span></figcaption>
           </figure>

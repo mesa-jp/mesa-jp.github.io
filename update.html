@@ -761,7 +761,7 @@
           <strong class="callout-title">必ず医師ご自身の責任で照合・確認を行ってください</strong>
           MeSA が生成する出力は診療記録の「下書き」であり、AI の応答には誤認識・事実誤認・欠落が含まれ得ます。実際のカルテ作成・確定にあたっては、<strong>必ず医師ご自身の診察上の認識・記憶・手元メモ等と照合し、内容を確認・修正のうえご使用ください。</strong>
           <br>
-          なお、MeSA は個人情報保護のため、通常モードでは下書き表示の直後に元の録音ファイルが自動削除される設計となっており、通常運用後の音声再聴取・再生成には対応していません（詳細は <a href="./how-it-works.html#design-rationale">仕組み：一時保存と削除の意図</a> および <a href="./safety-privacy.html#data-deletion">データ保護と利用者の責任</a> をご参照ください）。
+          なお、MeSA は個人情報保護のため、既定の「一時保持・聞き直し対応モード（モード A）」では送信後もアプリ起動中のみ暗号化音声を一時保持し（AmiVoice＋Amazon Bedrock 経路ではタイムスタンプからの聞き直しに対応）、通常終了時の確認後に暗号化ファイルと復号鍵を自動削除して端末に極力残さない設計としています（設定で下書き表示直後の即時削除へ切替可／生成された下書きはメモリ上のみで保持しディスクへ保存しません。詳細は <a href="./how-it-works.html#design-rationale">仕組み：一時保存と削除の意図</a> および <a href="./safety-privacy.html#data-deletion">データ保護と利用者の責任</a> をご参照ください）。
         </div>
         <p style="margin:1rem 0 0; font-size:0.86rem; text-align:right;">
           <a href="#top">↑ このページの先頭へ戻る</a>

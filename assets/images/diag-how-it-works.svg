@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 206" role="img" aria-labelledby="hiw-title hiw-desc">
-  <title id="hiw-title">MeSA 基本フロー：録音、圧縮して直接送信、確認・削除</title>
-  <desc id="hiw-desc">1. 録音する：ネットが不安定でも録音可、あとから安定した環境で送信。2. 圧縮して直接送信：約1/5〜1/10に圧縮し、契約先の外部AIへ直接送信。3. 確認・削除：SOAP下書きを表示し、通常送信後は元音声を自動削除。</desc>
+  <title id="hiw-title">MeSA 基本フロー：録音、圧縮して直接送信、確認・聞き直し・削除</title>
+  <desc id="hiw-desc">1. 録音する：ネットが不安定でも暗号化録音可、あとから安定した環境で送信。2. 圧縮して直接送信：メモリ上で約1/5〜1/10に圧縮し、契約先の外部AIへ直接送信。3. 確認・聞き直し・削除：SOAP下書きを表示（終了まで聞き直し可）、終了確認後に自動削除（即時削除も可）。</desc>
   <rect width="960" height="206" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
 
   <!-- Step 1 -->
@@ -8,8 +8,8 @@
   <rect x="24" y="24" width="276" height="50" rx="12" fill="#0f2942"/>
   <rect x="24" y="60" width="276" height="14" fill="#0f2942"/>
   <text x="162" y="57" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="21" font-weight="bold" fill="#ffffff">1. 録音する</text>
-  <text x="162" y="114" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="16.5" fill="#1e293b">ネットが不安定でも録音可</text>
-  <text x="162" y="146" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="16.5" fill="#0d6e8a" font-weight="bold">あとから安定した環境で送信</text>
+  <text x="162" y="114" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="16" fill="#1e293b">ネットが不安定でも暗号化録音</text>
+  <text x="162" y="146" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="16" fill="#0d6e8a" font-weight="bold">あとから安定した環境で送信</text>
 
   <line x1="306" y1="103" x2="328" y2="103" stroke="#0d6e8a" stroke-width="3.5"/>
   <polygon points="326,94 342,103 326,112" fill="#0d6e8a"/>
@@ -19,8 +19,8 @@
   <rect x="342" y="24" width="276" height="50" rx="12" fill="#1b4370"/>
   <rect x="342" y="60" width="276" height="14" fill="#1b4370"/>
   <text x="480" y="57" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="21" font-weight="bold" fill="#ffffff">2. 圧縮して直接送信</text>
-  <text x="480" y="114" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="16.5" fill="#1e293b">約 1/5〜1/10 に圧縮</text>
-  <text x="480" y="146" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="16.5" fill="#1d4ed8" font-weight="bold">契約先の外部 AI へ直接送信</text>
+  <text x="480" y="114" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="16" fill="#1e293b">メモリ上で約 1/5〜1/10 に圧縮</text>
+  <text x="480" y="146" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="16" fill="#1d4ed8" font-weight="bold">契約先の外部 AI へ直接送信</text>
 
   <line x1="624" y1="103" x2="646" y2="103" stroke="#0d6e8a" stroke-width="3.5"/>
   <polygon points="644,94 660,103 644,112" fill="#0d6e8a"/>
@@ -29,7 +29,7 @@
   <rect x="660" y="24" width="276" height="158" rx="12" fill="#ffffff" stroke="#047857" stroke-width="2"/>
   <rect x="660" y="24" width="276" height="50" rx="12" fill="#0f4c3a"/>
   <rect x="660" y="60" width="276" height="14" fill="#0f4c3a"/>
-  <text x="798" y="57" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="21" font-weight="bold" fill="#ffffff">3. 確認・削除</text>
-  <text x="798" y="114" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="16.5" fill="#1e293b">SOAP 下書きを表示</text>
-  <text x="798" y="146" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="16.5" fill="#b91c1c" font-weight="bold">通常送信後は元音声を自動削除</text>
+  <text x="798" y="56" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="19.5" font-weight="bold" fill="#ffffff">3. 確認・聞き直し・削除</text>
+  <text x="798" y="114" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="15.5" fill="#1e293b">下書き表示（終了まで聞き直し可）</text>
+  <text x="798" y="146" text-anchor="middle" font-family="BIZ UDPGothic, Yu Gothic UI, sans-serif" font-size="15" fill="#b91c1c" font-weight="bold">終了確認後に自動削除（即時削除可）</text>
 </svg>
